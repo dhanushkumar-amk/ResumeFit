@@ -2,78 +2,80 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { GraduationCap } from 'lucide-react';
 
 const Footer = () => {
   return (
-    <footer className="w-full bg-slate-900 text-slate-400 text-xs border-t border-slate-800 pt-16 pb-12 mt-32">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 space-y-12">
-        {/* Top Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
-          {/* Brand Info */}
-          <div className="space-y-4 md:col-span-1">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="size-8 rounded-lg bg-green-500 flex items-center justify-center text-white">
-                <GraduationCap className="size-5 text-white" />
-              </div>
-              <span className="font-bold text-lg text-white tracking-tight">ResumeFit</span>
-            </Link>
-            <p className="text-slate-400 leading-relaxed text-xs">
-              Tailor your resume to any job in 60 seconds. Instant ATS score, missing keyword insights, and LaTeX-built PDFs with honest pricing.
-            </p>
-            <p className="text-slate-500 text-[11px]">
-              ResumeFit Technologies • Bengaluru, Karnataka, India
-            </p>
-          </div>
-
-          {/* Product Links */}
-          <div className="space-y-3">
-            <p className="text-sm font-semibold text-white tracking-wide">Product</p>
-            <ul className="space-y-2">
-              <li><Link href="/" className="hover:text-green-400 transition">Home</Link></li>
-              <li><Link href="/pricing" className="hover:text-green-400 transition">Pricing & Plans</Link></li>
-              <li><Link href="/app" className="hover:text-green-400 transition">Dashboard & Builder</Link></li>
-              <li><Link href="/#features" className="hover:text-green-400 transition">ATS Match Score</Link></li>
-              <li><Link href="/#testimonials" className="hover:text-green-400 transition">Testimonials</Link></li>
+    <>
+      <footer className="flex flex-wrap justify-center lg:justify-between overflow-hidden gap-10 md:gap-20 py-16 px-6 md:px-16 lg:px-24 xl:px-32 text-[13px] text-gray-500 bg-gradient-to-r from-white via-green-200/60 to-white mt-40">
+        <div className="flex flex-wrap items-start gap-10 md:gap-[60px] xl:gap-[100px]">
+          <Link href="/">
+            <img src="/logo.svg" alt="logo" className="h-11 w-auto" />
+          </Link>
+          <div>
+            <p className="text-slate-800 font-semibold">Product</p>
+            <ul className="mt-2 space-y-2">
+              <li><Link href="/" className="hover:text-green-600 transition">Home</Link></li>
+              <li><Link href="/pricing" className="hover:text-green-600 transition">Pricing</Link></li>
+              <li><Link href="/app" className="hover:text-green-600 transition">Resume Builder</Link></li>
+              <li><Link href="/#features" className="hover:text-green-600 transition">ATS Checker</Link></li>
             </ul>
           </div>
-
-          {/* Company & Support */}
-          <div className="space-y-3">
-            <p className="text-sm font-semibold text-white tracking-wide">Company & Support</p>
-            <ul className="space-y-2">
-              <li><Link href="/about" className="hover:text-green-400 transition">About Us</Link></li>
-              <li><Link href="/contact" className="hover:text-green-400 transition">Contact Us</Link></li>
-              <li><a href="mailto:support@resumefit.com" className="hover:text-green-400 transition">Email Support</a></li>
-              <li><span className="text-slate-500">+91 98765 43210</span></li>
-              <li><span className="text-slate-500">Mon-Sat, 10am-6pm IST</span></li>
+          <div>
+            <p className="text-slate-800 font-semibold">Company</p>
+            <ul className="mt-2 space-y-2">
+              <li><Link href="/about" className="hover:text-green-600 transition">About Us</Link></li>
+              <li><Link href="/contact" className="hover:text-green-600 transition">Contact Us</Link></li>
+              <li><Link href="/shipping" className="hover:text-green-600 transition">Shipping Policy</Link></li>
+              <li><a href="mailto:support@resumefit.com" className="hover:text-green-600 transition">Support</a></li>
             </ul>
           </div>
-
-          {/* Razorpay Compliance Legal Links */}
-          <div className="space-y-3">
-            <p className="text-sm font-semibold text-white tracking-wide">Policies & Compliance</p>
-            <ul className="space-y-2">
-              <li><Link href="/terms" className="hover:text-green-400 transition">Terms & Conditions</Link></li>
-              <li><Link href="/privacy" className="hover:text-green-400 transition">Privacy Policy (DPDP Act)</Link></li>
-              <li><Link href="/refund" className="hover:text-green-400 transition">Cancellation & Refund Policy</Link></li>
-              <li><Link href="/shipping" className="hover:text-green-400 transition">Shipping & Delivery Policy</Link></li>
-              <li><a href="mailto:grievance@resumefit.com" className="hover:text-green-400 transition">Grievance Redressal</a></li>
+          <div>
+            <p className="text-slate-800 font-semibold">Legal & Policies</p>
+            <ul className="mt-2 space-y-2">
+              <li><Link href="/privacy" className="hover:text-green-600 transition">Privacy Policy</Link></li>
+              <li><Link href="/terms" className="hover:text-green-600 transition">Terms of Service</Link></li>
+              <li><Link href="/refund" className="hover:text-green-600 transition">Refund Policy</Link></li>
+              <li><a href="mailto:grievance@resumefit.com" className="hover:text-green-600 transition">Grievance</a></li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-slate-500 pt-2">
-          <p className="text-center md:text-left">
-            ResumeFit Technologies, 4th Floor, Startup Hub, Koramangala 5th Block, Bengaluru, Karnataka 560095, India | support@resumefit.com | +91 98765 43210
+        <div className="flex flex-col max-md:items-center max-md:text-center gap-2 items-end">
+          <p className="max-w-64 text-slate-600 leading-relaxed">
+            ResumeFit Technologies • Coimbatore, Tamil Nadu & Bengaluru, India • resumefit.dhanushkumar.in • Support: support@resumefit.com
           </p>
-          <p className="shrink-0 text-center">
-            © 2026 ResumeFit. All rights reserved.
-          </p>
+          <div className="flex items-center gap-4 mt-3">
+            <a href="https://dribbble.com/" target="_blank" rel="noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-dribbble size-5 hover:text-green-500" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94"></path>
+                <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32"></path>
+                <path d="M8.56 2.75c4.37 6 6 9.42 8 17.72"></path>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/company/" target="_blank" rel="noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-linkedin size-5 hover:text-green-500" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+            <a href="https://x.com/" target="_blank" rel="noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-twitter size-5 hover:text-green-500" aria-hidden="true">
+                <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+              </svg>
+            </a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-youtube size-6 hover:text-green-500" aria-hidden="true">
+                <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path>
+                <path d="m10 15 5-3-5-3z"></path>
+              </svg>
+            </a>
+          </div>
+          <p className="mt-3 text-center">© 2026 ResumeFit. All rights reserved.</p>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   );
 };
 

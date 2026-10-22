@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     >
       <h2>2.1 Role and Data Fiduciary</h2>
       <p>
-        ResumeFit Technologies operates <code>resumefit.com</code> and acts as the <strong>Data Fiduciary</strong> for all personal data you submit when building or tailoring your resume. We are committed to transparency, minimal collection, and total data protection.
+        ResumeFit Technologies operates <code>resumefit.dhanushkumar.in</code> and acts as the <strong>Data Fiduciary</strong> for all personal data you submit when building or tailoring your resume. We are committed to transparency, minimal collection, and total data protection.
       </p>
 
       <h2>2.2 Data We Collect</h2>
@@ -70,7 +70,7 @@ export default function PrivacyPage() {
       <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 my-4 text-slate-800">
         <p className="font-semibold text-slate-900 mb-1">Grievance Officer: Dhanush Kumar</p>
         <p className="text-sm text-slate-600 mb-1">ResumeFit Technologies</p>
-        <p className="text-sm text-slate-600 mb-1">4th Floor, Startup Hub, Koramangala 5th Block, Bengaluru, Karnataka 560095, India</p>
+        <p className="text-sm text-slate-600 mb-1">Coimbatore, Tamil Nadu 641001 & Bengaluru, Karnataka, India • resumefit.dhanushkumar.in</p>
         <p className="text-sm text-slate-600 mb-1">Grievance Email: <a href="mailto:grievance@resumefit.com" className="text-green-600 font-medium hover:underline">grievance@resumefit.com</a></p>
         <p className="text-xs text-slate-500 mt-2">
           Acknowledgment Timeline: Within 48 hours | Resolution Timeline: Within 15 to 30 days.

@@ -80,14 +80,14 @@ export default function TermsPage() {
 
       <h2>1.10 Governing Law and Dispute Resolution</h2>
       <p>
-        These Terms shall be governed by and construed in accordance with the laws of the Republic of India. The courts situated in <strong>Bengaluru, Karnataka, India</strong> shall have exclusive jurisdiction over any disputes arising under or in connection with these Terms.
+        These Terms shall be governed by and construed in accordance with the laws of the Republic of India. The courts situated in <strong>Coimbatore, Tamil Nadu, India</strong> shall have exclusive jurisdiction over any disputes arising under or in connection with these Terms.
       </p>
 
       <h2>1.11 Contact Information</h2>
       <p>
         For inquiries regarding these Terms:<br />
         <strong>ResumeFit Technologies</strong><br />
-        4th Floor, Startup Hub, Koramangala 5th Block, Bengaluru, Karnataka 560095, India<br />
+        Coimbatore, Tamil Nadu 641001 & Bengaluru, Karnataka, India • resumefit.dhanushkumar.in<br />
         Email: <a href="mailto:support@resumefit.com" className="text-green-600 hover:underline">support@resumefit.com</a> | Phone: +91 98765 43210
       </p>
     </LegalLayout>

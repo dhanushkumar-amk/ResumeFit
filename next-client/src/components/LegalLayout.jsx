@@ -72,9 +72,9 @@ export default function LegalLayout({ title, subtitle, badge = "Legal Document",
           <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-400 pt-4 border-t border-slate-100">
             <span>Effective Date: <strong className="text-slate-600 font-semibold">{effectiveDate}</strong></span>
             <span>•</span>
-            <span>Applies to: <strong className="text-slate-600 font-semibold">ResumeFit (resumefit.com)</strong></span>
+            <span>Applies to: <strong className="text-slate-600 font-semibold">ResumeFit (resumefit.dhanushkumar.in)</strong></span>
             <span>•</span>
-            <span>Jurisdiction: <strong className="text-slate-600 font-semibold">Bengaluru, Karnataka, India</strong></span>
+            <span>Jurisdiction: <strong className="text-slate-600 font-semibold">Coimbatore, Tamil Nadu, India</strong></span>
           </div>
         </div>
 
@@ -105,7 +105,7 @@ export default function LegalLayout({ title, subtitle, badge = "Legal Document",
 
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <p className="max-w-xl text-slate-500 leading-relaxed">
-              ResumeFit Technologies • 4th Floor, Startup Hub, Koramangala 5th Block, Bengaluru, Karnataka 560095, India. Support: support@resumefit.com • +91 98765 43210
+              ResumeFit Technologies • Coimbatore, Tamil Nadu & Bengaluru, India • resumefit.dhanushkumar.in • Support: support@resumefit.com • +91 98765 43210
             </p>
             <p className="text-slate-400 shrink-0">
               © 2026 ResumeFit. All rights reserved.
