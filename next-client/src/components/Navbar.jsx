@@ -20,14 +20,14 @@ const Navbar = () => {
   };
 
   const userInitial = user?.name ? user.name.charAt(0).toUpperCase() : 'U';
-  const isDashboard = pathname.startsWith('/app');
   const isHomePage = pathname === '/';
 
   // =========================================================================
-  // CASE A: DASHBOARD NAVBAR (/app, /app/profile, /app/builder)
-  // No marketing links. Only user profile, credits, "Go to Premium", and logout.
+  // 1. AUTHENTICATED USER NAVBAR (Shown whenever user is logged in)
+  // No marketing links (Home, Features, Testimonials, Contact) for logged-in users!
+  // Shows: Logo, Plan/Credits, "Go to Premium" (opens inline), Profile, Logout.
   // =========================================================================
-  if (isDashboard) {
+  if (user) {
     return (
       <header className="sticky top-0 z-50 bg-white border-b border-slate-200/80 shadow-xs">
         <nav className="flex items-center justify-between w-full py-3 px-4 sm:px-8 lg:px-12 text-sm max-w-7xl mx-auto">
@@ -36,7 +36,7 @@ const Navbar = () => {
             <img src="/logo.svg" alt="ResumeFit" className="h-9 w-auto" />
           </Link>
 
-          {/* Right Controls: Plan, Credits, Go to Premium, User Profile, Logout */}
+          {/* Right Controls: Plan & Credits, Go to Premium (inline), User Profile, Logout */}
           <div className="flex items-center gap-3 sm:gap-4">
             {/* Free Plan & Credits Left */}
             <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100/90 border border-slate-200 text-xs">
@@ -46,10 +46,10 @@ const Navbar = () => {
               <span className="text-slate-600 font-medium">2 Credits Left</span>
             </div>
 
-            {/* Go to Premium Button (Opens pricing on same page) */}
+            {/* Go to Premium Button (Loads pricing inline inside the dashboard) */}
             <Link
-              href="/pricing"
-              className="px-4 py-1.5 bg-green-600 hover:bg-green-700 active:scale-95 transition-all rounded-full text-xs font-semibold text-white shadow-sm shadow-green-600/20 flex items-center gap-1.5 shrink-0"
+              href="/app?pricing=true"
+              className="px-4 py-1.5 bg-green-600 hover:bg-green-700 active:scale-95 transition-all rounded-full text-xs font-semibold text-white shadow-sm shadow-green-600/20 flex items-center gap-1.5 shrink-0 cursor-pointer"
             >
               <Sparkles size={13} className="text-white" />
               <span>Go to Premium</span>
@@ -70,7 +70,7 @@ const Navbar = () => {
                 {userInitial}
               </div>
               <span className="text-xs font-semibold text-slate-700 max-w-[120px] truncate max-sm:hidden">
-                Hi, {user?.name || 'User'}
+                Hi, {user.name}
               </span>
             </Link>
 
@@ -88,8 +88,8 @@ const Navbar = () => {
   }
 
   // =========================================================================
-  // CASE B: MARKETING / PUBLIC NAVBAR (Home, Pricing, About, Contact, Legal)
-  // Exact UI from user screenshot: Home, Features, Testimonials, Pricing, Contact, Go to Dashboard
+  // 2. PUBLIC MARKETING NAVBAR (Shown only to non-logged-in visitors)
+  // Exact UI from user screenshot: Home, Features, Testimonials, Pricing, Contact, Login, Get started
   // =========================================================================
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
@@ -99,7 +99,7 @@ const Navbar = () => {
           <img src="/logo.svg" alt="ResumeFit" className="h-11 w-auto" />
         </Link>
 
-        {/* Center Marketing Links (Pricing stays on same page on home) */}
+        {/* Center Marketing Links */}
         <div className="hidden md:flex items-center gap-8 transition duration-300 font-medium text-slate-700 text-sm">
           <Link
             href={isHomePage ? '#' : '/'}
@@ -122,7 +122,6 @@ const Navbar = () => {
             Testimonials
           </a>
 
-          {/* Pricing scrolls on same page when on home, otherwise goes to /pricing */}
           <a
             href={isHomePage ? '#pricing' : '/pricing'}
             className={'transition hover:text-green-600 ' + (pathname === '/pricing' ? 'text-green-600 font-semibold' : '')}
@@ -138,31 +137,20 @@ const Navbar = () => {
           </Link>
         </div>
 
-        {/* Right Action: Go to Dashboard (if logged in) or Login / Register */}
+        {/* Right Action: Login / Register */}
         <div className="flex items-center gap-2">
-          {user ? (
-            <Link
-              href="/app"
-              className="px-6 py-2 bg-green-500 hover:bg-green-600 active:scale-95 transition-all rounded-full text-white text-xs font-semibold shadow-sm shadow-green-500/20"
-            >
-              Go to Dashboard
-            </Link>
-          ) : (
-            <>
-              <Link
-                href="/app?state=login"
-                className="hidden md:block px-6 py-2 border border-slate-300 active:scale-95 hover:bg-slate-50 transition-all rounded-full text-slate-700 hover:text-slate-900 text-xs font-semibold"
-              >
-                Login
-              </Link>
-              <Link
-                href="/app?state=register"
-                className="hidden md:block px-6 py-2 bg-green-500 hover:bg-green-600 active:scale-95 transition-all rounded-full text-white text-xs font-semibold shadow-sm shadow-green-500/20"
-              >
-                Get started
-              </Link>
-            </>
-          )}
+          <Link
+            href="/app?state=login"
+            className="hidden md:block px-6 py-2 border border-slate-300 active:scale-95 hover:bg-slate-50 transition-all rounded-full text-slate-700 hover:text-slate-900 text-xs font-semibold"
+          >
+            Login
+          </Link>
+          <Link
+            href="/app?state=register"
+            className="hidden md:block px-6 py-2 bg-green-500 hover:bg-green-600 active:scale-95 transition-all rounded-full text-white text-xs font-semibold shadow-sm shadow-green-500/20"
+          >
+            Get started
+          </Link>
 
           {/* Mobile Menu Button */}
           <button
@@ -184,32 +172,20 @@ const Navbar = () => {
           <a href={isHomePage ? '#pricing' : '/pricing'} onClick={() => setMenuOpen(false)} className="text-slate-800 hover:text-green-600">Pricing</a>
           <Link href="/contact" onClick={() => setMenuOpen(false)} className="text-slate-800 hover:text-green-600">Contact</Link>
           <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
-            {user ? (
-              <Link
-                href="/app"
-                onClick={() => setMenuOpen(false)}
-                className="w-full text-center py-2.5 rounded-full bg-green-500 text-white font-semibold text-xs"
-              >
-                Go to Dashboard
-              </Link>
-            ) : (
-              <>
-                <Link
-                  href="/app?state=login"
-                  onClick={() => setMenuOpen(false)}
-                  className="w-full text-center py-2 rounded-full border border-slate-300 text-slate-700 text-xs font-semibold"
-                >
-                  Login
-                </Link>
-                <Link
-                  href="/app?state=register"
-                  onClick={() => setMenuOpen(false)}
-                  className="w-full text-center py-2 rounded-full bg-green-500 text-white text-xs font-semibold"
-                >
-                  Get started
-                </Link>
-              </>
-            )}
+            <Link
+              href="/app?state=login"
+              onClick={() => setMenuOpen(false)}
+              className="w-full text-center py-2 rounded-full border border-slate-300 text-slate-700 text-xs font-semibold"
+            >
+              Login
+            </Link>
+            <Link
+              href="/app?state=register"
+              onClick={() => setMenuOpen(false)}
+              className="w-full text-center py-2 rounded-full bg-green-500 text-white text-xs font-semibold"
+            >
+              Get started
+            </Link>
           </div>
         </div>
       )}

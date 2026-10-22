@@ -1,25 +1,31 @@
 "use client";
 
+import React, { useEffect, useState, Suspense } from 'react';
 import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useSelector } from 'react-redux';
 import {
   FilePenLineIcon,
   LoaderCircleIcon,
   PencilIcon,
   PlusIcon,
   TrashIcon,
-  UploadCloud,
   UploadCloudIcon,
   XIcon,
+  ArrowLeft,
+  Sparkles,
 } from 'lucide-react';
-import React, { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useSelector } from 'react-redux';
 import api from '../../configs/api';
 import toast from 'react-hot-toast';
 import pdfToText from 'react-pdftotext';
+import Pricing from '../../components/home/Pricing';
 
-export default function Dashboard() {
+function DashboardContent() {
   const { user, token } = useSelector((state) => state.auth);
+  const searchParams = useSearchParams();
+  const router = useRouter();
+
+  const isPricingInline = searchParams?.get('pricing') === 'true';
 
   const colors = ['#9333ea', '#d97706', '#dc2626', '#0284c7', '#16a34a'];
   const [allResumes, setAllResumes] = useState([]);
@@ -29,8 +35,6 @@ export default function Dashboard() {
   const [resume, setResume] = useState(null);
   const [editResumeId, setEditResumeId] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-
-  const router = useRouter();
 
   const loadAllResumes = async () => {
     try {
@@ -76,16 +80,17 @@ export default function Dashboard() {
       router.push(`/app/builder/${data.resumeId}`);
     } catch (error) {
       toast.error(error?.response?.data?.message || error.message);
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   const editTitle = async (event) => {
     try {
       event.preventDefault();
       const { data } = await api.put(
-        `/api/resumes/update`,
-        { resumeId: editResumeId, resumeData: { title } },
+        `/api/resumes/update/${editResumeId}`,
+        { title },
         { headers: { Authorization: token } }
       );
       setAllResumes(
@@ -120,14 +125,71 @@ export default function Dashboard() {
     }
   }, [token]);
 
+  // =========================================================================
+  // VIEW A: INLINE PRICING PAGE (No routing away, stays in dashboard)
+  // =========================================================================
+  if (isPricingInline) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 py-8">
+        {/* Clean Sub-header with Back Button */}
+        <div className="flex items-center justify-between pb-6 mb-4 border-b border-slate-200">
+          <div>
+            <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Upgrade Plan</h2>
+            <p className="text-xs text-slate-500 mt-1">
+              Select a plan to unlock unlimited tailoring, full ATS breakdown, and LaTeX source export.
+            </p>
+          </div>
+          <button
+            onClick={() => router.push('/app')}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition cursor-pointer"
+          >
+            <ArrowLeft size={13} />
+            <span>Back to My Resumes</span>
+          </button>
+        </div>
+
+        {/* Render Pricing Component Inline */}
+        <div className="-mt-8">
+          <Pricing />
+        </div>
+
+        {/* Minimal Footer */}
+        <div className="mt-16 pt-8 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-4">
+          <p>ResumeFit Technologies • Coimbatore, Tamil Nadu, India • resumefit.dhanushkumar.in</p>
+          <div className="flex items-center gap-4">
+            <Link href="/terms" className="hover:text-green-600 transition">Terms of Service</Link>
+            <span>•</span>
+            <Link href="/privacy" className="hover:text-green-600 transition">Privacy Policy</Link>
+            <span>•</span>
+            <a href="mailto:support@resumefit.com" className="hover:text-green-600 transition">Support</a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // VIEW B: STANDARD DASHBOARD RESUMES LIST
+  // =========================================================================
   return (
     <div>
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <p className="text-2xl font-medium mb-6 bg-gradient-to-r from-slate-600 to-slate-700 bg-clip-text text-transparent sm:hidden">
-          Welcome, {user?.name || 'User'}
-        </p>
+        <div className="flex items-center justify-between mb-6">
+          <p className="text-2xl font-medium bg-gradient-to-r from-slate-700 to-slate-900 bg-clip-text text-transparent">
+            My Resumes
+          </p>
 
-        <div className="flex gap-4 ">
+          {/* Quick inline upgrade link */}
+          <button
+            onClick={() => router.push('/app?pricing=true')}
+            className="sm:hidden flex items-center gap-1 text-xs font-semibold text-green-700 bg-green-50 px-3 py-1.5 rounded-full border border-green-200"
+          >
+            <Sparkles size={12} />
+            <span>Go to Premium</span>
+          </button>
+        </div>
+
+        <div className="flex gap-4">
           <button
             onClick={() => setShowCreateResume(true)}
             className="w-full bg-white sm:max-w-36 h-48 flex flex-col items-center justify-center rounded-lg gap-2 text-slate-600 border border-dashed border-slate-300 group hover:border-indigo-500 hover:shadow-lg transition-all duration-300 cursor-pointer"
@@ -139,7 +201,7 @@ export default function Dashboard() {
           </button>
           <button
             onClick={() => setShowUploadResume(true)}
-            className="w-full bg-white sm:max-w-36 h-48 flex flex-col items-center justify-center rounded-lg gap-2 text-slate-600 border border-dashed border-slate-300 group hover:border-purple-500 hover:shadow-lg transition-all duration-300 cursor-pointer"
+            className="w-full bg-white sm:max-w-36 h-48 flex flex-col items-center justify-center rounded-lg gap-2 text-slate-600 border border-dashed border-slate-300 group hover:purple-500 hover:shadow-lg transition-all duration-300 cursor-pointer"
           >
             <UploadCloudIcon className="size-11 transition-all duration-300 p-2.5 bg-gradient-to-br from-purple-300 to-purple-500 text-white rounded-full" />
             <p className="text-sm group-hover:text-purple-600 transition-all duration-300">
@@ -150,7 +212,7 @@ export default function Dashboard() {
 
         <hr className="border-slate-300 my-6 sm:w-[305px]" />
 
-        <div className="grid grid-cols-2 sm:flex flex-wrap gap-4 ">
+        <div className="grid grid-cols-2 sm:flex flex-wrap gap-4">
           {allResumes.map((item, index) => {
             const baseColor = colors[index % colors.length];
             return (
@@ -200,136 +262,7 @@ export default function Dashboard() {
           })}
         </div>
 
-        {showCreateResume && (
-          <form
-            onSubmit={createResume}
-            onClick={() => setShowCreateResume(false)}
-            className="fixed inset-0 bg-black/70 backdrop-blur bg-opacity-50 z-10 flex items-center justify-center"
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="relative bg-slate-50 border shadow-md rounded-lg w-full max-w-sm p-6"
-            >
-              <h2 className="text-xl font-bold mb-4">Create a Resume</h2>
-              <input
-                onChange={(e) => setTitle(e.target.value)}
-                value={title}
-                type="text"
-                placeholder="Enter resume title"
-                className="w-full px-4 py-2 mb-4 focus:border-green-600 ring-green-600"
-                required
-              />
-
-              <button className="w-full py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors">
-                Create Resume
-              </button>
-              <XIcon
-                className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer transition-colors"
-                onClick={() => {
-                  setShowCreateResume(false);
-                  setTitle('');
-                }}
-              />
-            </div>
-          </form>
-        )}
-
-        {showUploadResume && (
-          <form
-            onSubmit={uploadResume}
-            onClick={() => setShowUploadResume(false)}
-            className="fixed inset-0 bg-black/70 backdrop-blur bg-opacity-50 z-10 flex items-center justify-center"
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="relative bg-slate-50 border shadow-md rounded-lg w-full max-w-sm p-6"
-            >
-              <h2 className="text-xl font-bold mb-4">Upload Resume</h2>
-              <input
-                onChange={(e) => setTitle(e.target.value)}
-                value={title}
-                type="text"
-                placeholder="Enter resume title"
-                className="w-full px-4 py-2 mb-4 focus:border-green-600 ring-green-600"
-                required
-              />
-              <div>
-                <label htmlFor="resume-input" className="block text-sm text-slate-700">
-                  Select resume file
-                  <div className="flex flex-col items-center justify-center gap-2 border group text-slate-400 border-slate-400 border-dashed rounded-md p-4 py-10 my-4 hover:border-green-500 hover:text-green-700 cursor-pointer transition-colors">
-                    {resume ? (
-                      <p className="text-green-700">{resume.name}</p>
-                    ) : (
-                      <>
-                        <UploadCloud className="size-14 stroke-1" />
-                        <p>Upload resume</p>
-                      </>
-                    )}
-                  </div>
-                </label>
-                <input
-                  type="file"
-                  id="resume-input"
-                  accept=".pdf"
-                  hidden
-                  onChange={(e) => setResume(e.target.files[0])}
-                />
-              </div>
-              <button
-                disabled={isLoading}
-                className="w-full py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors flex items-center justify-center gap-2"
-              >
-                {isLoading && (
-                  <LoaderCircleIcon className="animate-spin size-4 text-white" />
-                )}
-                {isLoading ? 'Uploading...' : 'Upload Resume'}
-              </button>
-              <XIcon
-                className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer transition-colors"
-                onClick={() => {
-                  setShowUploadResume(false);
-                  setTitle('');
-                }}
-              />
-            </div>
-          </form>
-        )}
-
-        {editResumeId && (
-          <form
-            onSubmit={editTitle}
-            onClick={() => setEditResumeId('')}
-            className="fixed inset-0 bg-black/70 backdrop-blur bg-opacity-50 z-10 flex items-center justify-center"
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="relative bg-slate-50 border shadow-md rounded-lg w-full max-w-sm p-6"
-            >
-              <h2 className="text-xl font-bold mb-4">Edit Resume Title</h2>
-              <input
-                onChange={(e) => setTitle(e.target.value)}
-                value={title}
-                type="text"
-                placeholder="Enter resume title"
-                className="w-full px-4 py-2 mb-4 focus:border-green-600 ring-green-600"
-                required
-              />
-
-              <button className="w-full py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors">
-                Update
-              </button>
-              <XIcon
-                className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer transition-colors"
-                onClick={() => {
-                  setEditResumeId('');
-                  setTitle('');
-                }}
-              />
-            </div>
-          </form>
-        )}
-      
-        {/* Dashboard Minimal Footer Links (Terms & Services, Privacy, Coimbatore) */}
+        {/* Dashboard Minimal Footer Links */}
         <div id="dashboard-footer-links" className="mt-24 pt-8 border-t border-slate-200/80 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-4">
           <p>ResumeFit Technologies • Coimbatore, Tamil Nadu, India • resumefit.dhanushkumar.in</p>
           <div className="flex items-center gap-4">
@@ -337,12 +270,129 @@ export default function Dashboard() {
             <span>•</span>
             <Link href="/privacy" className="hover:text-green-600 transition">Privacy Policy</Link>
             <span>•</span>
-            <Link href="/pricing" className="hover:text-green-600 transition font-medium text-green-600">Plans &amp; Pricing</Link>
+            <button
+              onClick={() => router.push('/app?pricing=true')}
+              className="hover:text-green-600 transition font-medium text-green-600 cursor-pointer"
+            >
+              Plans &amp; Pricing
+            </button>
             <span>•</span>
             <a href="mailto:support@resumefit.com" className="hover:text-green-600 transition">Support</a>
           </div>
         </div>
       </div>
+
+      {/* Modal: Create Resume */}
+      {showCreateResume && (
+        <form
+          onSubmit={createResume}
+          onClick={() => setShowCreateResume(false)}
+          className="fixed inset-0 bg-black/70 backdrop-blur-xs flex items-center justify-center z-50"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative bg-white border shadow-md rounded-lg w-full max-w-sm p-6"
+          >
+            <h2 className="text-xl font-bold mb-4">Create a Resume</h2>
+            <input
+              type="text"
+              placeholder="Enter resume title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="w-full px-4 py-2 border rounded-lg mb-4 text-sm focus:border-green-600 outline-none"
+              required
+            />
+            <button className="w-full py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm font-semibold">
+              Create
+            </button>
+            <XIcon
+              onClick={() => setShowCreateResume(false)}
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer"
+            />
+          </div>
+        </form>
+      )}
+
+      {/* Modal: Upload Existing */}
+      {showUploadResume && (
+        <form
+          onSubmit={uploadResume}
+          onClick={() => setShowUploadResume(false)}
+          className="fixed inset-0 bg-black/70 backdrop-blur-xs flex items-center justify-center z-50"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative bg-white border shadow-md rounded-lg w-full max-w-sm p-6"
+          >
+            <h2 className="text-xl font-bold mb-4">Upload a Resume</h2>
+            <input
+              type="text"
+              placeholder="Enter resume title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="w-full px-4 py-2 border rounded-lg mb-4 text-sm focus:border-green-600 outline-none"
+              required
+            />
+            <input
+              type="file"
+              accept=".pdf"
+              onChange={(e) => setResume(e.target.files[0])}
+              className="w-full px-4 py-2 border rounded-lg mb-4 text-sm focus:border-green-600 outline-none"
+              required
+            />
+            <button
+              disabled={isLoading}
+              className="w-full py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm font-semibold flex items-center justify-center gap-2"
+            >
+              {isLoading && <LoaderCircleIcon className="animate-spin size-4" />}
+              <span>{isLoading ? 'Processing...' : 'Upload & Parse'}</span>
+            </button>
+            <XIcon
+              onClick={() => setShowUploadResume(false)}
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer"
+            />
+          </div>
+        </form>
+      )}
+
+      {/* Modal: Edit Title */}
+      {editResumeId && (
+        <form
+          onSubmit={editTitle}
+          onClick={() => setEditResumeId('')}
+          className="fixed inset-0 bg-black/70 backdrop-blur-xs flex items-center justify-center z-50"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative bg-white border shadow-md rounded-lg w-full max-w-sm p-6"
+          >
+            <h2 className="text-xl font-bold mb-4">Edit Resume Title</h2>
+            <input
+              type="text"
+              placeholder="Enter resume title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="w-full px-4 py-2 border rounded-lg mb-4 text-sm focus:border-green-600 outline-none"
+              required
+            />
+            <button className="w-full py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm font-semibold">
+              Update
+            </button>
+            <XIcon
+              onClick={() => setEditResumeId('')}
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer"
+            />
+          </div>
+        </form>
+      )}
     </div>
+  );
+}
+
+export default function Dashboard() {
+  return (
+    <Suspense fallback={<div className="p-8 text-center text-slate-400 text-sm">Loading dashboard...</div>}>
+      <DashboardContent />
+    </Suspense>
   );
 }
