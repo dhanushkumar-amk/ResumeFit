@@ -25,9 +25,9 @@ const Hero = () => {
 
           <div className="hidden md:flex items-center gap-8 transition duration-500 text-slate-800">
             <a href="#" className="hover:text-green-600 transition">Home</a>
-            <a href="#pricing" className="hover:text-green-600 transition">Pricing</a>
             <a href="#features" className="hover:text-green-600 transition">Features</a>
             <a href="#testimonials" className="hover:text-green-600 transition">Testimonials</a>
+            <a href="#pricing" className="hover:text-green-600 transition">Pricing</a>
             <a href="#cta" className="hover:text-green-600 transition">Contact</a>
           </div>
 
@@ -82,9 +82,9 @@ const Hero = () => {
           }`}
         >
           <a href="#" className="text-white">Home</a>
-          <a href="#pricing" className="text-white">Pricing</a>
-            <a href="#features" className="text-white">Features</a>
+          <a href="#features" className="text-white">Features</a>
           <a href="#testimonials" className="text-white">Testimonials</a>
+          <a href="#pricing" className="text-white">Pricing</a>
           <a href="#contact" className="text-white">Contact</a>
           <button
             onClick={() => setMenuOpen(false)}
