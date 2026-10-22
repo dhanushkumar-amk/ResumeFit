@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { logout } from '../store/authSlice';
-import { GraduationCap, LogOut } from 'lucide-react';
+import { User } from 'lucide-react';
 
 const Navbar = () => {
   const { user } = useSelector((state) => state.auth);
@@ -18,37 +18,31 @@ const Navbar = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-100">
-      <nav className="flex items-center justify-between max-w-6xl mx-auto px-6 h-16 text-slate-800">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="size-8 rounded-lg bg-green-600 flex items-center justify-center text-white shadow-sm shadow-green-600/20">
-            <GraduationCap className="size-4.5 text-white" />
-          </div>
-          <span className="font-bold text-lg text-slate-900 tracking-tight">ResumeFit</span>
+    <div className="shadow-xs bg-white border-b border-slate-100">
+      <nav className="flex items-center justify-between max-w-7xl mx-auto px-4 sm:px-6 py-3.5 text-slate-800 transition-all">
+        <Link href="/">
+          <img src="/logo.svg" alt="logo" className="h-11 w-auto" />
         </Link>
-
-        <div className="flex items-center gap-4 text-xs">
-          <span className="text-slate-500 font-medium hidden sm:inline">
-            Hi, <strong className="text-slate-900">{user?.name || 'Candidate'}</strong>
-          </span>
-
+        <div className="flex items-center gap-4 text-sm">
           <Link
-            href="/pricing"
-            className="text-slate-600 hover:text-green-600 font-medium transition hidden md:inline"
+            href="/app/profile"
+            className="flex items-center gap-2 hover:text-green-600 transition font-medium text-xs text-slate-700"
+            title="Profile & Settings"
           >
-            Pricing
+            <div className="size-7 rounded-full bg-green-50 border border-green-200 text-green-700 flex items-center justify-center font-bold">
+              {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
+            </div>
+            <span className="max-sm:hidden">Hi, {user?.name}</span>
           </Link>
-
           <button
             onClick={logoutUser}
-            className="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900 border border-slate-200 px-3.5 py-1.5 rounded-full hover:bg-slate-50 transition cursor-pointer active:scale-95 font-medium"
+            className="bg-white hover:bg-slate-50 border border-gray-300 px-6 py-1.5 rounded-full active:scale-95 transition-all text-xs cursor-pointer"
           >
-            <LogOut size={13} />
-            <span>Logout</span>
+            Logout
           </button>
         </div>
       </nav>
-    </header>
+    </div>
   );
 };
 

@@ -7,6 +7,9 @@ import {
     forgotPassword,
     verifyOtp,
     resetPassword,
+    updateProfile,
+    changePassword,
+    deleteAccount,
 } from "../controllers/userController.js";
 import protect from "../middlewares/authMiddleware.js";
 
@@ -20,5 +23,9 @@ userRouter.post('/reset-password', resetPassword);
 
 userRouter.get('/data', protect, getUserById);
 userRouter.get('/resumes', protect, getUserResumes);
+
+userRouter.put('/profile', protect, updateProfile);
+userRouter.put('/change-password', protect, changePassword);
+userRouter.delete('/account', protect, deleteAccount);
 
 export default userRouter;

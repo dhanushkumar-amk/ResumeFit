@@ -236,3 +236,87 @@ export const resetPassword = async (req, res) => {
         return res.status(500).json({ message: error.message });
     }
 };
+
+
+// controller to update user profile (e.g. name)
+// PUT: /api/users/profile
+export const updateProfile = async (req, res) => {
+    try {
+        const userId = req.userId;
+        const { name } = req.body;
+
+        if (!name || !name.trim()) {
+            return res.status(400).json({ message: 'Name is required' });
+        }
+
+        const user = await User.findById(userId);
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        user.name = name.trim();
+        await user.save();
+        user.password = undefined;
+
+        return res.status(200).json({
+            success: true,
+            message: 'Profile updated successfully',
+            user,
+        });
+    } catch (error) {
+        return res.status(500).json({ message: error.message });
+    }
+};
+
+// controller to change password
+// PUT: /api/users/change-password
+export const changePassword = async (req, res) => {
+    try {
+        const userId = req.userId;
+        const { currentPassword, newPassword } = req.body;
+
+        if (!currentPassword || !newPassword) {
+            return res.status(400).json({ message: 'Current password and new password are required' });
+        }
+
+        if (newPassword.length < 6) {
+            return res.status(400).json({ message: 'New password must be at least 6 characters' });
+        }
+
+        const user = await User.findById(userId);
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        if (!user.comparePassword(currentPassword)) {
+            return res.status(400).json({ message: 'Current password is incorrect' });
+        }
+
+        user.password = await bcrypt.hash(newPassword, 10);
+        await user.save();
+
+        return res.status(200).json({
+            success: true,
+            message: 'Password changed successfully',
+        });
+    } catch (error) {
+        return res.status(500).json({ message: error.message });
+    }
+};
+
+// controller to delete account & all data ("Delete My Data" - DPDP Act)
+// DELETE: /api/users/account
+export const deleteAccount = async (req, res) => {
+    try {
+        const userId = req.userId;
+        await Resume.deleteMany({ userId });
+        await User.findByIdAndDelete(userId);
+
+        return res.status(200).json({
+            success: true,
+            message: 'Your account and all associated resumes have been permanently deleted',
+        });
+    } catch (error) {
+        return res.status(500).json({ message: error.message });
+    }
+};
