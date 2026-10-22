@@ -18,8 +18,14 @@ export default function CustomToast({ t }) {
       title = 'Something went wrong';
       description = raw;
     } else if (t.type === 'loading') {
-      title = 'Saving changes...';
-      description = raw || 'Please wait while we update your resume.';
+      title = 'Please wait...';
+      description = raw || 'Processing your request.';
+    } else if (lower.includes('otp') || lower.includes('verification code')) {
+      title = lower.includes('verif') ? 'OTP Verified!' : 'OTP Code Sent!';
+      description = raw;
+    } else if (lower.includes('password')) {
+      title = 'Password Updated!';
+      description = raw;
     } else if (lower.includes('link') || lower.includes('public') || lower.includes('visibility')) {
       title = 'Successfully saved!';
       description = 'Anyone with a link can now view this file.';
@@ -35,8 +41,8 @@ export default function CustomToast({ t }) {
     } else if (lower.includes('upload')) {
       title = 'Resume uploaded!';
       description = raw;
-    } else if (lower.includes('login') || lower.includes('welcome')) {
-      title = 'Welcome back!';
+    } else if (lower.includes('login') || lower.includes('welcome') || lower.includes('account created')) {
+      title = 'Welcome to ResumeFit!';
       description = raw;
     } else {
       title = 'Successfully saved!';
@@ -62,7 +68,7 @@ export default function CustomToast({ t }) {
         </svg>
       );
     }
-    // Success / default (User's custom SVG)
+    // Success / default
     return (
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0 mt-0.5">
         <path d="M16.5 8.31V9a7.5 7.5 0 1 1-4.447-6.855M16.5 3 9 10.508l-2.25-2.25" stroke="#22C55E" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
