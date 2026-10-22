@@ -31,7 +31,8 @@ export const registerUser = async (req, res) => {
         const newUser = await User.create({
             name,
             email,
-            password: hashedPassword
+            password: hashedPassword,
+            credits: 2
         });
 
         // Send welcome email in background
@@ -103,7 +104,7 @@ export const getUserResumes = async (req, res) => {
         const userId = req.userId;
 
         // return user resumes
-        const resumes = await Resume.find({ userId });
+        const resumes = await Resume.find({ userId }).sort({ updatedAt: -1 });
         return res.status(200).json({ resumes });
     } catch (error) {
         return res.status(400).json({ message: error.message });

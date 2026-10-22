@@ -58,7 +58,7 @@ const Navbar = () => {
               title="2 Credits remaining"
             >
               <Coins size={14} className="text-amber-500 shrink-0" />
-              <span>2</span>
+              <span>{user.credits !== undefined ? user.credits : 2}</span>
               <span className="text-slate-500 font-normal text-[11px] hidden sm:inline">Credits</span>
             </div>
 
