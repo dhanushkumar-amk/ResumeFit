@@ -1,4 +1,5 @@
-import React from 'react'
+import React from 'react';
+import ScrollReveal from './ScrollReveal';
 import Title from './Title'
 import { BookUserIcon } from 'lucide-react'
 
@@ -51,6 +52,7 @@ const Testimonial = () => {
 
   return (
     <>
+    <ScrollReveal animation='fade-up' className='w-full flex justify-center'>
     <div id='testimonials' className='flex flex-col items-center my-10 scroll-mt-12'>
     <div className="flex items-center gap-2 text-sm text-green-600 bg-green-400/10 rounded-full px-6 py-1.5">
         <BookUserIcon className="size-4.5 stroke-green-600"/>
@@ -58,6 +60,8 @@ const Testimonial = () => {
     </div>
     <Title title="Don't just take our words" description="Hear how freshers and developers tailor resumes and beat ATS filters with ResumeFit."/>
     </div>
+    </ScrollReveal>
+    <ScrollReveal animation="fade-up" delay={150} className="w-full">
     <div className="marquee-row w-full mx-auto max-w-5xl overflow-hidden relative">
         <div className="absolute left-0 top-0 h-full w-20 z-10 pointer-events-none bg-gradient-to-r from-white to-transparent"></div>
         <div className="marquee-inner flex transform-gpu min-w-[200%] pt-10 pb-5">
@@ -77,6 +81,7 @@ const Testimonial = () => {
         </div>
         <div className="absolute right-0 top-0 h-full w-20 md:w-40 z-10 pointer-events-none bg-gradient-to-l from-white to-transparent"></div>
     </div>
+    </ScrollReveal>
     <style>{`
     @keyframes marqueeScroll {
         0% { transform: translateX(0%); }

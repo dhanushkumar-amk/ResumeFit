@@ -3,6 +3,7 @@
 import { Gauge, FileCode, Palette, Zap } from 'lucide-react';
 import React, { useState } from 'react';
 import Title from './Title';
+import ScrollReveal from './ScrollReveal';
 
 const Features = () => {
     const [hoveredIndex, setHoveredIndex] = useState(0);
@@ -39,43 +40,49 @@ const Features = () => {
 
     return (
         <div id='features' className='flex flex-col items-center my-10 scroll-mt-12'>
-            <div className="flex items-center gap-2 text-sm text-green-600 bg-green-400/10 rounded-full px-6 py-1.5">
-                <Zap width={14} />
-                <span>Smart Features</span>
-            </div>
-            <Title
-                title='Everything You Need to Get Hired'
-                description='Create, optimize, and customize job-winning resumes tailored to industry standards and hiring managers.'
-            />
-
-            <div className="flex flex-col md:flex-row items-center xl:-mt-10">
-                <img
-                    className="max-w-2xl w-full xl:-ml-32"
-                    src="https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/features/group-image-1.png"
-                    alt="Resume features preview"
+            <ScrollReveal animation="fade-up" className="flex flex-col items-center">
+                <div className="flex items-center gap-2 text-sm text-green-600 bg-green-400/10 rounded-full px-6 py-1.5">
+                    <Zap width={14} />
+                    <span>Smart Features</span>
+                </div>
+                <Title
+                    title='Everything You Need to Get Hired'
+                    description='Create, optimize, and customize job-winning resumes tailored to industry standards and hiring managers.'
                 />
+            </ScrollReveal>
+
+            <div className="flex flex-col md:flex-row items-center xl:-mt-10 overflow-hidden">
+                <ScrollReveal animation="fade-right" delay={150} className="max-w-2xl w-full xl:-ml-32">
+                    <img
+                        className="w-full"
+                        src="https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/features/group-image-1.png"
+                        alt="Resume features preview"
+                    />
+                </ScrollReveal>
+
                 <div className="px-4 md:px-0 space-y-2">
                     {featuresList.map((feature, idx) => {
                         const Icon = feature.icon;
                         const isActive = hoveredIndex === idx;
                         return (
-                            <div
-                                key={idx}
-                                onMouseEnter={() => setHoveredIndex(idx)}
-                                className="flex items-center justify-center gap-6 max-w-md group cursor-pointer"
-                            >
+                            <ScrollReveal key={idx} animation="fade-left" delay={idx * 120}>
                                 <div
-                                    className={`p-6 border border-transparent ${feature.borderHover} ${feature.bgHover} flex gap-4 rounded-xl transition-all duration-200 w-full ${
-                                        isActive ? feature.activeBorder : ''
-                                    }`}
+                                    onMouseEnter={() => setHoveredIndex(idx)}
+                                    className="flex items-center justify-center gap-6 max-w-md group cursor-pointer"
                                 >
-                                    <Icon className={`size-6 shrink-0 ${feature.iconColor}`} />
-                                    <div className="space-y-1">
-                                        <h3 className="text-base font-semibold text-slate-800">{feature.title}</h3>
-                                        <p className="text-sm text-slate-600 max-w-xs leading-relaxed">{feature.description}</p>
+                                    <div
+                                        className={`p-6 border border-transparent ${feature.borderHover} ${feature.bgHover} flex gap-4 rounded-xl transition-all duration-200 w-full ${
+                                            isActive ? feature.activeBorder : ''
+                                        }`}
+                                    >
+                                        <Icon className={`size-6 shrink-0 ${feature.iconColor}`} />
+                                        <div className="space-y-1">
+                                            <h3 className="text-base font-semibold text-slate-800">{feature.title}</h3>
+                                            <p className="text-sm text-slate-600 max-w-xs leading-relaxed">{feature.description}</p>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                            </ScrollReveal>
                         );
                     })}
                 </div>

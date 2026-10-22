@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import ScrollReveal from './ScrollReveal';
 import { useSelector } from 'react-redux';
 import Link from 'next/link';
 
@@ -101,6 +102,7 @@ const Hero = () => {
           <div className="absolute top-28 xl:top-10 -z-10 left-1/4 size-72 sm:size-96 xl:size-120 2xl:size-132 bg-green-300 blur-[100px] opacity-30"></div>
 
           {/* Avatars + Stars */}
+          <ScrollReveal animation="fade-down" delay={100}>
           <div className="flex items-center mt-24">
             <div className="flex -space-x-3 pr-3">
               <img
@@ -156,20 +158,26 @@ const Hero = () => {
               <p className="text-sm text-gray-700">Used by freshers & developers across India</p>
             </div>
           </div>
+          </ScrollReveal>
 
           {/* Headline + CTA */}
+          <ScrollReveal animation="fade-up" delay={200} className="w-full flex justify-center">
           <h1 className="text-5xl md:text-6xl font-semibold max-w-5xl text-center mt-4 md:leading-[70px]">
             Tailor your resume to any job in{' '}
             <span className=" bg-gradient-to-r from-green-700 to-green-600 bg-clip-text text-transparent text-nowrap">
               60 seconds.
             </span>
           </h1>
+          </ScrollReveal>
 
+          <ScrollReveal animation="fade-up" delay={300}>
           <p className="max-w-xl text-center text-base my-7 text-slate-600">
             Get an instant ATS match score with missing keyword chips, a tailored resume, and a matching cover letter delivered as a clean LaTeX-built PDF. No signup trap.
           </p>
+          </ScrollReveal>
 
           {/* CTA Buttons */}
+          <ScrollReveal animation="fade-up" delay={400}>
           <div className="flex items-center gap-4 ">
             <Link
               href="/app"
@@ -213,7 +221,9 @@ const Hero = () => {
               <span>Try demo</span>
             </button>
           </div>
+          </ScrollReveal>
 
+          <ScrollReveal animation="fade-up" delay={500} className="w-full flex flex-col items-center">
           <p className="py-6 text-slate-600 mt-14">Trusted by job seekers placed at leading tech companies</p>
 
           <div
@@ -224,6 +234,7 @@ const Hero = () => {
               <img key={index} src={logo} alt="company logo" className="h-6 w-auto max-w-xs" />
             ))}
           </div>
+          </ScrollReveal>
         </div>
       </div>
     </>
