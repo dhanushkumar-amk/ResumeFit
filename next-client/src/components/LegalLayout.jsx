@@ -2,115 +2,96 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, GraduationCap, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, GraduationCap } from 'lucide-react';
 
-export default function LegalLayout({ title, subtitle, badge = "Legal Document", effectiveDate = "October 2026", children }) {
-  const navLinks = [
-    { label: "About", href: "/about" },
-    { label: "Pricing", href: "/pricing" },
+export default function LegalLayout({
+  title,
+  subtitle,
+  badge = "Policy Document",
+  effectiveDate = "October 2026",
+  children
+}) {
+  const links = [
     { label: "Terms", href: "/terms" },
     { label: "Privacy", href: "/privacy" },
     { label: "Refunds", href: "/refund" },
     { label: "Shipping", href: "/shipping" },
+    { label: "Pricing", href: "/pricing" },
+    { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50/70 text-slate-800 flex flex-col justify-between selection:bg-green-100 selection:text-green-800">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="size-9 rounded-xl bg-gradient-to-tr from-green-600 to-emerald-500 flex items-center justify-center text-white shadow-sm shadow-green-500/20 group-hover:scale-105 transition">
-              <GraduationCap className="size-5 text-white" />
+    <div className="min-h-screen bg-white text-slate-800 flex flex-col justify-between selection:bg-green-100 selection:text-green-900">
+      {/* Sleek Minimal Header */}
+      <header className="border-b border-slate-100 bg-white/90 backdrop-blur-md sticky top-0 z-40">
+        <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2.5">
+            <div className="size-8 rounded-lg bg-green-600 flex items-center justify-center text-white shadow-sm shadow-green-600/20">
+              <GraduationCap className="size-4.5 text-white" />
             </div>
-            <span className="font-bold text-xl tracking-tight text-zinc-900">ResumeFit</span>
+            <span className="font-bold text-lg text-slate-900 tracking-tight">ResumeFit</span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-            {navLinks.map((item, idx) => (
-              <Link key={idx} href={item.href} className="hover:text-green-600 transition">
+          {/* Minimal Quick Links */}
+          <nav className="hidden md:flex items-center gap-5 text-xs font-medium text-slate-500">
+            {links.map((item, idx) => (
+              <Link key={idx} href={item.href} className="hover:text-slate-900 transition">
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition"
-            >
-              <ArrowLeft size={15} />
-              <span>Back to Home</span>
-            </Link>
-            <Link
-              href="/app"
-              className="hidden sm:inline-flex items-center text-xs sm:text-sm font-medium bg-green-600 hover:bg-green-700 text-white px-4 py-1.5 rounded-full shadow-sm shadow-green-600/20 transition"
-            >
-              Launch App
-            </Link>
-          </div>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 px-3.5 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 transition"
+          >
+            <ArrowLeft size={13} />
+            <span>Home</span>
+          </Link>
         </div>
       </header>
 
-      {/* Main Content Container */}
-      <main className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-12 md:py-16 flex-1">
-        {/* Header Banner */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-10 shadow-sm mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-green-700 border border-green-200/60 mb-4">
-            <ShieldCheck size={14} />
-            <span>{badge}</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
+      {/* Spacious, Clean Document Body (Notion / Apple style) */}
+      <main className="max-w-3xl mx-auto w-full px-6 py-14 sm:py-20 flex-1">
+        {/* Title & Metadata with Generous Whitespace */}
+        <div className="mb-14 pb-8 border-b border-slate-100">
+          <span className="text-xs font-semibold uppercase tracking-wider text-green-600 bg-green-50 px-2.5 py-1 rounded-full border border-green-200/50">
+            {badge}
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-4 mb-3">
             {title}
           </h1>
           {subtitle && (
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-4">
+            <p className="text-slate-500 text-base leading-relaxed max-w-2xl mt-3">
               {subtitle}
             </p>
           )}
-          <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-400 pt-4 border-t border-slate-100">
-            <span>Effective Date: <strong className="text-slate-600 font-semibold">{effectiveDate}</strong></span>
+
+          <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400 mt-6 pt-6 border-t border-slate-50">
+            <span>Effective: <strong className="text-slate-600 font-medium">{effectiveDate}</strong></span>
             <span>•</span>
-            <span>Applies to: <strong className="text-slate-600 font-semibold">ResumeFit (resumefit.dhanushkumar.in)</strong></span>
+            <span>resumefit.dhanushkumar.in</span>
             <span>•</span>
-            <span>Jurisdiction: <strong className="text-slate-600 font-semibold">Coimbatore, Tamil Nadu, India</strong></span>
+            <span>Coimbatore, Tamil Nadu, India</span>
           </div>
         </div>
 
-        {/* Document Body */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-10 shadow-sm prose prose-slate max-w-none prose-headings:font-bold prose-headings:text-slate-900 prose-h2:text-xl prose-h2:border-b prose-h2:border-slate-100 prose-h2:pb-3 prose-h2:mt-8 prose-p:text-slate-600 prose-p:leading-relaxed prose-li:text-slate-600">
+        {/* Minimalist Document Content */}
+        <div className="space-y-10 text-[15px] leading-relaxed text-slate-600 font-normal">
           {children}
         </div>
       </main>
 
-      {/* Compliance Footer */}
-      <footer className="bg-white border-t border-slate-200/80 py-12 px-4 sm:px-6 mt-16 text-xs text-slate-500">
-        <div className="max-w-6xl mx-auto space-y-6">
-          <div className="flex flex-wrap justify-between items-center gap-4 pb-6 border-b border-slate-100">
-            <div className="flex items-center gap-2">
-              <div className="size-6 rounded-lg bg-green-600 flex items-center justify-center text-white">
-                <GraduationCap size={14} />
-              </div>
-              <span className="font-bold text-slate-900 text-sm">ResumeFit Technologies</span>
-            </div>
-            <div className="flex flex-wrap gap-4 text-slate-600 font-medium">
-              {navLinks.map((item, idx) => (
-                <Link key={idx} href={item.href} className="hover:text-green-600 transition">
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <p className="max-w-xl text-slate-500 leading-relaxed">
-              ResumeFit Technologies • Coimbatore, Tamil Nadu & Bengaluru, India • resumefit.dhanushkumar.in • Support: support@resumefit.com • +91 98765 43210
-            </p>
-            <p className="text-slate-400 shrink-0">
-              © 2026 ResumeFit. All rights reserved.
-            </p>
-          </div>
+      {/* Clean Minimal Footer */}
+      <footer className="border-t border-slate-100 py-10 px-6 mt-20 text-center text-xs text-slate-400">
+        <div className="max-w-3xl mx-auto space-y-2">
+          <p className="text-slate-500">
+            ResumeFit Technologies • Coimbatore, Tamil Nadu 641001, India • resumefit.dhanushkumar.in
+          </p>
+          <p>
+            Support: <a href="mailto:support@resumefit.com" className="text-green-600 hover:underline">support@resumefit.com</a> • © 2026 ResumeFit. All rights reserved.
+          </p>
         </div>
       </footer>
     </div>

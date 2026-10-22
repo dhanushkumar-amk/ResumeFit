@@ -33,11 +33,11 @@ export default function AboutPage() {
 
       <h2>Company Overview</h2>
       <p>
-        ResumeFit is operated by <strong>ResumeFit Technologies</strong>, an Indian digital software venture based out of Coimbatore, Tamil Nadu & Bengaluru, India (resumefit.dhanushkumar.in).
+        ResumeFit is operated by <strong>ResumeFit Technologies</strong>, an Indian digital software venture based out of Coimbatore, Tamil Nadu, India (resumefit.dhanushkumar.in).
       </p>
       <ul>
         <li><strong>Entity Name:</strong> ResumeFit Technologies</li>
-        <li><strong>Headquarters:</strong> Coimbatore, Tamil Nadu 641001 & Bengaluru, Karnataka, India • resumefit.dhanushkumar.in</li>
+        <li><strong>Headquarters:</strong> Coimbatore, Tamil Nadu 641001, India • resumefit.dhanushkumar.in</li>
         <li><strong>Contact:</strong> <a href="mailto:support@resumefit.com" className="text-green-600 font-medium hover:underline">support@resumefit.com</a> | +91 98765 43210</li>
       </ul>
 

@@ -42,7 +42,7 @@ const Footer = () => {
 
         <div className="flex flex-col max-md:items-center max-md:text-center gap-2 items-end">
           <p className="max-w-64 text-slate-600 leading-relaxed">
-            ResumeFit Technologies • Coimbatore, Tamil Nadu & Bengaluru, India • resumefit.dhanushkumar.in • Support: support@resumefit.com
+            ResumeFit Technologies • Coimbatore, Tamil Nadu, India • resumefit.dhanushkumar.in • Support: support@resumefit.com
           </p>
           <div className="flex items-center gap-4 mt-3">
             <a href="https://dribbble.com/" target="_blank" rel="noreferrer">
