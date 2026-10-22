@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Resume Builder - Complete Project & UI Architecture Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+  }
+
+  body {
+    font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #1e293b;
+    background: #ffffff;
+    line-height: 1.55;
+    font-size: 13.5px;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3, h4 {
+    color: #0f172a;
+    font-weight: 700;
+    margin-top: 1.4em;
+    margin-bottom: 0.5em;
+  }
+
+  h1 {
+    font-size: 26px;
+    border-bottom: 3px solid #22c55e;
+    padding-bottom: 10px;
+    margin-top: 0;
+  }
+
+  h2 {
+    font-size: 19px;
+    border-bottom: 1.5px solid #e2e8f0;
+    padding-bottom: 6px;
+    color: #047857;
+    page-break-after: avoid;
+  }
+
+  h3 {
+    font-size: 15px;
+    color: #1e293b;
+    margin-top: 1em;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin-top: 0.3em;
+    margin-bottom: 0.7em;
+  }
+
+  .subtitle {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: -6px;
+    margin-bottom: 24px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 9999px;
+    background: #ecfdf5;
+    color: #059669;
+    border: 1px solid #a7f3d0;
+  }
+
+  .badge-purple { background: #f3e8ff; color: #7e22ce; border-color: #d8b4fe; }
+  .badge-blue { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+  .badge-red { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px 0;
+    font-size: 12.5px;
+    page-break-inside: avoid;
+  }
+
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 7px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-weight: 600;
+  }
+
+  tr:nth-child(even) {
+    background-color: #fcfcfd;
+  }
+
+  .swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-right: 6px;
+    border: 1px solid rgba(0,0,0,0.15);
+  }
+
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin: 14px 0 20px 0;
+  }
+
+  .palette-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+    background: #f8fafc;
+    font-size: 11px;
+  }
+
+  .palette-color {
+    height: 28px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+  }
+
+  pre, code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+  }
+
+  code {
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 2px 5px;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+  }
+
+  pre {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+    line-height: 1.45;
+    page-break-inside: avoid;
+  }
+
+  .alert {
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin: 12px 0;
+    border-left: 4px solid;
+    font-size: 12.5px;
+    page-break-inside: avoid;
+  }
+
+  .alert-warning {
+    background: #fffbeb;
+    border-color: #f59e0b;
+    color: #92400e;
+  }
+
+  .alert-info {
+    background: #f0fdf4;
+    border-color: #22c55e;
+    color: #166534;
+  }
+
+  .alert-danger {
+    background: #fef2f2;
+    border-color: #ef4444;
+    color: #991b1b;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 12px 0;
+    page-break-inside: avoid;
+  }
+
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+
+  .card h4 {
+    margin: 0 0 6px 0;
+    color: #0f172a;
+    font-size: 13.5px;
+  }
+
+  footer.doc-footer {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid #cbd5e1;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 11px;
+    page-break-before: avoid;
+  }
+</style>
+</head>
+<body>
+
+  <!-- COVER / HEADER -->
+  <h1>AI Resume Builder (Full-Stack)</h1>
+  <div class="subtitle">Complete Technical Architecture, UI Design System, API Documentation &amp; Setup Guide</div>
+
+  <div class="alert alert-info">
+    <strong>Project Summary:</strong> A production-grade MERN web application delivering AI-assisted resume generation, client-side PDF extraction, 4 bespoke resume layouts, automated ImageKit profile picture background removal, real-time live preview, and public link sharing.
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2>1. Technology Stack</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Component</th>
+        <th>Framework / Library</th>
+        <th>Version</th>
+        <th>Purpose &amp; Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Frontend</strong></td>
+        <td>React</td>
+        <td>19.1.1</td>
+        <td>Component-based UI rendering with latest Concurrent features</td>
+      </tr>
+      <tr>
+        <td><strong>Bundler &amp; Tooling</strong></td>
+        <td>Vite</td>
+        <td>7.1.7</td>
+        <td>Instant HMR &amp; lightning-fast production build bundling</td>
+      </tr>
+      <tr>
+        <td><strong>CSS Styling</strong></td>
+        <td>Tailwind CSS</td>
+        <td>4.1.13</td>
+        <td>Utility-first responsive styles with <code>@tailwindcss/vite</code></td>
+      </tr>
+      <tr>
+        <td><strong>State Store</strong></td>
+        <td>Redux Toolkit</td>
+        <td>2.9.0</td>
+        <td>Global auth token and session management (<code>authSlice</code>)</td>
+      </tr>
+      <tr>
+        <td><strong>Routing</strong></td>
+        <td>React Router DOM</td>
+        <td>7.9.3</td>
+        <td>Declarative client-side routing &amp; route parameter parsing</td>
+      </tr>
+      <tr>
+        <td><strong>PDF Parsing</strong></td>
+        <td>react-pdftotext</td>
+        <td>1.3.4</td>
+        <td>Extracts raw textual content from uploaded PDF resumes in browser</td>
+      </tr>
+      <tr>
+        <td><strong>Icons &amp; Notifications</strong></td>
+        <td>Lucide React &amp; react-hot-toast</td>
+        <td>Latest</td>
+        <td>Modern SVG iconography &amp; dynamic feedback toasts</td>
+      </tr>
+      <tr>
+        <td><strong>Backend Server</strong></td>
+        <td>Express / Node.js</td>
+        <td>5.1.0</td>
+        <td>REST API server utilizing ES Module syntax</td>
+      </tr>
+      <tr>
+        <td><strong>Database &amp; ODM</strong></td>
+        <td>MongoDB &amp; Mongoose</td>
+        <td>8.18.3</td>
+        <td>Document storage for users and full resume trees</td>
+      </tr>
+      <tr>
+        <td><strong>AI Engine</strong></td>
+        <td>OpenAI SDK &rarr; Google Gemini</td>
+        <td>6.1.0</td>
+        <td>Gemini API integration via OpenAI-compatible endpoint</td>
+      </tr>
+      <tr>
+        <td><strong>Media CDN</strong></td>
+        <td>ImageKit Node SDK</td>
+        <td>7.1.0</td>
+        <td>Face-detect cropping &amp; background removal (<code>e-bgremove</code>)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 2 -->
+  <h2>2. Database Schemas (Mongoose)</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h4>User Model (<code>server/models/User.js</code>)</h4>
+      <ul>
+        <li><code>name</code> (String, required) &mdash; Full candidate name.</li>
+        <li><code>email</code> (String, required, unique) &mdash; Login email.</li>
+        <li><code>password</code> (String, required) &mdash; Bcrypt hashed password.</li>
+        <li><code>comparePassword(pwd)</code> &mdash; Synchronous bcrypt verification.</li>
+        <li><code>timestamps: true</code> &mdash; Automatic createdAt &amp; updatedAt.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Resume Model (<code>server/models/Resume.js</code>)</h4>
+      <ul>
+        <li><code>userId</code> (ObjectId, Ref: User) &mdash; Document owner.</li>
+        <li><code>title</code> (String) &mdash; Friendly resume label.</li>
+        <li><code>public</code> (Boolean) &mdash; Public sharable visibility toggle.</li>
+        <li><code>template</code> (String) &mdash; classic, modern, minimal, minimal-image.</li>
+        <li><code>accent_color</code> (String) &mdash; Custom hex accent code.</li>
+        <li><code>personal_info</code> (Object) &mdash; Name, email, phone, location, links, image.</li>
+        <li><code>experience[]</code> &mdash; Company, role, start/end date, description.</li>
+        <li><code>education[]</code> &mdash; Institution, degree, field, graduation, GPA.</li>
+        <li><code>project[]</code> &mdash; Project name, technology/type, details.</li>
+        <li><code>skills[]</code> &mdash; Array of competency strings.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 3 -->
+  <h2>3. Complete UI &amp; Page Architecture</h2>
+
+  <h3>A. Pages Breakdown</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Page Route</th>
+        <th>Component File</th>
+        <th>Access Level</th>
+        <th>Core Functions &amp; Capabilities</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>/</code></td>
+        <td><code>pages/Home.jsx</code></td>
+        <td>Public</td>
+        <td>Landing page with Hero banner, feature grid, interactive demos, testimonials, and CTA.</td>
+      </tr>
+      <tr>
+        <td><code>/app</code> (Conditional)</td>
+        <td><code>pages/Login.jsx</code></td>
+        <td>Public</td>
+        <td>Card layout toggling between Login and Sign up. Stores JWT token in Redux &amp; localStorage.</td>
+      </tr>
+      <tr>
+        <td><code>/app</code></td>
+        <td><code>pages/Dashboard.jsx</code></td>
+        <td>Protected</td>
+        <td>User hub listing all resumes. Features "Create Blank" and "AI Upload PDF" modals, renaming, and deletion.</td>
+      </tr>
+      <tr>
+        <td><code>/app/builder/:id</code></td>
+        <td><code>pages/ResumeBuilder.jsx</code></td>
+        <td>Protected</td>
+        <td>Split-screen editor (5-col input panel vs 7-col live sheet preview) with step-by-step progress tracker.</td>
+      </tr>
+      <tr>
+        <td><code>/view/:id</code></td>
+        <td><code>pages/Preview.jsx</code></td>
+        <td>Public</td>
+        <td>Public read-only showcase view when <code>public: true</code>, allowing recruiters direct access.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>B. Resume Builder Forms &amp; Inputs</h3>
+  <ul>
+    <li><strong>Personal Info:</strong> Full name, title, contact information, social links, profile photo uploader, and iOS-style background removal toggle.</li>
+    <li><strong>Professional Summary:</strong> Rich summary textarea with an <em>"AI Enhance"</em> button to generate an ATS-friendly hook in 1 click.</li>
+    <li><strong>Work Experience:</strong> Dynamic list of positions with company, dates, current employment checkbox, and <em>"AI Enhance Description"</em>.</li>
+    <li><strong>Education:</strong> Academic history with institution, degree, major/field, graduation date, and GPA.</li>
+    <li><strong>Projects:</strong> Portfolio projects with titles, technologies/categories, and scope descriptions.</li>
+    <li><strong>Skills:</strong> Tag generator with Enter-key submission and one-click removal badges.</li>
+  </ul>
+
+  <!-- SECTION 4 -->
+  <h2>4. The 4 Resume Templates</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Template ID</th>
+        <th>Component</th>
+        <th>Visual Identity &amp; Layout Strategy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>classic</code></td>
+        <td><code>ClassicTemplate.jsx</code></td>
+        <td>Centered header, prominent bold name, horizontal rule colored in accent, traditional vertical section stack. Ideal for corporate &amp; legal.</td>
+      </tr>
+      <tr>
+        <td><code>modern</code></td>
+        <td><code>ModernTemplate.jsx</code></td>
+        <td>Full-width dynamic header banner colored in accent hex with white typography, two-column contact info, clean divided subsections.</td>
+      </tr>
+      <tr>
+        <td><code>minimal</code></td>
+        <td><code>MinimalTemplate.jsx</code></td>
+        <td>Typography-first, ultra-thin headers, widely-tracked uppercase section dividers, generous proportional whitespace without heavy borders.</td>
+      </tr>
+      <tr>
+        <td><code>minimal-image</code></td>
+        <td><code>MinimalImageTemplate.jsx</code></td>
+        <td>3-column grid structure: Left sidebar (1-col) with circular cropped portrait, contact info, and skills; Main section (2-col) for experience.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 5 -->
+  <h2>5. Design Tokens &amp; Color System</h2>
+
+  <h3>A. UI Theme Palette</h3>
+  <div class="palette-grid">
+    <div class="palette-card">
+      <div class="palette-color" style="background: #22c55e;"></div>
+      <strong>Primary Brand</strong><br><code>#22C55E</code>
+    </div>
+    <div class="palette-card">
+      <div class="palette-color" style="background: #0f172a;"></div>
+      <strong>Headings</strong><br><code>#0F172A</code>
+    </div>
+    <div class="palette-card">
+      <div class="palette-color" style="background: #64748b;"></div>
+      <strong>Body Text</strong><br><code>#64748B</code>
+    </div>
+    <div class="palette-card">
+      <div class="palette-color" style="background: #f8fafc; border: 1px solid #cbd5e1;"></div>
+      <strong>Background</strong><br><code>#F8FAFC</code>
+    </div>
+    <div class="palette-card">
+      <div class="palette-color" style="background: #ffffff; border: 1px solid #cbd5e1;"></div>
+      <strong>Card Surface</strong><br><code>#FFFFFF</code>
+    </div>
+  </div>
+
+  <h3>B. 10 Preset Accent Colors (from <code>ColorPicker.jsx</code>)</h3>
+  <div class="palette-grid">
+    <div class="palette-card"><div class="palette-color" style="background: #3B82F6;"></div><strong>Blue (Default)</strong><br><code>#3B82F6</code></div>
+    <div class="palette-card"><div class="palette-color" style="background: #6366F1;"></div><strong>Indigo</strong><br><code>#6366F1</code></div>
+    <div class="palette-card"><div class="palette-color" style="background: #8B5CF6;"></div><strong>Purple</strong><br><code>#8B5CF6</code></div>
+    <div class="palette-card"><div class="palette-color" style="background: #10B981;"></div><strong>Green</strong><br><code>#10B981</code></div>
+    <div class="palette-card"><div class="palette-color" style="background: #EF4444;"></div><strong>Red</strong><br><code>#EF4444</code></div>
+    <div class="palette-card"><div class="palette-color" style="background: #F97316;"></div><strong>Orange</strong><br><code>#F97316</code></div>
+    <div class="palette-card"><div class="palette-color" style="background: #14B8A6;"></div><strong>Teal</strong><br><code>#14B8A6</code></div>
+    <div class="palette-card"><div class="palette-color" style="background: #EC4899;"></div><strong>Pink</strong><br><code>#EC4899</code></div>
+    <div class="palette-card"><div class="palette-color" style="background: #6B7280;"></div><strong>Gray</strong><br><code>#6B7280</code></div>
+    <div class="palette-card"><div class="palette-color" style="background: #1F2937;"></div><strong>Black</strong><br><code>#1F2937</code></div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <h2>6. REST API Endpoints Specification</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th>Endpoint Path</th>
+        <th>Auth</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge">POST</span></td>
+        <td><code>/api/users/register</code></td>
+        <td>No</td>
+        <td>Registers user with name, email, password; returns JWT token &amp; user profile.</td>
+      </tr>
+      <tr>
+        <td><span class="badge">POST</span></td>
+        <td><code>/api/users/login</code></td>
+        <td>No</td>
+        <td>Authenticates email &amp; password; issues fresh JWT session token.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-blue badge">GET</span></td>
+        <td><code>/api/users/data</code></td>
+        <td>Yes</td>
+        <td>Validates authorization header token and returns profile data.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-blue badge">GET</span></td>
+        <td><code>/api/users/resumes</code></td>
+        <td>Yes</td>
+        <td>Fetches all resume records owned by the authenticated user.</td>
+      </tr>
+      <tr>
+        <td><span class="badge">POST</span></td>
+        <td><code>/api/resumes/create</code></td>
+        <td>Yes</td>
+        <td>Initializes a blank resume with title.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-purple badge">PUT</span></td>
+        <td><code>/api/resumes/update</code></td>
+        <td>Yes</td>
+        <td>Multipart endpoint to update sections, colors, visibility, and upload photo.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-blue badge">GET</span></td>
+        <td><code>/api/resumes/get/:resumeId</code></td>
+        <td>Yes</td>
+        <td>Loads full document structure for editing in builder.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-blue badge">GET</span></td>
+        <td><code>/api/resumes/public/:resumeId</code></td>
+        <td>No</td>
+        <td>Public endpoint serving resume if <code>public: true</code>.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-red badge">DELETE</span></td>
+        <td><code>/api/resumes/delete/:resumeId</code></td>
+        <td>Yes</td>
+        <td>Deletes resume document permanently.</td>
+      </tr>
+      <tr>
+        <td><span class="badge">POST</span></td>
+        <td><code>/api/ai/enhance-pro-sum</code></td>
+        <td>Yes</td>
+        <td>Rewrites user summary into 1&ndash;2 ATS-optimized sentences.</td>
+      </tr>
+      <tr>
+        <td><span class="badge">POST</span></td>
+        <td><code>/api/ai/enhance-job-desc</code></td>
+        <td>Yes</td>
+        <td>Converts experience notes into action-driven achievement bullets.</td>
+      </tr>
+      <tr>
+        <td><span class="badge">POST</span></td>
+        <td><code>/api/ai/upload-resume</code></td>
+        <td>Yes</td>
+        <td>Extracts structured JSON resume data from raw PDF text via LLM.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 7 -->
+  <h2>7. Environment Setup &amp; Configuration</h2>
+
+  <h3>Server Configuration (<code>server/.env</code>)</h3>
+  <pre><code>PORT = 3000
+JWT_SECRET = "your_secure_random_jwt_secret_key"
+
+# MongoDB Atlas connection URI without trailing slash:
+MONGODB_URI = "mongodb+srv://&lt;username&gt;:&lt;password&gt;@resumefit.9se3vpt.mongodb.net"
+
+# ImageKit Private Key (Ensure closing quote is present):
+IMAGEKIT_PRIVATE_KEY = "private_m99NjsL2AZE2szBT7EsUnJDDJ6E="
+
+# Google Gemini API via OpenAI-compatible endpoint:
+OPENAI_API_KEY = "AQ.Ab8RN6JD2ulnaZnZly8w7YZqe2XtkmBpfur4G8qRhBT1JHD5Yg"
+OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+OPENAI_MODEL = "gemini-1.5-flash"</code></pre>
+
+  <h3>Client Configuration (<code>client/.env</code>)</h3>
+  <pre><code>VITE_BASE_URL = "http://localhost:3000"</code></pre>
+
+  <!-- SECTION 8 -->
+  <h2>8. Critical Code Bug Fixes &amp; Troubleshooting</h2>
+
+  <div class="alert alert-danger">
+    <strong>1. Fix in <code>server/controllers/resumeController.js</code> (Line 114):</strong><br>
+    <strong>Buggy:</strong> <code>const resume = await Resume.findByIdAndUpdate({userId, _id: resumeId}, resumeDataCopy, {new: true})</code><br>
+    <strong>Solution:</strong> Change to <code>Resume.findOneAndUpdate({userId, _id: resumeId}, resumeDataCopy, {new: true})</code>.<br>
+    <em>Why:</em> <code>findByIdAndUpdate</code> expects a single ID string as first parameter. An object causes a fatal <code>Cast to ObjectId failed</code> error.
+  </div>
+
+  <div class="alert alert-danger">
+    <strong>2. Fix in <code>server/.env</code> (Line 10):</strong><br>
+    <strong>Buggy:</strong> <code>OPENAI_MODEL="gemini-2.5-flash"</code><br>
+    <strong>Solution:</strong> Change to <code>OPENAI_MODEL="gemini-1.5-flash"</code>.<br>
+    <em>Why:</em> Model version <code>2.5-flash</code> does not exist on Gemini API, returning <code>404 Not Found</code> on all AI routes.
+  </div>
+
+  <div class="alert alert-warning">
+    <strong>3. Fix in <code>client/src/components/ExperienceForm.jsx</code> (Line 41):</strong><br>
+    <strong>Buggy:</strong> <code>await api.post('api/ai/enhance-job-desc', ...)</code><br>
+    <strong>Solution:</strong> Change to <code>await api.post('/api/ai/enhance-job-desc', ...)</code> (missing leading slash).
+  </div>
+
+  <div class="alert alert-warning">
+    <strong>4. Fix in <code>server/configs/db.js</code> (Line 18):</strong><br>
+    <strong>Buggy:</strong> <code>await mongoose.connect(`${mongodbURI}/${projectName}`)</code><br>
+    <strong>Solution:</strong> Use <code>await mongoose.connect(mongodbURI, { dbName: 'resume-builder' })</code> to prevent invalid URI issues when query params are present.
+  </div>
+
+  <footer class="doc-footer">
+    AI Resume Builder &bull; Full-Stack Technical Documentation &bull; Generated Automatically
+  </footer>
+
+</body>
+</html>
