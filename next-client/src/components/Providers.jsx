@@ -1,21 +1,21 @@
-use client;
+"use client";
 
-import React, { useEffect } from react;
-import { Provider, useDispatch } from react-redux;
-import { store } from ../store/store;
-import { login, setLoading } from ../store/authSlice;
-import api from ../configs/api;
-import { Toaster } from react-hot-toast;
+import React, { useEffect } from 'react';
+import { Provider, useDispatch } from 'react-redux';
+import { store } from '../store/store';
+import { login, setLoading } from '../store/authSlice';
+import api from '../configs/api';
+import { Toaster } from 'react-hot-toast';
 
 function AuthInitializer({ children }) {
   const dispatch = useDispatch();
 
   const getUserData = async () => {
     try {
-      if (typeof window !== undefined) {
-        const token = localStorage.getItem(token);
+      if (typeof window !== 'undefined') {
+        const token = localStorage.getItem('token');
         if (token) {
-          const { data } = await api.get(/api/users/data, {
+          const { data } = await api.get('/api/users/data', {
             headers: { Authorization: token },
           });
           if (data.user) {

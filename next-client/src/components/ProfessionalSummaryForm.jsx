@@ -1,3 +1,5 @@
+"use client";
+
 import { Loader2, Sparkles } from 'lucide-react'
 import React, { useState } from 'react'
 import { useSelector } from 'react-redux'

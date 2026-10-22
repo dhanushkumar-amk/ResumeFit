@@ -1,35 +1,39 @@
-use client;
+"use client";
 
-import React from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import { logout } from '../store/authSlice'
+import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { logout } from '../store/authSlice';
 
 const Navbar = () => {
+  const { user } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
+  const router = useRouter();
 
-   const {user} = useSelector(state => state.auth)
-   const dispatch = useDispatch()
-   const router = useRouter()
-
-    const logoutUser = ()=>{
-        router.push('/')
-        dispatch(logout())
-    }
+  const logoutUser = () => {
+    router.push('/');
+    dispatch(logout());
+  };
 
   return (
-    <div className='shadow bg-white'>
-      <nav className='flex items-center justify-between max-w-7xl mx-auto px-4 py-3.5 text-slate-800 transition-all'>
-        <Link href='/'>
-            <img src=/logo.svg alt=logo className=h-11 w-auto />
+    <div className="shadow bg-white">
+      <nav className="flex items-center justify-between max-w-7xl mx-auto px-4 py-3.5 text-slate-800 transition-all">
+        <Link href="/">
+          <img src="/logo.svg" alt="logo" className="h-11 w-auto" />
         </Link>
-        <div className='flex items-center gap-4 text-sm'>
-            <p className='max-sm:hidden'>Hi, {user?.name}</p>
-            <button onClick={logoutUser} className='bg-white hover:bg-slate-50 border border-gray-300 px-7 py-1.5 rounded-full active:scale-95 transition-all'>Logout</button>
+        <div className="flex items-center gap-4 text-sm">
+          <p className="max-sm:hidden">Hi, {user?.name}</p>
+          <button
+            onClick={logoutUser}
+            className="bg-white hover:bg-slate-50 border border-gray-300 px-7 py-1.5 rounded-full active:scale-95 transition-all"
+          >
+            Logout
+          </button>
         </div>
       </nav>
     </div>
-  )
-}
+  );
+};
 
-export default Navbar
+export default Navbar;

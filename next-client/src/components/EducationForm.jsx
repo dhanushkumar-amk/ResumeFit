@@ -1,3 +1,5 @@
+"use client";
+
 import { GraduationCap, Plus, Trash2 } from 'lucide-react';
 import React from 'react'
 

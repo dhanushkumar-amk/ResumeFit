@@ -1,26 +1,26 @@
-use client;
+"use client";
 
-import React from 'react'
-import Navbar from '../../components/Navbar'
-import { useSelector } from 'react-redux'
-import Loader from '../../components/Loader'
-import Login from '../../components/Login'
+import React from 'react';
+import Navbar from '../../components/Navbar';
+import { useSelector } from 'react-redux';
+import Loader from '../../components/Loader';
+import Login from '../../components/Login';
 
 export default function AppLayout({ children }) {
-  const { user, loading } = useSelector(state => state.auth)
+  const { user, loading } = useSelector((state) => state.auth);
 
   if (loading) {
-    return <Loader />
+    return <Loader />;
   }
 
   if (!user) {
-    return <Login />
+    return <Login />;
   }
 
   return (
-    <div className='min-h-screen bg-gray-50'>
+    <div className="min-h-screen bg-gray-50">
       <Navbar />
       {children}
     </div>
-  )
+  );
 }

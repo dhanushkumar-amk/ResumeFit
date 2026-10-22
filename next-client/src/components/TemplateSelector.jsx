@@ -1,3 +1,5 @@
+"use client";
+
 import { Check, Layout } from 'lucide-react'
 import React, { useState } from 'react'
 

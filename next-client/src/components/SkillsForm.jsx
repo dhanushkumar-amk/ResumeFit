@@ -1,3 +1,5 @@
+"use client";
+
 import { Plus, Sparkles, X } from 'lucide-react'
 import React, { useState } from 'react'
 
