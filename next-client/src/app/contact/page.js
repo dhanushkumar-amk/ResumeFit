@@ -41,7 +41,7 @@ export default function ContactPage() {
               <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Registered & Operating Address</p>
               <p className="text-sm font-medium text-slate-800 leading-snug mt-0.5">
                 ResumeFit Technologies<br />
-                Coimbatore, Tamil Nadu 641001 &amp; Bengaluru, Karnataka, India<br />
+                Coimbatore, Tamil Nadu 641001, India<br />
                 Web: resumefit.dhanushkumar.in
               </p>
             </div>

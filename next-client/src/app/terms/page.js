@@ -91,7 +91,7 @@ export default function TermsPage() {
 
       <section className="space-y-2 pt-6 border-t border-slate-100 text-sm text-slate-500">
         <p className="font-semibold text-slate-800">ResumeFit Technologies</p>
-        <p>Coimbatore, Tamil Nadu 641001 &amp; Bengaluru, Karnataka, India • resumefit.dhanushkumar.in</p>
+        <p>Coimbatore, Tamil Nadu 641001, India • resumefit.dhanushkumar.in</p>
         <p>Email: <a href="mailto:support@resumefit.com" className="text-green-600 hover:underline">support@resumefit.com</a> | Phone: +91 98765 43210</p>
       </section>
     </LegalLayout>

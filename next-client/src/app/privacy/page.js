@@ -71,7 +71,7 @@ export default function PrivacyPage() {
         <div className="bg-slate-50 rounded-xl p-5 border border-slate-100 text-sm space-y-1 text-slate-700">
           <p className="font-semibold text-slate-900">Dhanush Kumar — Grievance Officer</p>
           <p>ResumeFit Technologies</p>
-          <p>Coimbatore, Tamil Nadu 641001 &amp; Bengaluru, Karnataka, India</p>
+          <p>Coimbatore, Tamil Nadu 641001, India</p>
           <p>Email: <a href="mailto:grievance@resumefit.com" className="text-green-600 hover:underline">grievance@resumefit.com</a></p>
           <p className="text-xs text-slate-500 pt-2">Acknowledgment within 48 hours • Resolution within 15 to 30 days.</p>
         </div>
