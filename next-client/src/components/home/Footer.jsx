@@ -69,7 +69,7 @@ const Footer = () => {
             ResumeFit Technologies, 4th Floor, Startup Hub, Koramangala 5th Block, Bengaluru, Karnataka 560095, India | support@resumefit.com | +91 98765 43210
           </p>
           <p className="shrink-0 text-center">
-            © {new Date().getFullYear()} ResumeFit. All rights reserved.
+            © 2026 ResumeFit. All rights reserved.
           </p>
         </div>
       </div>

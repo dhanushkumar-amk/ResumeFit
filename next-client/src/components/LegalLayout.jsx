@@ -108,7 +108,7 @@ export default function LegalLayout({ title, subtitle, badge = "Legal Document",
               ResumeFit Technologies • 4th Floor, Startup Hub, Koramangala 5th Block, Bengaluru, Karnataka 560095, India. Support: support@resumefit.com • +91 98765 43210
             </p>
             <p className="text-slate-400 shrink-0">
-              © {new Date().getFullYear()} ResumeFit. All rights reserved.
+              © 2026 ResumeFit. All rights reserved.
             </p>
           </div>
         </div>
