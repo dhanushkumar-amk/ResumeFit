@@ -6,18 +6,13 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
-  Check,
   CheckCircle2,
   Trash2,
   LoaderCircle,
   Eye,
   EyeOff,
-  ExternalLink,
-  Shield,
-  CreditCard,
   User as UserIcon,
   KeyRound,
-  AlertTriangle,
 } from 'lucide-react';
 import api from '../../../configs/api';
 import { updateUser, logout } from '../../../store/authSlice';
@@ -125,68 +120,50 @@ export default function ProfilePage() {
 
   return (
     <div className="min-h-screen bg-[#fafafa] text-zinc-900 pb-28">
-      {/* Page Header Container */}
+      {/* Header Container */}
       <div className="bg-white border-b border-zinc-200/80">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-0">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs text-zinc-500 mb-4">
+          <div className="flex items-center gap-2 text-xs text-zinc-500 mb-2">
             <Link href="/app" className="hover:text-zinc-900 transition flex items-center gap-1 font-medium">
               <ArrowLeft size={13} />
               <span>Dashboard</span>
             </Link>
             <span>/</span>
-            <span className="text-zinc-800 font-medium">Settings</span>
+            <span className="text-zinc-800 font-medium">Profile Settings</span>
           </div>
 
-          {/* Heading */}
-          <div className="pb-6">
-            <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
-              Account Settings
-            </h1>
-            <p className="text-sm text-zinc-500 mt-1">
-              Manage your personal information, authentication credentials, and subscription.
-            </p>
-          </div>
-
-          {/* Secondary Tab Bar (Linear / Vercel style) */}
-          <div className="flex items-center gap-6 text-sm font-medium border-t border-zinc-100 pt-1 -mb-px">
-            <span className="text-zinc-950 border-b-2 border-zinc-950 py-3 text-xs sm:text-sm font-semibold">
-              General
-            </span>
-            <Link
-              href="/pricing"
-              className="text-zinc-500 hover:text-zinc-900 py-3 text-xs sm:text-sm transition flex items-center gap-1"
-            >
-              <span>Plans &amp; Billing</span>
-              <ExternalLink size={12} className="opacity-60" />
-            </Link>
-            <Link
-              href="/app"
-              className="text-zinc-500 hover:text-zinc-900 py-3 text-xs sm:text-sm transition"
-            >
-              My Resumes
-            </Link>
-          </div>
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
+            Profile Settings
+          </h1>
+          <p className="text-xs sm:text-sm text-zinc-500 mt-1">
+            Manage your personal profile information and authentication credentials.
+          </p>
         </div>
       </div>
 
       {/* Main Content Area */}
       <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
 
-        {/* ===================== CARD 1: PROFILE INFORMATION ===================== */}
+        {/* ===================== CARD 1: PERSONAL INFORMATION ===================== */}
         <section className="bg-white rounded-xl border border-zinc-200/80 shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden">
           <form onSubmit={handleUpdateProfile}>
             <div className="p-6 sm:p-7 space-y-6">
-              <div>
-                <h2 className="text-base font-semibold text-zinc-900">Personal Information</h2>
-                <p className="text-xs text-zinc-500 mt-0.5">
-                  Update your display name across your tailored resumes and account exports.
-                </p>
+              <div className="flex items-center gap-2">
+                <div className="p-2 rounded-lg bg-zinc-100 text-zinc-700">
+                  <UserIcon size={16} />
+                </div>
+                <div>
+                  <h2 className="text-base font-semibold text-zinc-900">Personal Information</h2>
+                  <p className="text-xs text-zinc-500">
+                    Your display name appears on your tailored resumes and account exports.
+                  </p>
+                </div>
               </div>
 
-              {/* Avatar + Info Banner */}
-              <div className="flex items-center gap-4 py-2">
-                <div className="size-14 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-800 font-bold text-lg flex items-center justify-center shrink-0 select-none">
+              {/* Monogram Avatar & Email */}
+              <div className="flex items-center gap-4 py-2 border-y border-zinc-100">
+                <div className="size-14 rounded-full bg-green-50 border border-green-200 text-green-700 font-bold text-lg flex items-center justify-center shrink-0 select-none shadow-xs">
                   {userInitial}
                 </div>
                 <div>
@@ -195,7 +172,7 @@ export default function ProfilePage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-1">
                 <div>
                   <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                     Full Name
@@ -209,7 +186,7 @@ export default function ProfilePage() {
                     className="w-full bg-white border border-zinc-300 rounded-lg h-9 px-3 text-sm text-zinc-900 placeholder-zinc-400 focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 outline-none transition"
                   />
                   <p className="text-[11px] text-zinc-400 mt-1.5">
-                    This will appear at the top of your tailored resumes.
+                    Displayed at the top of generated resumes.
                   </p>
                 </div>
 
@@ -229,13 +206,13 @@ export default function ProfilePage() {
                     className="w-full bg-zinc-50 border border-zinc-200 rounded-lg h-9 px-3 text-sm text-zinc-500 cursor-not-allowed select-none"
                   />
                   <p className="text-[11px] text-zinc-400 mt-1.5">
-                    Your primary authentication email managed via Resend OTP.
+                    Primary authentication email managed via Resend OTP.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Footer Bar */}
+            {/* Action Footer */}
             <div className="bg-zinc-50/70 border-t border-zinc-100 px-6 sm:px-7 py-3 flex items-center justify-between">
               <span className="text-xs text-zinc-400">
                 Please use 32 characters maximum.
@@ -252,18 +229,23 @@ export default function ProfilePage() {
           </form>
         </section>
 
-        {/* ===================== CARD 2: SECURITY & PASSWORD ===================== */}
+        {/* ===================== CARD 2: PASSWORD & SECURITY ===================== */}
         <section className="bg-white rounded-xl border border-zinc-200/80 shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden">
           <form onSubmit={handleChangePassword}>
             <div className="p-6 sm:p-7 space-y-6">
-              <div>
-                <h2 className="text-base font-semibold text-zinc-900">Password &amp; Security</h2>
-                <p className="text-xs text-zinc-500 mt-0.5">
-                  Update your password to keep your account safe.
-                </p>
+              <div className="flex items-center gap-2">
+                <div className="p-2 rounded-lg bg-zinc-100 text-zinc-700">
+                  <KeyRound size={16} />
+                </div>
+                <div>
+                  <h2 className="text-base font-semibold text-zinc-900">Password &amp; Security</h2>
+                  <p className="text-xs text-zinc-500">
+                    Update your account password to maintain secure access.
+                  </p>
+                </div>
               </div>
 
-              <div className="max-w-md space-y-4">
+              <div className="max-w-md space-y-4 pt-1">
                 <div>
                   <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                     Current Password
@@ -330,7 +312,7 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            {/* Footer Bar */}
+            {/* Action Footer */}
             <div className="bg-zinc-50/70 border-t border-zinc-100 px-6 sm:px-7 py-3 flex items-center justify-between">
               <span className="text-xs text-zinc-400">
                 Minimum 6 characters.
@@ -347,58 +329,12 @@ export default function ProfilePage() {
           </form>
         </section>
 
-        {/* ===================== CARD 3: ACTIVE PLAN & BILLING ===================== */}
-        <section className="bg-white rounded-xl border border-zinc-200/80 shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden">
-          <div className="p-6 sm:p-7">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <h2 className="text-base font-semibold text-zinc-900">Active Subscription</h2>
-                <p className="text-xs text-zinc-500 mt-0.5">
-                  Review your current plan quotas, tailoring limits, and features.
-                </p>
-              </div>
-
-              <span className="inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/60 w-fit">
-                Free Tier
-              </span>
-            </div>
-
-            <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-              <div className="p-3.5 rounded-lg bg-zinc-50 border border-zinc-100">
-                <span className="text-zinc-400 font-medium block mb-1">Tailored Resumes</span>
-                <span className="text-zinc-900 font-bold text-sm">2 Total Runs</span>
-              </div>
-              <div className="p-3.5 rounded-lg bg-zinc-50 border border-zinc-100">
-                <span className="text-zinc-400 font-medium block mb-1">ATS Match Engine</span>
-                <span className="text-zinc-900 font-bold text-sm">Included</span>
-              </div>
-              <div className="p-3.5 rounded-lg bg-zinc-50 border border-zinc-100">
-                <span className="text-zinc-400 font-medium block mb-1">LaTeX &amp; PDF</span>
-                <span className="text-zinc-900 font-bold text-sm">Classic Templates</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-zinc-50/70 border-t border-zinc-100 px-6 sm:px-7 py-3 flex items-center justify-between">
-            <span className="text-xs text-zinc-500">
-              Need more tailorings or cover letters?
-            </span>
-            <Link
-              href="/pricing"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 hover:text-emerald-800 hover:underline"
-            >
-              <span>Upgrade to Monthly Pass (₹199)</span>
-              <ExternalLink size={12} />
-            </Link>
-          </div>
-        </section>
-
-        {/* ===================== CARD 4: DANGER ZONE (DPDP ACT) ===================== */}
+        {/* ===================== CARD 3: DANGER ZONE (DPDP ACT) ===================== */}
         <section className="bg-white rounded-xl border border-red-200 shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden">
           <div className="p-6 sm:p-7">
             <h2 className="text-base font-semibold text-red-900">Delete Account &amp; Personal Data</h2>
             <p className="text-xs text-zinc-600 mt-1 max-w-xl leading-relaxed">
-              In accordance with India's Digital Personal Data Protection Act, 2023 (DPDP Act), you can permanently erase your account, all generated LaTeX source files, and saved resumes. This action is irreversible.
+              In accordance with India's Digital Personal Data Protection Act, 2023 (DPDP Act), you can permanently erase your account, all generated LaTeX source files, and saved resumes. This action cannot be reversed.
             </p>
           </div>
 

@@ -1,150 +1,137 @@
 "use client";
 
 import React from 'react';
-import LegalLayout from '../../components/LegalLayout';
 import Link from 'next/link';
-import { Check } from 'lucide-react';
+import { 
+  HelpCircle, 
+  ShieldCheck, 
+  CreditCard, 
+  RefreshCw, 
+  ArrowRight
+} from 'lucide-react';
+import Navbar from '../../components/Navbar';
+import Pricing from '../../components/home/Pricing';
+import Footer from '../../components/home/Footer';
 
-export default function PricingDetailsPage() {
-  const plans = [
+export default function PricingPage() {
+  const faqs = [
     {
-      name: "Free Tier",
-      price: "₹0",
-      period: "forever",
-      description: "Ideal for testing and your initial applications.",
-      badge: null,
-      isPopular: false,
-      btnText: "Start Free",
-      btnClass: "border-2 border-slate-800 text-slate-900 hover:bg-slate-50",
-      features: [
-        "2 tailored resumes total",
-        "Paste job description or link",
-        "1 job-title web search",
-        "ATS score & top 3 missing keywords",
-        "Classic & Modern templates",
-        "1 clean PDF download",
-        "1 saved resume in dashboard",
-      ],
-      notIncluded: [
-        "Matching cover letter generator",
-        ".tex LaTeX source code export",
-      ]
+      q: "What counts as one tailored resume?",
+      a: "One tailoring equals adapting your resume to one specific job description or role. Switching between templates, editing your details, proofreading, and re-downloading PDFs do not consume any extra tailorings."
     },
     {
-      name: "Monthly Pass",
-      price: "₹199",
-      period: "for 30 days",
-      description: "Best for active job hunters & fresh graduates.",
-      badge: "Most Popular",
-      isPopular: true,
-      btnText: "Get 30-Day Pass",
-      btnClass: "bg-green-600 hover:bg-green-700 text-white shadow-lg shadow-green-600/25",
-      features: [
-        "10 tailored resumes per month",
-        "Job-title web search included",
-        "10 company web searches per month",
-        "Full ATS breakdown & all missing keywords",
-        "All templates + new formats first",
-        "1 matching cover letter per tailoring",
-        "Unlimited PDF downloads",
-        "10 saved resumes",
-        ".tex LaTeX source export included",
-        "One-time 30-day pass, no auto-renewal",
-      ],
-      notIncluded: []
+      q: "Are there any sneaky recurring subscriptions?",
+      a: "Never. We strongly believe job hunters shouldn't be trapped in zombie subscriptions. All paid plans are strictly one-time payments with zero automatic renewals."
     },
     {
-      name: "Lifetime Founder",
-      price: "₹1,499",
-      period: "one-time payment",
-      description: "Founder offer: limited to the first 100 buyers.",
-      badge: "Founder Offer",
-      isPopular: false,
-      btnText: "Claim Founder Offer",
-      btnClass: "bg-zinc-950 hover:bg-zinc-900 text-white",
-      features: [
-        "20 tailored resumes per month",
-        "20 company web searches per month",
-        "Full ATS breakdown & keyword sources",
-        "All templates with priority early access",
-        "Matching cover letter per tailoring",
-        "Unlimited PDF downloads",
-        "25 saved resumes",
-        ".tex LaTeX source export included",
-        "Continuous access for the life of the service",
-        "No recurring subscriptions or traps",
-      ],
-      notIncluded: []
+      q: "Which payment methods are accepted?",
+      a: "We support 100% secure checkouts via Razorpay, including UPI (Google Pay, PhonePe, Paytm, CRED), Net Banking across 50+ Indian banks, and all major Credit and Debit cards."
+    },
+    {
+      q: "Are taxes included in the prices?",
+      a: "Yes. The prices you see (₹0, ₹199, ₹1,499) are completely transparent and all-inclusive. You will never encounter unexpected fees or taxes added at checkout."
+    },
+    {
+      q: "Can I export the raw LaTeX source code?",
+      a: "Yes! Both the Monthly Pass and Lifetime Founder plans include full .tex LaTeX source export, allowing you to edit offline in Overleaf or TeXstudio whenever you need."
+    },
+    {
+      q: "What if I need help or have questions?",
+      a: "Our team is based in Coimbatore, Tamil Nadu. Reach out anytime at support@resumefit.com and we will assist you promptly within 24 hours."
     }
   ];
 
   return (
-    <LegalLayout
-      title="Pricing Details & Plan Limits"
-      subtitle="Transparent, upfront pricing in Indian Rupees (₹). No hidden surprise paywalls, and absolutely no sneaky auto-renewing subscriptions."
-      badge="Honest Pricing Policy"
-      effectiveDate="October 2026"
-    >
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 not-prose my-6 items-stretch">
-        {plans.map((p, idx) => (
-          <div
-            key={idx}
-            className={`rounded-2xl border-[2.5px] p-6 flex flex-col justify-between bg-white ${
-              p.isPopular ? 'border-green-600 shadow-xl shadow-green-600/10' : 'border-slate-200'
-            }`}
-          >
-            <div>
-              <div className="flex justify-between items-center mb-2">
-                <h3 className="font-bold text-lg text-slate-900">{p.name}</h3>
-                {p.badge && (
-                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-green-100 text-green-700">
-                    {p.badge}
-                  </span>
-                )}
+    <div className="min-h-screen bg-white text-slate-900 flex flex-col justify-between selection:bg-green-100 selection:text-green-900">
+      {/* Universal Global Navbar */}
+      <Navbar />
+
+      {/* Main Content */}
+      <main className="grow">
+        {/* Exact Home Pricing Section Component */}
+        <Pricing />
+
+        {/* Transparent Guarantee Badges */}
+        <section className="max-w-[1120px] mx-auto px-6 py-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div className="flex items-start gap-3.5">
+              <div className="p-2.5 rounded-xl bg-green-100 text-green-700 shrink-0">
+                <RefreshCw size={18} />
               </div>
-              <p className="text-xs text-slate-500 mb-4">{p.description}</p>
-              <div className="flex items-baseline gap-1 mb-4">
-                <span className="text-3xl font-extrabold text-slate-900">{p.price}</span>
-                <span className="text-xs text-slate-500">/ {p.period}</span>
+              <div>
+                <h4 className="text-sm font-bold text-slate-900">No Auto-Renewals</h4>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Pay once for 30 days or Lifetime. We will never silently rebill your card or UPI handle.
+                </p>
               </div>
-              <hr className="border-slate-100 my-4" />
-              <ul className="space-y-2.5 text-xs text-slate-700">
-                {p.features.map((feat, fIdx) => (
-                  <li key={fIdx} className="flex items-start gap-2">
-                    <Check size={14} className="text-green-600 shrink-0 mt-0.5" />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-                {p.notIncluded.map((feat, fIdx) => (
-                  <li key={'not-' + fIdx} className="flex items-start gap-2 text-slate-400 line-through">
-                    <span className="shrink-0">•</span>
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
 
-            <Link
-              href="/app"
-              className={`mt-6 w-full text-center py-2.5 rounded-xl font-medium text-xs block transition active:scale-95 ${p.btnClass}`}
-            >
-              {p.btnText}
+            <div className="flex items-start gap-3.5">
+              <div className="p-2.5 rounded-xl bg-green-100 text-green-700 shrink-0">
+                <CreditCard size={18} />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-slate-900">Transparent Pricing</h4>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                  All prices in Indian Rupees (₹) with all taxes included. Zero convenience or gateway surcharges.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3.5">
+              <div className="p-2.5 rounded-xl bg-green-100 text-green-700 shrink-0">
+                <ShieldCheck size={18} />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-slate-900">ATS Optimization</h4>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Industry standard LaTeX typesetting engineered to score 85%+ on modern recruiting algorithms.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Pricing Frequently Asked Questions */}
+        <section className="max-w-[1120px] mx-auto px-6 py-16">
+          <div className="text-center max-w-xl mx-auto mb-12">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-green-700 bg-green-100/70 px-3.5 py-1 rounded-full mb-3">
+              <HelpCircle size={13} />
+              <span>Got Questions?</span>
+            </div>
+            <h3 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
+              Frequently Asked Questions
+            </h3>
+            <p className="text-xs md:text-sm text-slate-500 mt-2">
+              Everything you need to know about our plans, payments, and tailoring limits.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {faqs.map((faq, index) => (
+              <div
+                key={index}
+                className="p-5 rounded-xl border border-slate-200/90 bg-white hover:border-slate-300 transition-colors"
+              >
+                <h4 className="text-sm font-bold text-slate-900 mb-2">{faq.q}</h4>
+                <p className="text-xs text-slate-600 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Quick Support Callout */}
+          <div className="mt-12 text-center text-xs text-slate-500">
+            <span>Have a specific billing question? </span>
+            <Link href="/contact" className="text-green-600 font-semibold hover:underline inline-flex items-center gap-0.5">
+              <span>Contact our team in Coimbatore</span>
+              <ArrowRight size={11} />
             </Link>
           </div>
-        ))}
-      </div>
+        </section>
+      </main>
 
-      <h2>What Counts as One Tailored Resume?</h2>
-      <p>
-        One tailoring equals <strong>one resume adapted to one specific job description</strong>. Editing details, switching between different LaTeX templates, proofreading, and re-downloading do <strong>not</strong> consume additional tailorings.
-      </p>
-
-      <h2>Payment Method & Tax Information</h2>
-      <ul>
-        <li>Payments are processed securely via <strong>Razorpay</strong>, supporting UPI (Google Pay, PhonePe, Paytm), Net Banking, Credit Cards, and Debit Cards.</li>
-        <li>Prices are displayed in Indian Rupees (₹) and include all applicable taxes.</li>
-        <li>Refunds are governed by our <a href="/refund" className="text-green-600 font-medium hover:underline">Cancellation and Refund Policy</a>.</li>
-      </ul>
-    </LegalLayout>
+      {/* Universal Footer */}
+      <Footer />
+    </div>
   );
 }
