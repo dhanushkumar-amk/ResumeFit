@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { logout } from '../store/authSlice';
-import { Sparkles, Menu, X, Coins } from 'lucide-react';
+import { Sparkles, Menu, X, Coins, User, LogOut } from 'lucide-react';
 
 const Navbar = () => {
   const { user } = useSelector((state) => state.auth);
@@ -13,18 +13,33 @@ const Navbar = () => {
   const router = useRouter();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
+
+  const dropdownRef = useRef(null);
 
   const logoutUser = () => {
+    setProfileDropdownOpen(false);
     router.push('/');
     dispatch(logout());
   };
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setProfileDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const userInitial = user?.name ? user.name.charAt(0).toUpperCase() : 'U';
   const isHomePage = pathname === '/';
 
   // =========================================================================
-  // 1. AUTHENTICATED USER NAVBAR (Matches exact Home UI styling)
-  // Clean, uncluttered: Credits icon + number, Go to Premium, Profile, Logout
+  // 1. AUTHENTICATED USER NAVBAR (Matches exact Home UI dimensions & styling)
+  // Clean: Credits (icon + number), "Go to Premium", and Avatar with Dropdown
   // =========================================================================
   if (user) {
     return (
@@ -35,11 +50,11 @@ const Navbar = () => {
             <img src="/logo.svg" alt="ResumeFit" className="h-11 w-auto" />
           </Link>
 
-          {/* Right Controls: Credits (Icon + Number), Go to Premium, Profile, Logout */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            {/* Credits Icon with Number (No Free Tier label) */}
+          {/* Right Action Items: Credits, Go to Premium, Avatar Dropdown */}
+          <div className="flex items-center gap-3 md:gap-4">
+            {/* Credits Icon with Number */}
             <div
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/90 border border-slate-200 text-xs font-semibold text-slate-800"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800"
               title="2 Credits remaining"
             >
               <Coins size={14} className="text-amber-500 shrink-0" />
@@ -50,38 +65,61 @@ const Navbar = () => {
             {/* Go to Premium Button */}
             <Link
               href="/app?pricing=true"
-              className="px-5 py-2 bg-green-500 hover:bg-green-600 active:scale-95 transition-all rounded-full text-white text-xs font-semibold shadow-sm shadow-green-500/20 flex items-center gap-1.5 shrink-0 cursor-pointer"
+              className="px-6 py-2 bg-green-500 hover:bg-green-600 active:scale-95 transition-all rounded-full text-white text-xs font-semibold shadow-sm shadow-green-500/20 flex items-center gap-1.5 shrink-0 cursor-pointer"
             >
               <Sparkles size={13} className="text-white" />
               <span>Go to Premium</span>
             </Link>
 
-            {/* User Profile Pill */}
-            <Link
-              href="/app/profile"
-              className={
-                'flex items-center gap-2 px-3 py-1.5 rounded-full border transition active:scale-95 ' +
-                (pathname === '/app/profile'
-                  ? 'border-green-600 bg-green-50/50'
-                  : 'border-slate-300 hover:bg-slate-50')
-              }
-              title="Profile & Settings"
-            >
-              <div className="size-6 rounded-full bg-green-500 text-white flex items-center justify-center font-bold text-xs select-none">
+            {/* Profile Avatar with Dropdown */}
+            <div className="relative" ref={dropdownRef}>
+              <button
+                onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
+                className="size-9 rounded-full bg-green-500 hover:bg-green-600 active:scale-95 text-white font-bold text-xs flex items-center justify-center transition-all shadow-sm shadow-green-500/25 ring-2 ring-white hover:ring-green-300 cursor-pointer select-none"
+                aria-label="User profile menu"
+                aria-expanded={profileDropdownOpen}
+              >
                 {userInitial}
-              </div>
-              <span className="text-xs font-semibold text-slate-700 max-w-[120px] truncate max-sm:hidden">
-                Hi, {user.name}
-              </span>
-            </Link>
+              </button>
 
-            {/* Logout Action */}
-            <button
-              onClick={logoutUser}
-              className="px-5 py-2 border border-slate-300 active:scale-95 hover:bg-slate-50 transition-all rounded-full text-slate-700 hover:text-slate-900 text-xs font-semibold cursor-pointer"
-            >
-              Logout
-            </button>
+              {/* Profile Dropdown Menu */}
+              {profileDropdownOpen && (
+                <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-100 py-1.5 z-50 transition-all">
+                  {/* User Info Header */}
+                  <div className="px-4 py-2.5 border-b border-slate-100">
+                    <p className="text-xs font-bold text-slate-900 truncate">
+                      {user?.name || 'User Account'}
+                    </p>
+                    <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                      {user?.email}
+                    </p>
+                  </div>
+
+                  {/* Dropdown Options */}
+                  <div className="py-1">
+                    <Link
+                      href="/app/profile"
+                      onClick={() => setProfileDropdownOpen(false)}
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-green-600 transition"
+                    >
+                      <User size={14} className="text-slate-400" />
+                      <span>View Profile</span>
+                    </Link>
+                  </div>
+
+                  {/* Logout Item */}
+                  <div className="pt-1 border-t border-slate-100">
+                    <button
+                      onClick={logoutUser}
+                      className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-red-600 hover:bg-red-50 transition cursor-pointer"
+                    >
+                      <LogOut size={14} />
+                      <span>Logout</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </nav>
       </header>
