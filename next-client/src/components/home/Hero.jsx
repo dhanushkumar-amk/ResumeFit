@@ -9,11 +9,11 @@ const Hero = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const logos = [
-    'https://saasly.prebuiltui.com/assets/companies-logo/instagram.svg',
-    'https://saasly.prebuiltui.com/assets/companies-logo/framer.svg',
-    'https://saasly.prebuiltui.com/assets/companies-logo/microsoft.svg',
-    'https://saasly.prebuiltui.com/assets/companies-logo/huawei.svg',
-    'https://saasly.prebuiltui.com/assets/companies-logo/walmart.svg',
+    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 28' height='24'><text y='20' font-family='sans-serif' font-weight='700' font-size='20' fill='%2364748b'>Google</text></svg>",
+    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 115 28' height='24'><rect y='4' width='8' height='8' fill='%23f25022'/><rect x='10' y='4' width='8' height='8' fill='%237fba00'/><rect y='14' width='8' height='8' fill='%2300a4ef'/><rect x='10' y='14' width='8' height='8' fill='%23ffb900'/><text x='24' y='19' font-family='sans-serif' font-weight='600' font-size='17' fill='%2364748b'>Microsoft</text></svg>",
+    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 28' height='24'><text y='20' font-family='sans-serif' font-weight='700' font-size='20' fill='%2364748b'>amazon</text></svg>",
+    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 85 28' height='24'><text y='20' font-family='sans-serif' font-weight='700' font-size='20' fill='%2364748b'>Meta</text></svg>",
+    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 85 28' height='24'><text y='20' font-family='sans-serif' font-weight='700' font-size='20' fill='%2364748b'>Apple</text></svg>",
   ];
 
   return (
@@ -151,30 +151,29 @@ const Hero = () => {
                     </svg>
                   ))}
               </div>
-              <p className="text-sm text-gray-700">Used by 10,000+ users</p>
+              <p className="text-sm text-gray-700">Used by freshers & developers across India</p>
             </div>
           </div>
 
           {/* Headline + CTA */}
           <h1 className="text-5xl md:text-6xl font-semibold max-w-5xl text-center mt-4 md:leading-[70px]">
-            Land your dream job with{' '}
+            Tailor your resume to any job in{' '}
             <span className=" bg-gradient-to-r from-green-700 to-green-600 bg-clip-text text-transparent text-nowrap">
-              AI-powered{' '}
-            </span>{' '}
-            resumes.
+              60 seconds.
+            </span>
           </h1>
 
-          <p className="max-w-md text-center text-base my-7">
-            Create, edit and download professional resumes with AI-powered assistance.
+          <p className="max-w-xl text-center text-base my-7 text-slate-600">
+            Get an instant ATS match score with missing keyword chips, a tailored resume, and a matching cover letter delivered as a clean LaTeX-built PDF. No signup trap.
           </p>
 
           {/* CTA Buttons */}
           <div className="flex items-center gap-4 ">
             <Link
               href="/app"
-              className="bg-green-500 hover:bg-green-600 text-white rounded-full px-9 h-12 m-1 ring-offset-2 ring-1 ring-green-400 flex items-center transition-colors"
+              className="bg-green-500 hover:bg-green-600 text-white rounded-full px-9 h-12 m-1 ring-offset-2 ring-1 ring-green-400 flex items-center transition-colors font-medium"
             >
-              Get started
+              Tailor your resume
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -213,14 +212,14 @@ const Hero = () => {
             </button>
           </div>
 
-          <p className="py-6 text-slate-600 mt-14">Trusting by leading brands, including</p>
+          <p className="py-6 text-slate-600 mt-14">Trusted by job seekers placed at leading tech companies</p>
 
           <div
-            className="flex flex-wrap justify-between max-sm:justify-center gap-6 max-w-3xl w-full mx-auto py-4"
+            className="flex flex-wrap justify-between max-sm:justify-center items-center gap-6 max-w-3xl w-full mx-auto py-4 opacity-80"
             id="logo-container"
           >
             {logos.map((logo, index) => (
-              <img key={index} src={logo} alt="logo" className="h-6 w-auto max-w-xs" />
+              <img key={index} src={logo} alt="company logo" className="h-6 w-auto max-w-xs" />
             ))}
           </div>
         </div>

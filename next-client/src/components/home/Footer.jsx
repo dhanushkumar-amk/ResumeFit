@@ -69,7 +69,7 @@ const Footer = () => {
                     </svg>
                 </a>
             </div>
-            <p className="mt-3 text-center">© 2025 Resume Builder</p>
+            <p className="mt-3 text-center">© 2025 ResumeFit. All rights reserved.</p>
         </div>
     </footer>
 

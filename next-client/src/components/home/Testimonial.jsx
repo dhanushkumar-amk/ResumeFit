@@ -8,22 +8,26 @@ const Testimonial = () => {
         {
             image: 'https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200',
             name: 'Briar Martin',
-            handle: '@neilstellar',
+            handle: '@briarmartin',
+            text: 'The 60-second tailoring gave me an 88% ATS match score with exact missing keywords. Got shortlisted on my first try!'
         },
         {
             image: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200',
             name: 'Avery Johnson',
             handle: '@averywrites',
+            text: 'Clean LaTeX-built PDFs look so crisp and professional compared to Canva or Word. No surprise paywalls, just honest pricing.'
         },
         {
             image: 'https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=200&auto=format&fit=crop&q=60',
             name: 'Jordan Lee',
             handle: '@jordantalks',
+            text: 'As a fresher, tailoring each application was exhausting. ResumeFit generates matching cover letters and resumes in seconds.'
         },
         {
             image: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&auto=format&fit=crop&q=60',
-            name: 'Avery Johnson',
-            handle: '@averywrites',
+            name: 'Kavya Sharma',
+            handle: '@kavyasharma',
+            text: 'The keyword chips and instant ATS score before and after gave me the confidence that my resume actually beats the filter.'
         },
     ];
 
@@ -41,7 +45,7 @@ const Testimonial = () => {
                     <span className="text-xs text-slate-500">{card.handle}</span>
                 </div>
             </div>
-            <p className="text-sm py-4 text-gray-800">Radiant made undercutting all of our competitors an absolute breeze.</p>
+            <p className="text-sm py-4 text-gray-800">{card.text}</p>
         </div>
     );
 
@@ -52,7 +56,7 @@ const Testimonial = () => {
         <BookUserIcon className="size-4.5 stroke-green-600"/>
         <span>Testimonials</span>
     </div>
-    <Title title="Don't just take our words" description="Hear what our users say about us. We're always looking for ways to improve. If you have a positive experience with us, leave a review."/>
+    <Title title="Don't just take our words" description="Hear how freshers and developers tailor resumes and beat ATS filters with ResumeFit."/>
     </div>
     <div className="marquee-row w-full mx-auto max-w-5xl overflow-hidden relative">
         <div className="absolute left-0 top-0 h-full w-20 z-10 pointer-events-none bg-gradient-to-r from-white to-transparent"></div>

@@ -2,7 +2,7 @@ import "./globals.css";
 import Providers from "../components/Providers";
 
 export const metadata = {
-  title: "Resume Builder - Create your Resume in Minutes",
+  title: "ResumeFit - AI-Powered Resume Builder",
   description: "Create, edit and download professional resumes with AI-powered assistance.",
   icons: {
     icon: "/favicon.ico",
