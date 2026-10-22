@@ -19,6 +19,7 @@ import api from '../../configs/api';
 import toast from 'react-hot-toast';
 import pdfToText from 'react-pdftotext';
 import Pricing from '../../components/home/Pricing';
+import ResumeCardPreview from '../../components/ResumeCardPreview';
 
 function DashboardContent() {
   const { user, token } = useSelector((state) => state.auth);
@@ -27,7 +28,6 @@ function DashboardContent() {
 
   const isPricingInline = searchParams?.get('pricing') === 'true';
 
-  const colors = ['#9333ea', '#d97706', '#dc2626', '#0284c7', '#16a34a'];
   const [allResumes, setAllResumes] = useState([]);
   const [showCreateResume, setShowCreateResume] = useState(false);
   const [showUploadResume, setShowUploadResume] = useState(false);
@@ -128,7 +128,7 @@ function DashboardContent() {
   // If user clicked "Go to Premium", show Pricing inline inside dashboard
   if (isPricingInline) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <div className="flex items-center justify-between pb-6 mb-4 border-b border-slate-200">
           <div>
             <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Upgrade Plan</h2>
@@ -152,85 +152,122 @@ function DashboardContent() {
     );
   }
 
-  // Original Dashboard Layout Reverted
+  // =========================================================================
+  // LARGE, PRETTY DASHBOARD GRID
+  // Spacious, human-crafted cards with authentic document previews
+  // =========================================================================
   return (
-    <div>
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        <p className="text-2xl font-medium mb-6 bg-gradient-to-r from-slate-600 to-slate-700 bg-clip-text text-transparent sm:hidden">
-          Welcome, {user?.name || 'User'}
-        </p>
+    <div className="min-h-[calc(100vh-80px)] pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        {/* Header Title */}
+        <div className="mb-8 pb-4 border-b border-slate-200/80 flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
+              My Resumes
+            </h1>
+            <p className="text-sm text-slate-500 mt-1">
+              Manage, edit, and export your ATS-tailored resumes.
+            </p>
+          </div>
 
-        <div className="flex gap-4">
-          <button
-            onClick={() => setShowCreateResume(true)}
-            className="w-full bg-white sm:max-w-36 h-48 flex flex-col items-center justify-center rounded-lg gap-2 text-slate-600 border border-dashed border-slate-300 group hover:border-indigo-500 hover:shadow-lg transition-all duration-300 cursor-pointer"
-          >
-            <PlusIcon className="size-11 transition-all duration-300 p-2.5 bg-gradient-to-br from-indigo-300 to-indigo-500 text-white rounded-full" />
-            <p className="text-sm group-hover:text-indigo-600 transition-all duration-300">
-              Create Resume
-            </p>
-          </button>
-          <button
-            onClick={() => setShowUploadResume(true)}
-            className="w-full bg-white sm:max-w-36 h-48 flex flex-col items-center justify-center rounded-lg gap-2 text-slate-600 border border-dashed border-slate-300 group hover:border-purple-500 hover:shadow-lg transition-all duration-300 cursor-pointer"
-          >
-            <UploadCloudIcon className="size-11 transition-all duration-300 p-2.5 bg-gradient-to-br from-purple-300 to-purple-500 text-white rounded-full" />
-            <p className="text-sm group-hover:text-purple-600 transition-all duration-300">
-              Upload Existing
-            </p>
-          </button>
+          <span className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+            {allResumes.length} {allResumes.length === 1 ? 'Resume' : 'Resumes'}
+          </span>
         </div>
 
-        <hr className="border-slate-300 my-6 sm:w-[305px]" />
+        {/* Large Pretty Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 items-stretch">
+          
+          {/* Large Action Card 1: Create Resume */}
+          <button
+            onClick={() => setShowCreateResume(true)}
+            className="h-[340px] rounded-2xl border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-white hover:bg-indigo-50/20 p-6 flex flex-col items-center justify-center text-center transition-all duration-300 shadow-xs hover:shadow-lg cursor-pointer group active:scale-[0.98]"
+          >
+            <div className="size-16 rounded-full bg-gradient-to-br from-indigo-400 to-indigo-600 text-white flex items-center justify-center mb-4 group-hover:scale-110 shadow-md shadow-indigo-500/25 transition-transform">
+              <PlusIcon size={28} />
+            </div>
+            <h3 className="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition">
+              Create Resume
+            </h3>
+            <p className="text-xs text-slate-500 mt-1.5 max-w-[190px]">
+              Start fresh with a clean ATS template
+            </p>
+          </button>
 
-        <div className="grid grid-cols-2 sm:flex flex-wrap gap-4">
-          {allResumes.map((item, index) => {
-            const baseColor = colors[index % colors.length];
-            return (
-              <button
-                key={index}
-                onClick={() => router.push(`/app/builder/${item._id}`)}
-                className="relative w-full sm:max-w-36 h-48 flex flex-col items-center justify-center rounded-lg gap-2 border group hover:shadow-lg transition-all duration-300 cursor-pointer"
-                style={{
-                  background: `linear-gradient(135deg, ${baseColor}10, ${baseColor}40)`,
-                  borderColor: baseColor + '40',
-                }}
-              >
-                <FilePenLineIcon
-                  className="size-7 group-hover:scale-105 transition-all"
-                  style={{ color: baseColor }}
-                />
-                <p
-                  className="text-sm group-hover:scale-105 transition-all px-2 text-center"
-                  style={{ color: baseColor }}
-                >
-                  {item.title}
-                </p>
-                <p
-                  className="absolute bottom-1 text-[11px] text-slate-400 group-hover:text-slate-500 transition-all duration-300 px-2 text-center"
-                  style={{ color: baseColor + '90' }}
-                >
-                  Updated on {new Date(item.updatedAt).toLocaleDateString()}
-                </p>
+          {/* Large Action Card 2: Upload Existing */}
+          <button
+            onClick={() => setShowUploadResume(true)}
+            className="h-[340px] rounded-2xl border-2 border-dashed border-slate-300 hover:border-purple-500 bg-white hover:bg-purple-50/20 p-6 flex flex-col items-center justify-center text-center transition-all duration-300 shadow-xs hover:shadow-lg cursor-pointer group active:scale-[0.98]"
+          >
+            <div className="size-16 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 text-white flex items-center justify-center mb-4 group-hover:scale-110 shadow-md shadow-purple-500/25 transition-transform">
+              <UploadCloudIcon size={28} />
+            </div>
+            <h3 className="text-base font-bold text-slate-900 group-hover:text-purple-600 transition">
+              Upload Existing
+            </h3>
+            <p className="text-xs text-slate-500 mt-1.5 max-w-[190px]">
+              Import PDF to auto-fill your credentials
+            </p>
+          </button>
+
+          {/* Large Resume Document Cards */}
+          {allResumes.map((item, index) => (
+            <div
+              key={item._id || index}
+              onClick={() => router.push(`/app/builder/${item._id}`)}
+              className="group relative h-[340px] rounded-2xl border border-slate-200 hover:border-green-500 bg-white p-3 flex flex-col justify-between transition-all duration-300 shadow-xs hover:shadow-xl cursor-pointer hover:-translate-y-1"
+            >
+              {/* Scaled Real Document Preview */}
+              <div className="w-full h-[255px] overflow-hidden rounded-xl bg-slate-50 border border-slate-200/80 relative">
+                <ResumeCardPreview resume={item} />
+
+                {/* Smooth Hover Overlay */}
+                <div className="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[1px]">
+                  <span className="px-4 py-2 bg-slate-900/90 text-white text-xs font-semibold rounded-full shadow-lg backdrop-blur-xs flex items-center gap-1.5">
+                    <FilePenLineIcon size={13} />
+                    <span>Open Builder</span>
+                  </span>
+                </div>
+              </div>
+
+              {/* Card Footer: Title & Actions */}
+              <div className="flex items-center justify-between px-1 pt-2">
+                <div className="max-w-[160px]">
+                  <h3 className="font-bold text-slate-900 text-sm group-hover:text-green-600 transition truncate">
+                    {item.title}
+                  </h3>
+                  <p className="text-[11px] text-slate-400 mt-0.5">
+                    Updated {new Date(item.updatedAt).toLocaleDateString()}
+                  </p>
+                </div>
+
+                {/* Rename & Delete Buttons */}
                 <div
                   onClick={(e) => e.stopPropagation()}
-                  className="absolute top-1 right-1 group-hover:flex items-center hidden"
+                  className="flex items-center gap-0.5"
                 >
-                  <TrashIcon
-                    onClick={() => deleteResume(item._id)}
-                    className="size-7 p-1.5 hover:bg-white/50 rounded text-slate-700 transition-colors"
-                  />
-                  <PencilIcon
+                  <button
                     onClick={() => {
                       setEditResumeId(item._id);
                       setTitle(item.title);
                     }}
-                    className="size-7 p-1.5 hover:bg-white/50 rounded text-slate-700 transition-colors"
-                  />
+                    className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-800 transition cursor-pointer"
+                    title="Rename Resume"
+                  >
+                    <PencilIcon size={15} />
+                  </button>
+                  <button
+                    onClick={() => deleteResume(item._id)}
+                    className="p-1.5 rounded-lg hover:bg-red-50 text-slate-400 hover:text-red-600 transition cursor-pointer"
+                    title="Delete Resume"
+                  >
+                    <TrashIcon size={15} />
+                  </button>
                 </div>
-              </button>
-            );
-          })}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -239,22 +276,24 @@ function DashboardContent() {
         <form
           onSubmit={createResume}
           onClick={() => setShowCreateResume(false)}
-          className="fixed inset-0 bg-black/70 backdrop-blur bg-opacity-50 z-50 flex items-center justify-center"
+          className="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative bg-slate-50 border shadow-md rounded-lg w-full max-w-sm p-6"
+            className="relative bg-white border border-slate-100 shadow-2xl rounded-2xl w-full max-w-sm p-6"
           >
-            <h2 className="text-xl font-bold mb-4">Create a Resume</h2>
+            <h2 className="text-lg font-bold text-slate-900 mb-1">Create a Resume</h2>
+            <p className="text-xs text-slate-500 mb-4">Enter a title to begin crafting your resume.</p>
             <input
               onChange={(e) => setTitle(e.target.value)}
               value={title}
               type="text"
-              placeholder="Enter resume title"
-              className="w-full px-4 py-2 mb-4 focus:border-green-600 ring-green-600 outline-none"
+              placeholder="e.g. Software Engineer Resume"
+              className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl mb-4 text-xs focus:border-green-600 outline-none text-slate-900"
               required
+              autoFocus
             />
-            <button className="w-full py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors text-sm font-semibold">
+            <button className="w-full py-2.5 bg-green-600 hover:bg-green-700 active:scale-95 text-white rounded-full transition-all text-xs font-semibold shadow-sm shadow-green-600/20 cursor-pointer">
               Create Resume
             </button>
             <XIcon
@@ -273,31 +312,32 @@ function DashboardContent() {
         <form
           onSubmit={uploadResume}
           onClick={() => setShowUploadResume(false)}
-          className="fixed inset-0 bg-black/70 backdrop-blur bg-opacity-50 z-50 flex items-center justify-center"
+          className="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative bg-slate-50 border shadow-md rounded-lg w-full max-w-sm p-6"
+            className="relative bg-white border border-slate-100 shadow-2xl rounded-2xl w-full max-w-sm p-6"
           >
-            <h2 className="text-xl font-bold mb-4">Upload Resume</h2>
+            <h2 className="text-lg font-bold text-slate-900 mb-1">Upload Resume</h2>
+            <p className="text-xs text-slate-500 mb-4">Upload a PDF to parse your fields automatically.</p>
             <input
               onChange={(e) => setTitle(e.target.value)}
               value={title}
               type="text"
-              placeholder="Enter resume title"
-              className="w-full px-4 py-2 mb-4 focus:border-green-600 ring-green-600 outline-none"
+              placeholder="Resume Title (e.g. Frontend Developer)"
+              className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl mb-3 text-xs focus:border-green-600 outline-none text-slate-900"
               required
             />
             <div>
-              <label htmlFor="resume-input" className="block text-sm text-slate-700">
-                Select resume file
-                <div className="flex flex-col items-center justify-center gap-2 border group text-slate-400 border-slate-400 border-dashed rounded-md p-4 py-10 my-4 hover:border-green-500 hover:text-green-700 cursor-pointer transition-colors">
+              <label htmlFor="resume-input" className="block text-xs font-medium text-slate-700">
+                Select resume file (PDF)
+                <div className="flex flex-col items-center justify-center gap-2 border border-slate-300 border-dashed rounded-xl p-4 py-8 my-3 hover:border-green-500 hover:bg-green-50/20 text-slate-500 cursor-pointer transition-colors">
                   {resume ? (
-                    <p className="text-green-700">{resume.name}</p>
+                    <p className="text-green-700 font-semibold text-xs">{resume.name}</p>
                   ) : (
                     <>
-                      <UploadCloud className="size-14 stroke-1" />
-                      <p>Upload resume</p>
+                      <UploadCloud className="size-10 stroke-1 text-slate-400" />
+                      <p className="text-xs">Click to browse or drop PDF here</p>
                     </>
                   )}
                 </div>
@@ -312,10 +352,10 @@ function DashboardContent() {
             </div>
             <button
               disabled={isLoading}
-              className="w-full py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors flex items-center justify-center gap-2 text-sm font-semibold"
+              className="w-full py-2.5 bg-green-600 hover:bg-green-700 active:scale-95 text-white rounded-full transition-all text-xs font-semibold shadow-sm shadow-green-600/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
             >
               {isLoading && <LoaderCircleIcon className="animate-spin size-4 text-white" />}
-              <span>{isLoading ? 'Uploading...' : 'Upload Resume'}</span>
+              <span>{isLoading ? 'Uploading & Parsing...' : 'Upload & Start Editing'}</span>
             </button>
             <XIcon
               className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer transition-colors"
@@ -333,23 +373,25 @@ function DashboardContent() {
         <form
           onSubmit={editTitle}
           onClick={() => setEditResumeId('')}
-          className="fixed inset-0 bg-black/70 backdrop-blur bg-opacity-50 z-50 flex items-center justify-center"
+          className="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative bg-slate-50 border shadow-md rounded-lg w-full max-w-sm p-6"
+            className="relative bg-white border border-slate-100 shadow-2xl rounded-2xl w-full max-w-sm p-6"
           >
-            <h2 className="text-xl font-bold mb-4">Edit Resume Title</h2>
+            <h2 className="text-lg font-bold text-slate-900 mb-1">Edit Resume Title</h2>
+            <p className="text-xs text-slate-500 mb-4">Enter a new title for this resume.</p>
             <input
               onChange={(e) => setTitle(e.target.value)}
               value={title}
               type="text"
               placeholder="Enter resume title"
-              className="w-full px-4 py-2 mb-4 focus:border-green-600 ring-green-600 outline-none"
+              className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl mb-4 text-xs focus:border-green-600 outline-none text-slate-900"
               required
+              autoFocus
             />
-            <button className="w-full py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors text-sm font-semibold">
-              Update
+            <button className="w-full py-2.5 bg-green-600 hover:bg-green-700 active:scale-95 text-white rounded-full transition-all text-xs font-semibold shadow-sm shadow-green-600/20 cursor-pointer">
+              Update Title
             </button>
             <XIcon
               className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer transition-colors"
