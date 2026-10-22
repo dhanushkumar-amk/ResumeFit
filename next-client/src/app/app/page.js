@@ -1,5 +1,6 @@
 "use client";
 
+import Link from 'next/link';
 import {
   FilePenLineIcon,
   LoaderCircleIcon,
@@ -327,6 +328,20 @@ export default function Dashboard() {
             </div>
           </form>
         )}
+      
+        {/* Dashboard Minimal Footer Links (Terms & Services, Privacy, Coimbatore) */}
+        <div id="dashboard-footer-links" className="mt-24 pt-8 border-t border-slate-200/80 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-4">
+          <p>ResumeFit Technologies • Coimbatore, Tamil Nadu, India • resumefit.dhanushkumar.in</p>
+          <div className="flex items-center gap-4">
+            <Link href="/terms" className="hover:text-green-600 transition">Terms of Service</Link>
+            <span>•</span>
+            <Link href="/privacy" className="hover:text-green-600 transition">Privacy Policy</Link>
+            <span>•</span>
+            <Link href="/pricing" className="hover:text-green-600 transition font-medium text-green-600">Plans &amp; Pricing</Link>
+            <span>•</span>
+            <a href="mailto:support@resumefit.com" className="hover:text-green-600 transition">Support</a>
+          </div>
+        </div>
       </div>
     </div>
   );
