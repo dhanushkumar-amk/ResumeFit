@@ -4,6 +4,7 @@ import React from 'react';
 import ScrollReveal from './ScrollReveal';
 import { useSelector } from 'react-redux';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import Navbar from '../Navbar';
 
 const Hero = () => {
@@ -29,127 +30,108 @@ const Hero = () => {
 
           {/* Avatars + Stars */}
           <ScrollReveal animation="fade-down" delay={100}>
-          <div className="flex items-center mt-24">
-            <div className="flex -space-x-3 pr-3">
-              <img
-                src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200"
-                alt="user3"
-                className="size-8 object-cover rounded-full border-2 border-white"
-              />
-              <img
-                src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200"
-                alt="user1"
-                className="size-8 object-cover rounded-full border-2 border-white"
-              />
-              <img
-                src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200"
-                alt="user2"
-                className="size-8 object-cover rounded-full border-2 border-white"
-              />
-              <img
-                src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?q=80&w=200"
-                alt="user4"
-                className="size-8 object-cover rounded-full border-2 border-white"
-              />
-              <img
-                src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=200"
-                alt="user5"
-                className="size-8 object-cover rounded-full border-2 border-white"
-              />
-            </div>
-
-            <div>
-              <div className="flex">
-                {[...Array(5)].map((_, i) => (
-                  <svg
-                    key={i}
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="#16a34a"
-                    stroke="#16a34a"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="lucide lucide-star"
-                  >
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                  </svg>
-                ))}
+            <div className="flex items-center mt-24">
+              <div className="flex -space-x-3 pr-3">
+                <img
+                  src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200"
+                  alt="user3"
+                  className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[1]"
+                />
+                <img
+                  src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200"
+                  alt="user1"
+                  className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[2]"
+                />
+                <img
+                  src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200"
+                  alt="user2"
+                  className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[3]"
+                />
+                <img
+                  src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?q=80&w=200"
+                  alt="user4"
+                  className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[4]"
+                />
+                <img
+                  src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=200"
+                  alt="user5"
+                  className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[5]"
+                />
               </div>
-              <p className="text-xs text-gray-500 font-medium">
-                Loved by 10,000+ happy job seekers
-              </p>
+
+              <div>
+                <div className="flex">
+                  {[...Array(5)].map((_, i) => (
+                    <svg
+                      key={i}
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="#16a34a"
+                      stroke="#16a34a"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="lucide lucide-star"
+                    >
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                  ))}
+                </div>
+                <p className="text-sm text-gray-700">Used by freshers &amp; developers across India</p>
+              </div>
             </div>
-          </div>
           </ScrollReveal>
 
           {/* Headline */}
-          <ScrollReveal animation="fade-up" delay={200}>
-          <h1 className="text-4xl md:text-6xl font-semibold max-w-3xl text-center mt-4 md:leading-[70px]">
-            Land Your Dream Job with an{' '}
-            <span className="bg-gradient-to-r from-green-700 to-green-500 bg-clip-text text-transparent">
-              AI-Powered
-            </span>{' '}
-            Resume.
-          </h1>
+          <ScrollReveal animation="fade-up" delay={200} className="w-full flex justify-center">
+            <h1 className="text-5xl md:text-6xl font-semibold max-w-5xl text-center mt-4 md:leading-[70px]">
+              Tailor your resume to any job in{' '}
+              <span className="bg-gradient-to-r from-green-700 to-green-600 bg-clip-text text-transparent text-nowrap">
+                60 seconds.
+              </span>
+            </h1>
           </ScrollReveal>
 
+          {/* Subtitle */}
           <ScrollReveal animation="fade-up" delay={300}>
-          <p className="max-w-xl text-center mt-4 text-slate-700">
-            Create ATS-friendly resumes tailored to job descriptions in
-            seconds. Boost your interview chances effortlessly.
-          </p>
+            <p className="max-w-xl text-center text-base my-7 text-slate-600">
+              Get an instant ATS match score with missing keyword chips, a tailored resume, and a matching cover letter delivered as a clean LaTeX-built PDF. No signup trap.
+            </p>
           </ScrollReveal>
 
           {/* CTA Buttons */}
-          <ScrollReveal animation="zoom-in" delay={400}>
-          <div className="flex items-center gap-4 mt-6">
-            <Link
-              href="/app"
-              className="bg-green-500 hover:bg-green-600 text-white rounded-full px-9 h-12 flex items-center justify-center font-medium active:scale-95 transition-all text-sm shadow-lg shadow-green-500/25"
+          <ScrollReveal animation="fade-up" delay={400}>
+            <div className="flex items-center gap-4">
+              <Link
+                href="/app"
+                className="bg-green-500 hover:bg-green-600 text-white rounded-full px-9 h-12 m-1 ring-offset-2 ring-1 ring-green-400 flex items-center transition-colors font-medium active:scale-95"
+              >
+                <span>Tailor your resume</span>
+                <ArrowRight className="ml-1.5 size-4" />
+              </Link>
+              <Link
+                href="/pricing"
+                className="flex items-center gap-2 border border-slate-400 hover:bg-green-50 transition rounded-full px-7 h-12 text-slate-700 active:scale-95 font-medium"
+              >
+                <span>View pricing</span>
+              </Link>
+            </div>
+          </ScrollReveal>
+
+          {/* Trusted Companies Logos (No clipboard image) */}
+          <ScrollReveal animation="fade-up" delay={500} className="w-full flex flex-col items-center">
+            <p className="py-6 text-slate-600 mt-14">Trusted by job seekers placed at leading tech companies</p>
+
+            <div
+              className="flex flex-wrap justify-between max-sm:justify-center items-center gap-6 max-w-3xl w-full mx-auto py-4 opacity-80"
+              id="logo-container"
             >
-              Start Building
-            </Link>
-            <Link
-              href="/pricing"
-              className="border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-full px-7 h-12 flex items-center justify-center font-medium active:scale-95 transition-all text-sm"
-            >
-              View Pricing
-            </Link>
-          </div>
-          </ScrollReveal>
-
-          <ScrollReveal animation="fade-up" delay={500}>
-          <p className="text-xs text-slate-500 mt-2">
-            No credit card required. Free tier includes 2 tailored runs.
-          </p>
-          </ScrollReveal>
-
-          {/* Resume Preview Image */}
-          <ScrollReveal animation="fade-up" delay={600} className="w-full flex justify-center">
-          <div className="relative max-w-5xl w-full mt-12 rounded-2xl border-4 border-white/60 shadow-2xl overflow-hidden bg-slate-900/5 backdrop-blur">
-            <img
-              src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=1600"
-              alt="Resume preview"
-              className="w-full h-auto object-cover max-h-[520px]"
-            />
-          </div>
-          </ScrollReveal>
-
-          {/* Company Logos */}
-          <ScrollReveal animation="fade-up" delay={700} className="w-full">
-          <div className="mt-16 text-center w-full">
-            <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-6">
-              Our candidates get hired at top companies
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-8 md:gap-14 opacity-60 grayscale hover:grayscale-0 transition-all duration-300">
-              {logos.map((logo, idx) => (
-                <img key={idx} src={logo} alt="Company logo" className="h-6 w-auto" />
+              {logos.map((logo, index) => (
+                <img key={index} src={logo} alt="company logo" className="h-6 w-auto max-w-xs" />
               ))}
             </div>
-          </div>
           </ScrollReveal>
         </div>
       </div>
