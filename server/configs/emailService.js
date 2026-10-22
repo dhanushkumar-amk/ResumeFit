@@ -15,70 +15,115 @@ const SENDER = process.env.SENDER_EMAIL || 'onboarding@resend.dev';
 export const sendPasswordResetEmail = async ({ to, name, otp }) => {
   const resend = getResend();
 
+  // Split OTP into 6 individual digits for clean box rendering
+  const digits = String(otp).split('');
+
   const html = `
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reset Your Password - ResumeFit</title>
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+  <title>ResumeFit Verification Code</title>
+  <style>
+    /* Prevent Gmail blue links */
+    a[x-apple-data-detectors] {
+      color: inherit !important;
+      text-decoration: none !important;
+      font-size: inherit !important;
+      font-family: inherit !important;
+      font-weight: inherit !important;
+      line-height: inherit !important;
+    }
+    u + #body a {
+      color: inherit !important;
+      text-decoration: none !important;
+    }
+  </style>
 </head>
-<body style="margin: 0; padding: 0; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1e293b;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #f8fafc; padding: 40px 16px;">
+<body id="body" style="margin: 0; padding: 0; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #f8fafc; padding: 48px 16px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" style="max-width: 520px; background-color: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-          <!-- Header Banner -->
+        <!-- Main Card Container -->
+        <table role="presentation" width="100%" style="max-width: 480px; background-color: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);">
+          
+          <!-- Brand Logo Header -->
           <tr>
-            <td style="background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); padding: 32px 24px; text-align: center;">
-              <table role="presentation" align="center" cellspacing="0" cellpadding="0">
+            <td style="padding: 36px 36px 20px 36px; text-align: left;">
+              <table role="presentation" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td style="background-color: #ffffff; width: 44px; height: 44px; border-radius: 10px; text-align: center; vertical-align: middle;">
-                    <span style="font-size: 24px; line-height: 44px;">🎓</span>
+                  <td style="background-color: #16a34a; width: 36px; height: 36px; border-radius: 10px; text-align: center; vertical-align: middle;">
+                    <span style="font-size: 20px; line-height: 36px; color: #ffffff;">🎓</span>
                   </td>
-                  <td style="padding-left: 12px; text-align: left;">
-                    <div style="font-size: 22px; font-weight: 800; color: #ffffff; letter-spacing: -0.5px;">ResumeFit</div>
-                    <div style="font-size: 11px; color: #dcfce7; font-weight: 500;">Tailor in 60s • Beat the ATS</div>
+                  <td style="padding-left: 12px;">
+                    <span style="font-size: 20px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;">ResumeFit</span>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- Content Body -->
+          <!-- Divider -->
           <tr>
-            <td style="padding: 32px 32px 24px 32px;">
-              <h1 style="margin: 0 0 12px 0; font-size: 20px; font-weight: 700; color: #0f172a;">Password Reset Verification</h1>
-              <p style="margin: 0 0 20px 0; font-size: 14px; line-height: 1.6; color: #475569;">
-                Hi ${name || 'there'}, we received a request to reset your password for your <strong>ResumeFit</strong> account. Use the one-time verification code below to proceed:
+            <td style="padding: 0 36px;">
+              <div style="border-top: 1px solid #f1f5f9; width: 100%;"></div>
+            </td>
+          </tr>
+
+          <!-- Main Content -->
+          <tr>
+            <td style="padding: 28px 36px 36px 36px;">
+              <h1 style="margin: 0 0 12px 0; font-size: 22px; font-weight: 700; color: #0f172a; letter-spacing: -0.4px;">
+                Verification code
+              </h1>
+
+              <p style="margin: 0 0 24px 0; font-size: 14px; line-height: 1.6; color: #475569;">
+                Hi ${name || 'there'},<br/>
+                Please use the verification code below to reset your <strong>ResumeFit</strong> password:
               </p>
 
-              <!-- OTP Highlight Card -->
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin: 24px 0;">
+              <!-- 6-Digit Individual OTP Display -->
+              <table role="presentation" cellspacing="0" cellpadding="0" align="center" style="margin: 28px auto;">
                 <tr>
-                  <td align="center" style="background-color: #f0fdf4; border: 2px dashed #86efac; border-radius: 12px; padding: 24px 16px;">
-                    <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #15803d; letter-spacing: 1.5px; margin-bottom: 8px;">Your 6-Digit OTP Code</div>
-                    <div style="font-size: 34px; font-weight: 800; letter-spacing: 8px; color: #166534; font-family: 'Courier New', Courier, monospace; margin: 0;">${otp}</div>
-                    <div style="font-size: 12px; color: #64748b; margin-top: 8px;">⏱ Valid for <strong>10 minutes</strong> only</div>
-                  </td>
+                  ${digits.map((d) => `
+                    <td style="padding: 0 4px;">
+                      <div style="width: 46px; height: 54px; line-height: 54px; text-align: center; background-color: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 26px; font-weight: 800; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace; box-shadow: inset 0 1px 2px rgba(0,0,0,0.03);">
+                        <span style="color: #0f172a !important; text-decoration: none !important;">${d}</span>
+                      </div>
+                    </td>
+                  `).join('')}
                 </tr>
               </table>
 
-              <p style="margin: 20px 0 0 0; font-size: 13px; line-height: 1.6; color: #64748b;">
-                <strong>Security Alert:</strong> If you did not request this password reset, please ignore this email or make sure your account is secure. Never share this OTP with anyone.
+              <!-- Expiry Note -->
+              <p style="margin: 0 0 24px 0; text-align: center; font-size: 13px; color: #64748b; font-weight: 500;">
+                ⏱ This code expires in <strong style="color: #0f172a;">10 minutes</strong>.
+              </p>
+
+              <!-- Security Warning Box -->
+              <div style="background-color: #f8fafc; border-left: 3px solid #16a34a; border-radius: 4px; padding: 12px 14px; margin-top: 24px;">
+                <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #475569;">
+                  <strong>Didn't request this?</strong> You can safely ignore this email. Someone may have entered your email address by mistake. Your account remains completely secure.
+                </p>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Modern Sleek Footer -->
+          <tr>
+            <td style="background-color: #f8fafc; border-top: 1px solid #f1f5f9; padding: 24px 36px; text-align: center;">
+              <p style="margin: 0 0 6px 0; font-size: 12px; color: #64748b; font-weight: 500;">
+                ResumeFit • Smart AI Resume Tailoring & ATS Scoring
+              </p>
+              <p style="margin: 0; font-size: 11px; color: #94a3b8; line-height: 1.4;">
+                This is an automated security email sent to ${to}.<br/>
+                © ${new Date().getFullYear()} ResumeFit. All rights reserved.
               </p>
             </td>
           </tr>
 
-          <!-- Footer -->
-          <tr>
-            <td style="background-color: #f8fafc; border-top: 1px solid #f1f5f9; padding: 20px 32px; text-align: center;">
-              <p style="margin: 0; font-size: 12px; color: #94a3b8; line-height: 1.5;">
-                ResumeFit • Smart AI Resume Tailoring & ATS Scoring<br/>
-                This is an automated security email. Please do not reply directly.
-              </p>
-            </td>
-          </tr>
         </table>
       </td>
     </tr>
@@ -91,7 +136,7 @@ export const sendPasswordResetEmail = async ({ to, name, otp }) => {
     const { data, error } = await resend.emails.send({
       from: `ResumeFit <${SENDER}>`,
       to: [to],
-      subject: `${otp} is your ResumeFit password reset code`,
+      subject: `${otp} is your ResumeFit verification code`,
       html,
     });
 
@@ -115,35 +160,48 @@ export const sendWelcomeEmail = async ({ to, name }) => {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Welcome to ResumeFit</title>
 </head>
-<body style="margin: 0; padding: 0; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1e293b;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #f8fafc; padding: 40px 16px;">
+<body style="margin: 0; padding: 0; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #f8fafc; padding: 48px 16px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" style="max-width: 520px; background-color: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+        <table role="presentation" width="100%" style="max-width: 480px; background-color: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);">
           <tr>
-            <td style="background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); padding: 32px 24px; text-align: center;">
-              <div style="font-size: 24px; font-weight: 800; color: #ffffff;">🎓 Welcome to ResumeFit!</div>
-              <div style="font-size: 13px; color: #dcfce7; margin-top: 4px;">Tailor your resume in 60 seconds.</div>
+            <td style="padding: 36px 36px 20px 36px;">
+              <table role="presentation" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td style="background-color: #16a34a; width: 36px; height: 36px; border-radius: 10px; text-align: center; vertical-align: middle;">
+                    <span style="font-size: 20px; line-height: 36px; color: #ffffff;">🎓</span>
+                  </td>
+                  <td style="padding-left: 12px;">
+                    <span style="font-size: 20px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;">ResumeFit</span>
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
           <tr>
-            <td style="padding: 32px;">
-              <h2 style="font-size: 18px; margin: 0 0 12px 0;">Hi ${name || 'there'},</h2>
-              <p style="font-size: 14px; line-height: 1.6; color: #475569; margin: 0 0 16px 0;">
-                Your account is ready! With ResumeFit, you can check ATS match scores, discover missing keywords, and export crisp LaTeX-built PDFs in under 60 seconds.
+            <td style="padding: 0 36px;"><div style="border-top: 1px solid #f1f5f9; width: 100%;"></div></td>
+          </tr>
+          <tr>
+            <td style="padding: 28px 36px 36px 36px;">
+              <h1 style="margin: 0 0 12px 0; font-size: 22px; font-weight: 700; color: #0f172a;">Welcome to ResumeFit!</h1>
+              <p style="margin: 0 0 20px 0; font-size: 14px; line-height: 1.6; color: #475569;">
+                Hi ${name || 'there'},<br/>
+                Your account is ready. Tailor your resume to any job description in 60 seconds, check your ATS match score, and generate interview-ready LaTeX resumes.
               </p>
-              <div style="text-align: center; margin: 28px 0;">
-                <a href="http://localhost:3001/app" style="background-color: #16a34a; color: #ffffff; text-decoration: none; padding: 12px 28px; border-radius: 9999px; font-weight: 600; font-size: 14px; display: inline-block;">
+              <div style="margin: 28px 0; text-align: center;">
+                <a href="http://localhost:3001/app" style="background-color: #16a34a; color: #ffffff; text-decoration: none; padding: 12px 32px; border-radius: 10px; font-weight: 600; font-size: 14px; display: inline-block;">
                   Launch ResumeFit
                 </a>
               </div>
             </td>
           </tr>
           <tr>
-            <td style="background-color: #f8fafc; border-top: 1px solid #f1f5f9; padding: 16px 32px; text-align: center; font-size: 12px; color: #94a3b8;">
-              ResumeFit • Built for job seekers, freshers, and developers.
+            <td style="background-color: #f8fafc; border-top: 1px solid #f1f5f9; padding: 20px 36px; text-align: center; font-size: 11px; color: #94a3b8;">
+              © ${new Date().getFullYear()} ResumeFit. Built for ambitious candidates.
             </td>
           </tr>
         </table>
@@ -164,7 +222,6 @@ export const sendWelcomeEmail = async ({ to, name }) => {
     return data;
   } catch (err) {
     console.error('Error sending welcome email:', err);
-    // Non-blocking on welcome
     return null;
   }
 };
