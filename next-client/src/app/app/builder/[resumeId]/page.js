@@ -146,7 +146,10 @@ function ResumeBuilderContent() {
       });
 
       setResumeData(data.resume);
-      toast.success(data.message);
+      toast.success({
+        title: 'Successfully saved!',
+        description: 'All recent changes have been saved to your resume.'
+      });
     } catch (error) {
       console.error('Error saving resume:', error);
     }

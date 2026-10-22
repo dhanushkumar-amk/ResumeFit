@@ -10,6 +10,7 @@ import { useDispatch } from 'react-redux'
 import api from './configs/api'
 import { login, setLoading } from './app/features/authSlice'
 import {Toaster} from 'react-hot-toast'
+import CustomToast from './components/CustomToast'
 
 const App = () => {
 
@@ -39,7 +40,7 @@ const App = () => {
 
   return (
     <>
-    <Toaster />
+    <Toaster position="top-right">{(t) => <CustomToast t={t} />}</Toaster>
       <Routes>
         <Route path='/' element={<Home />}/>
 

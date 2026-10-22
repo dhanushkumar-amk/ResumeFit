@@ -6,6 +6,7 @@ import { store } from '../store/store';
 import { login, setLoading } from '../store/authSlice';
 import api from '../configs/api';
 import { Toaster } from 'react-hot-toast';
+import CustomToast from './CustomToast';
 
 function AuthInitializer({ children }) {
   const dispatch = useDispatch();
@@ -38,7 +39,9 @@ function AuthInitializer({ children }) {
 
   return (
     <>
-      <Toaster />
+      <Toaster position="top-right">
+        {(t) => <CustomToast t={t} />}
+      </Toaster>
       {children}
     </>
   );
