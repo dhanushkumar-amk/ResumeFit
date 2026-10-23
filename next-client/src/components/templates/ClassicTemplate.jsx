@@ -14,24 +14,24 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
     const activeColor = accentColor || "#000000";
 
     return (
-        <div 
-            className="max-w-4xl mx-auto p-8 bg-white text-black" 
-            style={{ 
+        <div
+            className="max-w-4xl mx-auto p-8 bg-white text-black"
+            style={{
                 fontFamily: "Arial, Helvetica, sans-serif",
                 color: "#000000"
             }}
         >
             {/* Header */}
             <header className="text-center mb-6 pb-4 border-b-2" style={{ borderColor: activeColor }}>
-                <h1 
-                    className="font-bold mb-2 tracking-tight" 
+                <h1
+                    className="font-bold mb-2 tracking-tight"
                     style={{ fontSize: "20pt", lineHeight: "1.2", color: activeColor }}
                 >
                     {data.personal_info?.full_name || "Your Name"}
                 </h1>
 
                 {data.personal_info?.profession && (
-                    <p 
+                    <p
                         className="font-medium text-black mb-2"
                         style={{ fontSize: "11pt" }}
                     >
@@ -39,7 +39,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
                     </p>
                 )}
 
-                <div 
+                <div
                     className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-black"
                     style={{ fontSize: "10.5pt" }}
                 >
@@ -62,7 +62,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
                         </div>
                     )}
                     {data.personal_info?.linkedin && (
-                        <a 
+                        <a
                             href={data.personal_info.linkedin.startsWith('http') ? data.personal_info.linkedin : `https://${data.personal_info.linkedin}`}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -75,7 +75,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
                         </a>
                     )}
                     {data.personal_info?.website && (
-                        <a 
+                        <a
                             href={data.personal_info.website.startsWith('http') ? data.personal_info.website : `https://${data.personal_info.website}`}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -88,7 +88,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
                         </a>
                     )}
                     {data.personal_info?.github && (
-                        <a 
+                        <a
                             href={data.personal_info.github.startsWith('http') ? data.personal_info.github : `https://${data.personal_info.github}`}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -106,13 +106,13 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
             {/* Professional Summary */}
             {data.professional_summary && (
                 <section className="mb-5">
-                    <h2 
-                        className="font-bold mb-2 uppercase tracking-wide" 
+                    <h2
+                        className="font-bold mb-2 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         PROFESSIONAL SUMMARY
                     </h2>
-                    <div 
+                    <div
                         className="text-black leading-relaxed"
                         style={{ fontSize: "11pt" }}
                     >
@@ -124,8 +124,8 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
             {/* Experience */}
             {data.experience && data.experience.length > 0 && (
                 <section className="mb-5">
-                    <h2 
-                        className="font-bold mb-3 uppercase tracking-wide" 
+                    <h2
+                        className="font-bold mb-3 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         PROFESSIONAL EXPERIENCE
@@ -144,7 +144,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
                                     </div>
                                 </div>
                                 {exp.description && (
-                                    <div 
+                                    <div
                                         className="text-black leading-relaxed whitespace-pre-line"
                                         style={{ fontSize: "10.5pt" }}
                                     >
@@ -160,8 +160,8 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
             {/* Projects */}
             {data.project && data.project.length > 0 && (
                 <section className="mb-5">
-                    <h2 
-                        className="font-bold mb-3 uppercase tracking-wide" 
+                    <h2
+                        className="font-bold mb-3 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         PROJECTS
@@ -196,7 +196,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
                                     </div>
                                 )}
                                 {proj.description && (
-                                    <div 
+                                    <div
                                         className="text-black leading-relaxed"
                                         style={{ fontSize: "10.5pt" }}
                                     >
@@ -212,8 +212,8 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
             {/* Education */}
             {data.education && data.education.length > 0 && (
                 <section className="mb-5">
-                    <h2 
-                        className="font-bold mb-3 uppercase tracking-wide" 
+                    <h2
+                        className="font-bold mb-3 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         EDUCATION
@@ -241,14 +241,14 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
             {/* Skills */}
             {data.skills && data.skills.length > 0 && (
                 <section className="mb-5">
-                    <h2 
-                        className="font-bold mb-2 uppercase tracking-wide" 
+                    <h2
+                        className="font-bold mb-2 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         CORE SKILLS
                     </h2>
 
-                    <div 
+                    <div
                         className="flex flex-col gap-y-1 text-black"
                         style={{ fontSize: "10.5pt" }}
                     >
@@ -279,8 +279,8 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
             {/* Key Achievements */}
             {data.achievements && data.achievements.length > 0 && (
                 <section className="mb-5">
-                    <h2 
-                        className="font-bold mb-2 uppercase tracking-wide" 
+                    <h2
+                        className="font-bold mb-2 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         KEY ACHIEVEMENTS
@@ -320,8 +320,8 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
             {/* Certifications */}
             {data.certificates && data.certificates.length > 0 && (
                 <section className="mb-5">
-                    <h2 
-                        className="font-bold mb-2 uppercase tracking-wide" 
+                    <h2
+                        className="font-bold mb-2 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         CERTIFICATIONS
@@ -360,8 +360,8 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
             {/* Languages */}
             {data.languages && data.languages.length > 0 && (
                 <section className="mb-5">
-                    <h2 
-                        className="font-bold mb-2 uppercase tracking-wide" 
+                    <h2
+                        className="font-bold mb-2 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         LANGUAGES
@@ -384,8 +384,8 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
             {/* Hobbies & Interests */}
             {data.hobbies && data.hobbies.length > 0 && (
                 <section className="mb-5">
-                    <h2 
-                        className="font-bold mb-2 uppercase tracking-wide" 
+                    <h2
+                        className="font-bold mb-2 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         HOBBIES & INTERESTS
