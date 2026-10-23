@@ -1,7 +1,7 @@
 import FormattedText from "../FormattedText";
 import { Mail, Phone, MapPin, Linkedin, Globe, Github } from "lucide-react";
 
-const MinimalImageTemplate = ({ data, accentColor }) => {
+const MinimalImageTemplate = ({ data, accentColor = "#000000" }) => {
     const formatDate = (dateStr) => {
         if (!dateStr) return "";
         const [year, month] = dateStr.split("-");
@@ -11,15 +11,22 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
         });
     };
 
-    return (
-        <div className="max-w-5xl mx-auto bg-white text-zinc-800">
-            <div className="grid grid-cols-3">
+    const activeColor = accentColor || "#000000";
 
-                <div className="col-span-1  py-10">
+    return (
+        <div 
+            className="max-w-5xl mx-auto bg-white text-black"
+            style={{ 
+                fontFamily: "Arial, Helvetica, sans-serif",
+                color: "#000000"
+            }}
+        >
+            <div className="grid grid-cols-3">
+                <div className="col-span-1 py-8">
                     {/* Image */}
                     {data.personal_info?.image && typeof data.personal_info.image === 'string' ? (
                         <div className="mb-6">
-                            <img src={data.personal_info.image} alt="Profile" className="w-32 h-32 object-cover rounded-full mx-auto" style={{ background: accentColor+'70' }} />
+                            <img src={data.personal_info.image} alt="Profile" className="w-32 h-32 object-cover rounded-full mx-auto" />
                         </div>
                     ) : (
                         data.personal_info?.image && typeof data.personal_info.image === 'object' ? (
@@ -31,58 +38,65 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
                 </div>
 
                 {/* Name + Title */}
-                <div className="col-span-2 flex flex-col justify-center py-10 px-8">
-                    <h1 className="text-4xl font-bold text-zinc-700 tracking-widest">
+                <div className="col-span-2 flex flex-col justify-center py-8 px-6 border-b border-gray-300">
+                    <h1 
+                        className="font-bold text-black tracking-wide uppercase"
+                        style={{ fontSize: "20pt", lineHeight: "1.2" }}
+                    >
                         {data.personal_info?.full_name || "Your Name"}
                     </h1>
-                    <p className="uppercase text-zinc-600 font-medium text-sm tracking-widest">
+                    <p 
+                        className="uppercase text-black font-semibold mt-1"
+                        style={{ fontSize: "11pt" }}
+                    >
                         {data?.personal_info?.profession || "Profession"}
                     </p>
                 </div>
 
                 {/* Left Sidebar */}
-                <aside className="col-span-1 border-r border-zinc-400 p-6 pt-0">
-
-
+                <aside className="col-span-1 border-r border-gray-300 p-6 pt-4">
                     {/* Contact */}
-                    <section className="mb-8">
-                        <h2 className="text-sm font-semibold tracking-widest text-zinc-600 mb-3">
+                    <section className="mb-6">
+                        <h2 
+                            className="font-bold tracking-wider text-black mb-3 uppercase"
+                            style={{ fontSize: "12.5pt" }}
+                        >
                             CONTACT
                         </h2>
-                        <div className="space-y-2 text-sm">
+                        <div className="space-y-2 text-black" style={{ fontSize: "10.5pt" }}>
                             {data.personal_info?.phone && (
                                 <div className="flex items-center gap-2">
-                                    <Phone size={14} style={{ color: accentColor }} />
+                                    <Phone size={14} style={{ color: activeColor }} />
                                     <span>{data.personal_info.phone}</span>
                                 </div>
                             )}
                             {data.personal_info?.email && (
                                 <div className="flex items-center gap-2">
-                                    <Mail size={14} style={{ color: accentColor }} />
+                                    <Mail size={14} style={{ color: activeColor }} />
                                     <span>{data.personal_info.email}</span>
                                 </div>
                             )}
                             {data.personal_info?.location && (
                                 <div className="flex items-center gap-2">
-                                    <MapPin size={14} style={{ color: accentColor }} />
+                                    <MapPin size={14} style={{ color: activeColor }} />
                                     <span>{data.personal_info.location}</span>
                                 </div>
                             )}
                             {data.personal_info?.linkedin && (
-                                <a href={data.personal_info.linkedin.startsWith('http') ? data.personal_info.linkedin : `https://${data.personal_info.linkedin}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:underline">
-                                    <Linkedin size={14} style={{ color: accentColor }} />
+                                <a href={data.personal_info.linkedin.startsWith('http') ? data.personal_info.linkedin : `https://${data.personal_info.linkedin}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:underline text-black">
+                                    <Linkedin size={14} style={{ color: activeColor }} />
                                     <span className="break-all">{data.personal_info.linkedin_username || data.personal_info.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com\/in\/?/i, '')}</span>
                                 </a>
                             )}
                             {data.personal_info?.website && (
-                                <a href={data.personal_info.website.startsWith('http') ? data.personal_info.website : `https://${data.personal_info.website}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:underline">
-                                    <Globe size={14} style={{ color: accentColor }} />
+                                <a href={data.personal_info.website.startsWith('http') ? data.personal_info.website : `https://${data.personal_info.website}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:underline text-black">
+                                    <Globe size={14} style={{ color: activeColor }} />
                                     <span className="break-all">{data.personal_info.website_name || data.personal_info.website.replace(/^https?:\/\/(www\.)?/i, '')}</span>
                                 </a>
                             )}
                             {data.personal_info?.github && (
-                                <a href={data.personal_info.github.startsWith('http') ? data.personal_info.github : `https://${data.personal_info.github}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:underline">
-                                    <Github size={14} style={{ color: accentColor }} />
+                                <a href={data.personal_info.github.startsWith('http') ? data.personal_info.github : `https://${data.personal_info.github}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:underline text-black">
+                                    <Github size={14} style={{ color: activeColor }} />
                                     <span className="break-all">{data.personal_info.github_username || data.personal_info.github.replace(/^https?:\/\/(www\.)?github\.com\/?/i, '')}</span>
                                 </a>
                             )}
@@ -91,16 +105,19 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
 
                     {/* Education */}
                     {data.education && data.education.length > 0 && (
-                        <section className="mb-8">
-                            <h2 className="text-sm font-semibold tracking-widest text-zinc-600 mb-3">
+                        <section className="mb-6">
+                            <h2 
+                                className="font-bold tracking-wider text-black mb-3 uppercase"
+                                style={{ fontSize: "12.5pt" }}
+                            >
                                 EDUCATION
                             </h2>
-                            <div className="space-y-4 text-sm">
+                            <div className="space-y-3 text-black" style={{ fontSize: "10.5pt" }}>
                                 {data.education.map((edu, index) => (
                                     <div key={index}>
-                                        <p className="font-semibold uppercase">{edu.degree}</p>
-                                        <p className="text-zinc-600">{edu.institution}</p>
-                                        <p className="text-xs text-zinc-500">
+                                        <p className="font-bold uppercase text-black">{edu.degree}</p>
+                                        <p className="text-black">{edu.institution}</p>
+                                        <p className="text-xs text-black">
                                             {formatDate(edu.graduation_date)}
                                         </p>
                                     </div>
@@ -112,12 +129,15 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
                     {/* Skills */}
                     {data.skills && data.skills.length > 0 && (
                         <section>
-                            <h2 className="text-sm font-semibold tracking-widest text-zinc-600 mb-3">
+                            <h2 
+                                className="font-bold tracking-wider text-black mb-3 uppercase"
+                                style={{ fontSize: "12.5pt" }}
+                            >
                                 SKILLS
                             </h2>
-                            <ul className="space-y-1 text-sm">
+                            <ul className="space-y-1 text-black font-medium" style={{ fontSize: "10.5pt" }}>
                                 {data.skills.map((skill, index) => (
-                                    <li key={index}>{skill}</li>
+                                    <li key={index}>• {skill}</li>
                                 ))}
                             </ul>
                         </section>
@@ -125,47 +145,51 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
                 </aside>
 
                 {/* Right Content */}
-                <main className="col-span-2 p-8 pt-0">
-
+                <main className="col-span-2 p-6 pt-4">
                     {/* Summary */}
                     {data.professional_summary && (
-                        <section className="mb-8">
-                            <h2 className="text-sm font-semibold tracking-widest mb-3" style={{ color: accentColor }} >
-                                SUMMARY
+                        <section className="mb-6">
+                            <h2 
+                                className="font-bold tracking-wider text-black mb-2 uppercase"
+                                style={{ fontSize: "12.5pt" }}
+                            >
+                                PROFESSIONAL SUMMARY
                             </h2>
-                            <p className="text-zinc-700 leading-relaxed">
-                                {data.professional_summary}
-                            </p>
+                            <div 
+                                className="text-black leading-relaxed"
+                                style={{ fontSize: "11pt" }}
+                            >
+                                <FormattedText text={data.professional_summary} />
+                            </div>
                         </section>
                     )}
 
                     {/* Experience */}
                     {data.experience && data.experience.length > 0 && (
-                        <section>
-                            <h2 className="text-sm font-semibold tracking-widest mb-4" style={{ color: accentColor }} >
-                                EXPERIENCE
+                        <section className="mb-6">
+                            <h2 
+                                className="font-bold tracking-wider text-black mb-3 uppercase"
+                                style={{ fontSize: "12.5pt" }}
+                            >
+                                WORK EXPERIENCE
                             </h2>
-                            <div className="space-y-6 mb-8">
+                            <div className="space-y-4">
                                 {data.experience.map((exp, index) => (
                                     <div key={index}>
-                                        <div className="flex justify-between items-center">
-                                            <h3 className="font-semibold text-zinc-900">
-                                                {exp.position}
-                                            </h3>
-                                            <span className="text-xs text-zinc-500">
-                                                {formatDate(exp.start_date)} -{" "}
-                                                {exp.is_current ? "Present" : formatDate(exp.end_date)}
+                                        <div className="flex justify-between items-baseline">
+                                            <h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>{exp.position}</h3>
+                                            <span className="text-black text-xs font-normal">
+                                                {formatDate(exp.start_date)} - {exp.is_current ? "Present" : formatDate(exp.end_date)}
                                             </span>
                                         </div>
-                                        <p className="text-sm mb-2" style={{ color: accentColor }} >
-                                            {exp.company}
-                                        </p>
+                                        <p className="font-semibold text-black" style={{ fontSize: "11pt" }}>{exp.company}</p>
                                         {exp.description && (
-                                            <ul className="list-disc list-inside text-sm text-zinc-700 leading-relaxed space-y-1">
-                                                {exp.description.split("\n").map((line, i) => (
-                                                    <li key={i}>{line}</li>
-                                                ))}
-                                            </ul>
+                                            <div 
+                                                className="text-black leading-relaxed whitespace-pre-line mt-1"
+                                                style={{ fontSize: "10.5pt" }}
+                                            >
+                                                <FormattedText text={exp.description} />
+                                            </div>
                                         )}
                                     </div>
                                 ))}
@@ -175,23 +199,27 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
 
                     {/* Projects */}
                     {data.project && data.project.length > 0 && (
-                        <section>
-                            <h2 className="text-sm uppercase tracking-widest font-semibold" style={{ color: accentColor }}>
+                        <section className="mb-6">
+                            <h2 
+                                className="font-bold tracking-wider text-black mb-3 uppercase"
+                                style={{ fontSize: "12.5pt" }}
+                            >
                                 PROJECTS
                             </h2>
-                            <div className="space-y-4">
-                                {data.project.map((project, index) => (
+                            <div className="space-y-3">
+                                {data.project.map((proj, index) => (
                                     <div key={index}>
-                                        <h3 className="text-md font-medium text-zinc-800 mt-3">{project.name}</h3>
-                                        <p className="text-sm mb-1" style={{ color: accentColor }} >
-                                            {project.type}
-                                        </p>
-                                        {project.description && (
-                                            <ul className="list-disc list-inside text-sm text-zinc-700  space-y-1">
-                                                {project.description.split("\n").map((line, i) => (
-                                                    <li key={i}>{line}</li>
-                                                ))}
-                                            </ul>
+                                        <div className="flex justify-between items-baseline mb-0.5">
+                                            <h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>{proj.name}</h3>
+                                            {proj.type && <span className="text-black text-xs uppercase font-medium">{proj.type}</span>}
+                                        </div>
+                                        {proj.description && (
+                                            <div 
+                                                className="text-black leading-relaxed"
+                                                style={{ fontSize: "10.5pt" }}
+                                            >
+                                                <FormattedText text={proj.description} />
+                                            </div>
                                         )}
                                     </div>
                                 ))}
@@ -202,7 +230,6 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
             </div>
         </div>
     );
-}
-
+};
 
 export default MinimalImageTemplate;

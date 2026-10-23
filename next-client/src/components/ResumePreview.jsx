@@ -44,6 +44,8 @@ const ResumePreview = ({data, template, accentColor, classes = ""}) => {
             visibility: hidden;
           }
           #resume-preview, #resume-preview * {
+            font-family: Arial, Helvetica, sans-serif !important;
+            color: #000000;
             visibility: visible;
           }
           #resume-preview {

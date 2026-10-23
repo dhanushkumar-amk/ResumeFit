@@ -1,6 +1,7 @@
 import FormattedText from "../FormattedText";
+import { Mail, Phone, MapPin, Linkedin, Globe, Github } from "lucide-react";
 
-const MinimalTemplate = ({ data, accentColor }) => {
+const MinimalTemplate = ({ data, accentColor = "#000000" }) => {
     const formatDate = (dateStr) => {
         if (!dateStr) return "";
         const [year, month] = dateStr.split("-");
@@ -10,30 +11,53 @@ const MinimalTemplate = ({ data, accentColor }) => {
         });
     };
 
+    const activeColor = accentColor || "#000000";
+
     return (
-        <div className="max-w-4xl mx-auto p-8 bg-white text-gray-900 font-light">
+        <div 
+            className="max-w-4xl mx-auto p-8 bg-white text-black" 
+            style={{ 
+                fontFamily: "Arial, Helvetica, sans-serif",
+                color: "#000000"
+            }}
+        >
             {/* Header */}
-            <header className="mb-10">
-                <h1 className="text-4xl font-thin mb-4 tracking-wide">
+            <header className="mb-6 pb-4 border-b border-gray-300">
+                <h1 
+                    className="font-bold mb-2 tracking-wide uppercase text-black"
+                    style={{ fontSize: "20pt", lineHeight: "1.2" }}
+                >
                     {data.personal_info?.full_name || "Your Name"}
                 </h1>
 
-                <div className="flex flex-wrap gap-6 text-sm text-gray-600">
+                {data.personal_info?.profession && (
+                    <p 
+                        className="font-medium text-black mb-2 uppercase tracking-wider"
+                        style={{ fontSize: "11pt" }}
+                    >
+                        {data.personal_info.profession}
+                    </p>
+                )}
+
+                <div 
+                    className="flex flex-wrap gap-x-5 gap-y-1 text-black font-normal"
+                    style={{ fontSize: "10.5pt" }}
+                >
                     {data.personal_info?.email && <span>{data.personal_info.email}</span>}
                     {data.personal_info?.phone && <span>{data.personal_info.phone}</span>}
                     {data.personal_info?.location && <span>{data.personal_info.location}</span>}
                     {data.personal_info?.linkedin && (
-                        <a href={data.personal_info.linkedin.startsWith('http') ? data.personal_info.linkedin : `https://${data.personal_info.linkedin}`} target="_blank" rel="noopener noreferrer" className="break-all hover:underline">
+                        <a href={data.personal_info.linkedin.startsWith('http') ? data.personal_info.linkedin : `https://${data.personal_info.linkedin}`} target="_blank" rel="noopener noreferrer" className="break-all hover:underline text-black">
                             {data.personal_info.linkedin_username || data.personal_info.linkedin}
                         </a>
                     )}
                     {data.personal_info?.website && (
-                        <a href={data.personal_info.website.startsWith('http') ? data.personal_info.website : `https://${data.personal_info.website}`} target="_blank" rel="noopener noreferrer" className="break-all hover:underline">
+                        <a href={data.personal_info.website.startsWith('http') ? data.personal_info.website : `https://${data.personal_info.website}`} target="_blank" rel="noopener noreferrer" className="break-all hover:underline text-black">
                             {data.personal_info.website_name || data.personal_info.website}
                         </a>
                     )}
                     {data.personal_info?.github && (
-                        <a href={data.personal_info.github.startsWith('http') ? data.personal_info.github : `https://${data.personal_info.github}`} target="_blank" rel="noopener noreferrer" className="break-all hover:underline">
+                        <a href={data.personal_info.github.startsWith('http') ? data.personal_info.github : `https://${data.personal_info.github}`} target="_blank" rel="noopener noreferrer" className="break-all hover:underline text-black">
                             {data.personal_info.github_username || data.personal_info.github}
                         </a>
                     )}
@@ -42,29 +66,50 @@ const MinimalTemplate = ({ data, accentColor }) => {
 
             {/* Professional Summary */}
             {data.professional_summary && (
-                <section className="mb-10">
-                    <div className="text-gray-700 leading-relaxed whitespace-pre-line"><FormattedText text={data.professional_summary} /></div>
+                <section className="mb-6">
+                    <h2 
+                        className="font-bold mb-2 uppercase tracking-wide text-black"
+                        style={{ fontSize: "12.5pt" }}
+                    >
+                        PROFESSIONAL SUMMARY
+                    </h2>
+                    <div 
+                        className="text-black leading-relaxed"
+                        style={{ fontSize: "11pt" }}
+                    >
+                        <FormattedText text={data.professional_summary} />
+                    </div>
                 </section>
             )}
 
             {/* Experience */}
             {data.experience && data.experience.length > 0 && (
-                <section className="mb-10">
-                    <h2 className="text-sm uppercase tracking-widest mb-6 font-medium" style={{ color: accentColor }}>
-                        Experience
+                <section className="mb-6">
+                    <h2 
+                        className="font-bold mb-3 uppercase tracking-wide text-black"
+                        style={{ fontSize: "12.5pt" }}
+                    >
+                        PROFESSIONAL EXPERIENCE
                     </h2>
 
-                    <div className="space-y-6">
+                    <div className="space-y-4">
                         {data.experience.map((exp, index) => (
                             <div key={index}>
                                 <div className="flex justify-between items-baseline mb-1">
-                                    <h3 className="text-lg font-medium">{exp.position}</h3>
-                                    <span className="text-sm text-gray-500">
+                                    <h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>{exp.position}</h3>
+                                    <span className="text-black font-normal" style={{ fontSize: "10pt" }}>
                                         {formatDate(exp.start_date)} - {exp.is_current ? "Present" : formatDate(exp.end_date)}
                                     </span>
                                 </div>
-                                <p className="text-gray-600 mb-2">{exp.company}</p>
-                                {exp.description && (<div className="text-gray-700 leading-relaxed whitespace-pre-line"><FormattedText text={exp.description} /></div>)}
+                                <p className="text-black font-semibold mb-1" style={{ fontSize: "11pt" }}>{exp.company}</p>
+                                {exp.description && (
+                                    <div 
+                                        className="text-black leading-relaxed whitespace-pre-line"
+                                        style={{ fontSize: "10.5pt" }}
+                                    >
+                                        <FormattedText text={exp.description} />
+                                    </div>
+                                )}
                             </div>
                         ))}
                     </div>
@@ -73,16 +118,29 @@ const MinimalTemplate = ({ data, accentColor }) => {
 
             {/* Projects */}
             {data.project && data.project.length > 0 && (
-                <section className="mb-10">
-                    <h2 className="text-sm uppercase tracking-widest mb-6 font-medium" style={{ color: accentColor }}>
-                        Projects
+                <section className="mb-6">
+                    <h2 
+                        className="font-bold mb-3 uppercase tracking-wide text-black"
+                        style={{ fontSize: "12.5pt" }}
+                    >
+                        PROJECTS
                     </h2>
 
-                    <div className="space-y-4">
+                    <div className="space-y-3">
                         {data.project.map((proj, index) => (
-                            <div key={index} className="flex flex-col gap-2 justify-between items-baseline">
-                                <h3 className="text-lg font-medium ">{proj.name}</h3>
-                                <p className="text-gray-600">{proj.description}</p>
+                            <div key={index}>
+                                <div className="flex justify-between items-baseline mb-0.5">
+                                    <h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>{proj.name}</h3>
+                                    {proj.type && <span className="text-black text-xs uppercase font-medium">{proj.type}</span>}
+                                </div>
+                                {proj.description && (
+                                    <div 
+                                        className="text-black leading-relaxed"
+                                        style={{ fontSize: "10.5pt" }}
+                                    >
+                                        <FormattedText text={proj.description} />
+                                    </div>
+                                )}
                             </div>
                         ))}
                     </div>
@@ -91,24 +149,27 @@ const MinimalTemplate = ({ data, accentColor }) => {
 
             {/* Education */}
             {data.education && data.education.length > 0 && (
-                <section className="mb-10">
-                    <h2 className="text-sm uppercase tracking-widest mb-6 font-medium" style={{ color: accentColor }}>
-                        Education
+                <section className="mb-6">
+                    <h2 
+                        className="font-bold mb-3 uppercase tracking-wide text-black"
+                        style={{ fontSize: "12.5pt" }}
+                    >
+                        EDUCATION
                     </h2>
 
-                    <div className="space-y-4">
+                    <div className="space-y-2.5">
                         {data.education.map((edu, index) => (
                             <div key={index} className="flex justify-between items-baseline">
                                 <div>
-                                    <h3 className="font-medium">
+                                    <h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>
                                         {edu.degree} {edu.field && `in ${edu.field}`}
                                     </h3>
-                                    <p className="text-gray-600">{edu.institution}</p>
-                                    {edu.gpa && <p className="text-sm text-gray-500">GPA: {edu.gpa}</p>}
+                                    <p className="text-black font-medium" style={{ fontSize: "10.5pt" }}>{edu.institution}</p>
+                                    {edu.gpa && <p className="text-black text-xs">GPA: {edu.gpa}</p>}
                                 </div>
-                                <span className="text-sm text-gray-500">
-                                    {formatDate(edu.graduation_date)}
-                                </span>
+                                <div className="text-black font-normal" style={{ fontSize: "10pt" }}>
+                                    <p>{formatDate(edu.graduation_date)}</p>
+                                </div>
                             </div>
                         ))}
                     </div>
@@ -117,18 +178,28 @@ const MinimalTemplate = ({ data, accentColor }) => {
 
             {/* Skills */}
             {data.skills && data.skills.length > 0 && (
-                <section>
-                    <h2 className="text-sm uppercase tracking-widest mb-6 font-medium" style={{ color: accentColor }}>
-                        Skills
+                <section className="mb-6">
+                    <h2 
+                        className="font-bold mb-2 uppercase tracking-wide text-black"
+                        style={{ fontSize: "12.5pt" }}
+                    >
+                        CORE SKILLS
                     </h2>
 
-                    <div className="text-gray-700">
-                        {data.skills.join(" • ")}
+                    <div 
+                        className="flex flex-wrap gap-x-4 gap-y-1.5 text-black font-medium"
+                        style={{ fontSize: "10.5pt" }}
+                    >
+                        {data.skills.map((skill, index) => (
+                            <div key={index}>
+                                • {skill}
+                            </div>
+                        ))}
                     </div>
                 </section>
             )}
         </div>
     );
-}
+};
 
 export default MinimalTemplate;
