@@ -57,7 +57,7 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
                     <div className="space-y-6">
                         {data.experience.map((exp, index) => (
-                            <div key={index}>
+                            <div key={index} className="experience-item">
                                 <div className="flex justify-between items-baseline mb-1">
                                     <h3 className="text-lg font-medium">{exp.position}</h3>
                                     <span className="text-sm text-gray-500">
@@ -78,16 +78,56 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Projects */}
             {data.project && data.project.length > 0 && (
-                <section className="mb-10">
-                    <h2 className="text-sm uppercase tracking-widest mb-6 font-medium" style={{ color: accentColor }}>
-                        Projects
+                <section className="mb-5">
+                    {!data.project[0]?.isContinued && (
+                        <h2 
+                        className="font-bold mb-3 uppercase tracking-wide text-black"
+                        style={{ fontSize: "12.5pt" }}
+                    >
+                        PROJECTS
                     </h2>
+                    )}
 
-                    <div className="space-y-4">
+                    <div className="space-y-3">
                         {data.project.map((proj, index) => (
-                            <div key={index} className="flex flex-col gap-2 justify-between items-baseline">
-                                <h3 className="text-lg font-medium ">{proj.name}</h3>
-                                <p className="text-gray-600">{proj.description}</p>
+                            <div key={index} className="project-item">
+                                {!proj.isContinued && (
+                                    <>
+                                        <div className="flex justify-between items-baseline mb-0.5">
+                                            <div className="flex items-baseline gap-1.5 flex-wrap">
+                                                <h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>{proj.name}</h3>
+                                                {proj.type && <span className="text-black text-xs font-medium uppercase tracking-wider">- {proj.type}</span>}
+                                            </div>
+                                            {proj.date && (
+                                                <span className="text-black font-normal text-right shrink-0" style={{ fontSize: "10pt" }}>
+                                                    {formatDate(proj.date)}
+                                                </span>
+                                            )}
+                                        </div>
+                                        {(proj.live_link || proj.code_link) && (
+                                            <div className="flex items-center gap-3 mb-1 text-xs">
+                                                {proj.live_link && (
+                                                    <a href={proj.live_link.startsWith('http') ? proj.live_link : `https://${proj.live_link}`} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline flex items-center gap-1 font-medium">
+                                                        <ExternalLink className="size-3" /> Live Demo
+                                                    </a>
+                                                )}
+                                                {proj.code_link && (
+                                                    <a href={proj.code_link.startsWith('http') ? proj.code_link : `https://${proj.code_link}`} target="_blank" rel="noopener noreferrer" className="text-gray-700 hover:underline flex items-center gap-1 font-medium">
+                                                        <Github className="size-3" /> Code
+                                                    </a>
+                                                )}
+                                            </div>
+                                        )}
+                                    </>
+                                )}
+                                {proj.description && (
+                                    <div 
+                                        className="text-black leading-relaxed"
+                                        style={{ fontSize: "10.5pt" }}
+                                    >
+                                        <FormattedText text={proj.description} />
+                                    </div>
+                                )}
                             </div>
                         ))}
                     </div>
@@ -103,7 +143,7 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
                     <div className="space-y-4">
                         {data.education.map((edu, index) => (
-                            <div key={index} className="flex justify-between items-baseline">
+                                <div key={index} className="flex justify-between items-baseline education-item">
                                 <div>
                                     <h3 className="font-medium">
                                         {edu.degree} {edu.field && `in ${edu.field}`}

@@ -126,18 +126,124 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
         }
       }
 
-      // 3. Projects
+      // 3. Projects (with smart splitting of bullet points across pages)
       if (data.project && data.project.length > 0) {
         for (let i = 0; i < data.project.length; i++) {
-          const h = projHeights[i] || 140;
+          const proj = data.project[i];
+          const rawLines = proj.description ? proj.description.split('\n') : [];
+          // Filter out empty trailing lines for measurement
+          const lines = rawLines.filter(l => l.trim() !== '');
+
+          const headerH = (proj.live_link || proj.code_link) ? 52 : 36;
+          const lineHeights = lines.map(line => Math.max(22, Math.ceil(line.length / 75) * 18));
+          const totalBulletsH = lineHeights.reduce((a, b) => a + b, 0);
+          const measuredH = projHeights[i] || (headerH + totalBulletsH + 12);
+          const totalProjH = Math.max(measuredH, headerH + totalBulletsH + 12);
+
           const extraHeading = currentPage.project.length === 0 ? 35 : 0;
-          if (currentHeight + h + extraHeading > USABLE_PAGE_HEIGHT && currentHeight > 100) {
+          const spaceAvailable = USABLE_PAGE_HEIGHT - currentHeight - extraHeading;
+
+          // Case 1: Entire project fits on current page
+          if (totalProjH <= spaceAvailable) {
+            currentPage.project.push(proj);
+            currentHeight += totalProjH + extraHeading;
+            continue;
+          }
+
+          // Case 2: Project doesn't fit entirely on current page.
+          // Check if at least header + at least 1-2 bullet points can fit
+          const minRequiredSpace = headerH + (lineHeights[0] || 25);
+
+          if (spaceAvailable >= minRequiredSpace && lines.length > 1) {
+            // Split bullet points across pages
+            let usedSpace = headerH;
+            let page1Lines = [];
+            let page2Lines = [];
+
+            for (let j = 0; j < lines.length; j++) {
+              const lh = lineHeights[j];
+              if (usedSpace + lh <= spaceAvailable) {
+                page1Lines.push(lines[j]);
+                usedSpace += lh;
+              } else {
+                page2Lines.push(lines[j]);
+              }
+            }
+
+            if (page1Lines.length > 0 && page2Lines.length > 0) {
+              // Part 1 on current page
+              currentPage.project.push({
+                ...proj,
+                description: page1Lines.join('\n')
+              });
+              currentHeight += usedSpace + extraHeading;
+
+              // Break to next page
+              pagesList.push(currentPage);
+              currentPage = createEmptyPage(data.personal_info);
+              currentHeight = 0;
+
+              // Part 2 on next page marked as continued (do NOT repeat project title/links)
+              const part2Height = page2Lines.reduce((acc, l) => acc + Math.max(22, Math.ceil(l.length / 75) * 18), 0) + 12;
+              currentPage.project.push({
+                ...proj,
+                isContinued: true,
+                description: page2Lines.join('\n')
+              });
+              currentHeight += part2Height;
+              continue;
+            }
+          }
+
+          // Case 3: Cannot fit header + minimum points on current page.
+          // Move entire project to next page to avoid orphan headers
+          if (currentHeight > 100) {
             pagesList.push(currentPage);
             currentPage = createEmptyPage(data.personal_info);
             currentHeight = 0;
           }
-          currentPage.project.push(data.project[i]);
-          currentHeight += h + (currentPage.project.length === 1 ? 35 : 0);
+
+          // Check if it fits on fresh page or needs splitting there
+          const newSpace = USABLE_PAGE_HEIGHT - currentHeight - 35;
+          if (totalProjH > newSpace && lines.length > 1) {
+            let usedSpace = headerH;
+            let page1Lines = [];
+            let page2Lines = [];
+
+            for (let j = 0; j < lines.length; j++) {
+              const lh = lineHeights[j];
+              if (usedSpace + lh <= newSpace) {
+                page1Lines.push(lines[j]);
+                usedSpace += lh;
+              } else {
+                page2Lines.push(lines[j]);
+              }
+            }
+
+            if (page1Lines.length > 0 && page2Lines.length > 0) {
+              currentPage.project.push({
+                ...proj,
+                description: page1Lines.join('\n')
+              });
+              currentHeight += usedSpace + 35;
+
+              pagesList.push(currentPage);
+              currentPage = createEmptyPage(data.personal_info);
+              currentHeight = 0;
+
+              const part2Height = page2Lines.reduce((acc, l) => acc + Math.max(22, Math.ceil(l.length / 75) * 18), 0) + 12;
+              currentPage.project.push({
+                ...proj,
+                isContinued: true,
+                description: page2Lines.join('\n')
+              });
+              currentHeight += part2Height;
+              continue;
+            }
+          }
+
+          currentPage.project.push(proj);
+          currentHeight += totalProjH + (currentPage.project.length === 1 ? 35 : 0);
         }
       }
 

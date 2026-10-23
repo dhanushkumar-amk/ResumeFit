@@ -81,7 +81,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 
 						<div className="space-y-6">
 							{data.experience.map((exp, index) => (
-								<div key={index} className="relative pl-6 border-l border-gray-200">
+                                <div key={index} className="relative pl-6 border-l border-gray-200 experience-item">
 
 									<div className="flex justify-between items-start mb-2">
 										<div>
@@ -105,30 +105,60 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 
 				{/* Projects */}
 				{data.project && data.project.length > 0 && (
-					<section className="mb-8">
-						<h2 className="text-2xl font-light mb-4 pb-2 border-b border-gray-200">
-							Projects
+                <section className="mb-5">
+                    {!data.project[0]?.isContinued && (
+                        <h2 
+                            className="font-bold mb-3 pb-2 border-b uppercase tracking-wide text-black"
+                            style={{ fontSize: "12.5pt", borderColor: "#e5e7eb" }}
+                        >
+							PROJECTS
 						</h2>
+                    )}
 
-						<div className="space-y-6">
-							{data.project.map((p, index) => (
-								<div key={index} className="relative pl-6 border-l border-gray-200" style={{borderLeftColor: accentColor}}>
-
-
-									<div className="flex justify-between items-start">
-										<div>
-											<h3 className="text-lg font-medium text-gray-900">{p.name}</h3>
-										</div>
-									</div>
-									{p.description && (
-										<div className="text-gray-700 leading-relaxed text-sm mt-3">
-											{p.description}
-										</div>
-									)}
-								</div>
-							))}
-						</div>
-					</section>
+                    <div className="space-y-3">
+                        {data.project.map((proj, index) => (
+                            <div key={index} className="space-y-1 project-item">
+                                {!proj.isContinued && (
+                                    <>
+                                        <div className="flex justify-between items-baseline mb-0.5">
+                                            <div className="flex items-baseline gap-1.5 flex-wrap">
+                                                <h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>{proj.name}</h3>
+                                                {proj.type && <span className="text-black text-xs font-medium uppercase tracking-wider">- {proj.type}</span>}
+                                            </div>
+                                            {proj.date && (
+                                                <span className="text-black font-normal text-right shrink-0" style={{ fontSize: "10pt" }}>
+                                                    {formatDate(proj.date)}
+                                                </span>
+                                            )}
+                                        </div>
+                                        {(proj.live_link || proj.code_link) && (
+                                            <div className="flex items-center gap-3 mb-1 text-xs">
+                                                {proj.live_link && (
+                                                    <a href={proj.live_link.startsWith('http') ? proj.live_link : `https://${proj.live_link}`} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline flex items-center gap-1 font-medium">
+                                                        <ExternalLink className="size-3" /> Live Demo
+                                                    </a>
+                                                )}
+                                                {proj.code_link && (
+                                                    <a href={proj.code_link.startsWith('http') ? proj.code_link : `https://${proj.code_link}`} target="_blank" rel="noopener noreferrer" className="text-gray-700 hover:underline flex items-center gap-1 font-medium">
+                                                        <Github className="size-3" /> Code
+                                                    </a>
+                                                )}
+                                            </div>
+                                        )}
+                                    </>
+                                )}
+                                {proj.description && (
+                                    <div 
+                                        className="text-black leading-relaxed"
+                                        style={{ fontSize: "10.5pt" }}
+                                    >
+                                        <FormattedText text={proj.description} />
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                </section>
 				)}
 
 				<div className="grid sm:grid-cols-2 gap-8">
@@ -141,7 +171,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 
 							<div className="space-y-4">
 								{data.education.map((edu, index) => (
-									<div key={index}>
+                                <div key={index} className="education-item">
 										<h3 className="font-semibold text-gray-900">
 											{edu.degree} {edu.field && `in ${edu.field}`}
 										</h3>
