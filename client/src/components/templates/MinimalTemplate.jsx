@@ -118,8 +118,23 @@ const MinimalTemplate = ({ data, accentColor }) => {
                         Skills
                     </h2>
 
-                    <div className="text-gray-700">
-                        {data.skills.join(" • ")}
+                    <div className="flex flex-col gap-y-1 text-gray-700">
+                        {data.skills.map((skillItem, index) => {
+                            if (typeof skillItem === 'object' && skillItem !== null) {
+                                const cat = skillItem.category || skillItem.name;
+                                const items = Array.isArray(skillItem.skills)
+                                    ? skillItem.skills
+                                    : (Array.isArray(skillItem.items) ? skillItem.items : []);
+                                if (!cat && items.length === 0) return null;
+                                return (
+                                    <div key={index}>
+                                        {cat && <span className="font-bold">• {cat}: </span>}
+                                        <span>{items.join(', ')}</span>
+                                    </div>
+                                );
+                            }
+                            return <span key={index}>• {skillItem}</span>;
+                        })}
                     </div>
                 </section>
             )}

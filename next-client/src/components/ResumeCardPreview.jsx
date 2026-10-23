@@ -37,7 +37,10 @@ export default function ResumeCardPreview({ resume }) {
     skills:
       resume?.skills && resume.skills.length > 0
         ? resume.skills
-        : ['React', 'Next.js', 'Node.js', 'TypeScript', 'TailwindCSS', 'Python'],
+        : [
+            { category: 'Frontend', skills: ['React', 'Next.js', 'TailwindCSS'] },
+            { category: 'Backend', skills: ['Node.js', 'TypeScript', 'Python'] },
+          ],
     experience:
       resume?.experience && resume.experience.length > 0
         ? resume.experience

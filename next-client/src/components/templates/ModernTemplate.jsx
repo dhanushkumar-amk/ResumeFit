@@ -227,14 +227,29 @@ const ModernTemplate = ({ data, accentColor = "#000000" }) => {
 						</h2>
 
 						<div 
-                            className="flex flex-wrap gap-x-4 gap-y-2 text-black"
+                            className="flex flex-col gap-y-1 text-black"
                             style={{ fontSize: "10.5pt" }}
                         >
-							{data.skills.map((skill, index) => (
-								<span key={index} className="text-black font-medium">
-									• {skill}
-								</span>
-							))}
+							{data.skills.map((skillItem, index) => {
+								if (typeof skillItem === 'object' && skillItem !== null) {
+									const cat = skillItem.category || skillItem.name;
+									const items = Array.isArray(skillItem.skills)
+										? skillItem.skills
+										: (Array.isArray(skillItem.items) ? skillItem.items : []);
+									if (!cat && items.length === 0) return null;
+									return (
+										<div key={index} className="text-black">
+											{cat ? <span className="font-bold text-black">• {cat}: </span> : <span>• </span>}
+											<span className="font-normal text-gray-800">{items.join(', ')}</span>
+										</div>
+									);
+								}
+								return (
+									<span key={index} className="text-black font-medium">
+										• {skillItem}
+									</span>
+								);
+							})}
 						</div>
 					</section>
 				)}

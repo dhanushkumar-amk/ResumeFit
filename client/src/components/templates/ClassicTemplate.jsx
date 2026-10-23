@@ -145,12 +145,27 @@ const ClassicTemplate = ({ data, accentColor }) => {
                         CORE SKILLS
                     </h2>
 
-                    <div className="flex gap-4 flex-wrap">
-                        {data.skills.map((skill, index) => (
-                            <div key={index} className="text-gray-700">
-                                • {skill}
-                            </div>
-                        ))}
+                    <div className="flex flex-col gap-y-1">
+                        {data.skills.map((skillItem, index) => {
+                            if (typeof skillItem === 'object' && skillItem !== null) {
+                                const cat = skillItem.category || skillItem.name;
+                                const items = Array.isArray(skillItem.skills)
+                                    ? skillItem.skills
+                                    : (Array.isArray(skillItem.items) ? skillItem.items : []);
+                                if (!cat && items.length === 0) return null;
+                                return (
+                                    <div key={index} className="text-gray-700">
+                                        {cat ? <span className="font-bold">• {cat}: </span> : <span>• </span>}
+                                        <span className="font-normal">{items.join(', ')}</span>
+                                    </div>
+                                );
+                            }
+                            return (
+                                <div key={index} className="text-gray-700">
+                                    • {skillItem}
+                                </div>
+                            );
+                        })}
                     </div>
                 </section>
             )}

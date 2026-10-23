@@ -96,11 +96,24 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
                             <h2 className="text-sm font-semibold tracking-widest text-zinc-600 mb-3">
                                 SKILLS
                             </h2>
-                            <ul className="space-y-1 text-sm">
-                                {data.skills.map((skill, index) => (
-                                    <li key={index}>{skill}</li>
-                                ))}
-                            </ul>
+                            <div className="space-y-2 text-sm text-zinc-700">
+                                {data.skills.map((skillItem, index) => {
+                                    if (typeof skillItem === 'object' && skillItem !== null) {
+                                        const cat = skillItem.category || skillItem.name;
+                                        const items = Array.isArray(skillItem.skills)
+                                            ? skillItem.skills
+                                            : (Array.isArray(skillItem.items) ? skillItem.items : []);
+                                        if (!cat && items.length === 0) return null;
+                                        return (
+                                            <div key={index}>
+                                                {cat && <p className="font-semibold text-zinc-900 text-xs uppercase mb-0.5">• {cat}</p>}
+                                                <p className="text-zinc-600 text-xs pl-2">{items.join(', ')}</p>
+                                            </div>
+                                        );
+                                    }
+                                    return <p key={index} className="text-xs">• {skillItem}</p>;
+                                })}
+                            </div>
                         </section>
                     )}
                 </aside>

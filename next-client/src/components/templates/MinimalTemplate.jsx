@@ -208,14 +208,29 @@ const MinimalTemplate = ({ data, accentColor = "#000000" }) => {
                     </h2>
 
                     <div 
-                        className="flex flex-wrap gap-x-4 gap-y-1.5 text-black font-medium"
+                        className="flex flex-col gap-y-1 text-black"
                         style={{ fontSize: "10.5pt" }}
                     >
-                        {data.skills.map((skill, index) => (
-                            <div key={index}>
-                                • {skill}
-                            </div>
-                        ))}
+                        {data.skills.map((skillItem, index) => {
+                            if (typeof skillItem === 'object' && skillItem !== null) {
+                                const cat = skillItem.category || skillItem.name;
+                                const items = Array.isArray(skillItem.skills)
+                                    ? skillItem.skills
+                                    : (Array.isArray(skillItem.items) ? skillItem.items : []);
+                                if (!cat && items.length === 0) return null;
+                                return (
+                                    <div key={index} className="text-black">
+                                        {cat ? <span className="font-bold">• {cat}: </span> : <span>• </span>}
+                                        <span className="font-normal">{items.join(', ')}</span>
+                                    </div>
+                                );
+                            }
+                            return (
+                                <div key={index} className="text-black font-medium">
+                                    • {skillItem}
+                                </div>
+                            );
+                        })}
                     </div>
                 </section>
             )}

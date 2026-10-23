@@ -154,16 +154,31 @@ const ModernTemplate = ({ data, accentColor }) => {
 								Skills
 							</h2>
 
-							<div className="flex flex-wrap gap-2">
-								{data.skills.map((skill, index) => (
-									<span
-										key={index}
-										className="px-3 py-1 text-sm text-white rounded-full"
-										style={{ backgroundColor: accentColor }}
-									>
-										{skill}
-									</span>
-								))}
+							<div className="flex flex-col gap-y-1.5">
+								{data.skills.map((skillItem, index) => {
+									if (typeof skillItem === 'object' && skillItem !== null) {
+										const cat = skillItem.category || skillItem.name;
+										const items = Array.isArray(skillItem.skills)
+											? skillItem.skills
+											: (Array.isArray(skillItem.items) ? skillItem.items : []);
+										if (!cat && items.length === 0) return null;
+										return (
+											<div key={index} className="text-gray-800">
+												{cat && <span className="font-bold">• {cat}: </span>}
+												<span>{items.join(', ')}</span>
+											</div>
+										);
+									}
+									return (
+										<span
+											key={index}
+											className="px-3 py-1 text-sm text-white rounded-full inline-block mr-2 mb-1"
+											style={{ backgroundColor: accentColor }}
+										>
+											{skillItem}
+										</span>
+									);
+								})}
 							</div>
 						</section>
 					)}
