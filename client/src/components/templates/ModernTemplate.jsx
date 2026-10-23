@@ -14,7 +14,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 		<div className="max-w-4xl mx-auto bg-white text-gray-800">
 			{/* Header */}
 			{isFirstPage ? (
-                <header className="p-8 text-white" style={{ backgroundColor: accentColor }}>
+                <header className="resume-header p-8 text-white" style={{ backgroundColor: accentColor }}>
 				<h1 className="text-4xl font-light mb-3">
 					{data.personal_info?.full_name || "Your Name"}
 				</h1>
@@ -98,7 +98,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 
 				{/* Projects */}
 				{data.project && data.project.length > 0 && (
-                <section className="mb-3.5">
+                <section className="mb-2">
                     {!data.project[0]?.isContinued && (
                         <h2 
                             className="font-bold mb-3 pb-2 border-b uppercase tracking-wide text-black"

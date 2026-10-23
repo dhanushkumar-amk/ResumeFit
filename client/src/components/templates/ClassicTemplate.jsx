@@ -23,7 +23,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
         >
             {/* Header */}
             {isFirstPage ? (
-                <header className="text-center mb-6 pb-4 border-b-2" style={{ borderColor: activeColor }}>
+                <header className="resume-header text-center mb-3 pb-1">
                 <h1
                     className="font-bold mb-2 tracking-tight"
                     style={{ fontSize: "20pt", lineHeight: "1.2", color: activeColor }}
@@ -47,13 +47,13 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
                     {data.personal_info?.email && (
                         <div className="flex items-center gap-1">
                             <Mail className="size-3.5" />
-                            <span>{data.personal_info.email}</span>
+                            <a href={`mailto:${data.personal_info.email}`} className="hover:underline">{data.personal_info.email}</a>
                         </div>
                     )}
                     {data.personal_info?.phone && (
                         <div className="flex items-center gap-1">
                             <Phone className="size-3.5" />
-                            <span>{data.personal_info.phone}</span>
+                            <a href={`tel:${data.personal_info.phone.replace(/[^0-9+]/g, '')}`} className="hover:underline">{data.personal_info.phone}</a>
                         </div>
                     )}
                     {data.personal_info?.location && (
@@ -107,9 +107,9 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Professional Summary */}
             {data.professional_summary && (
-                <section className="mb-3.5 resume-summary">
+                <section className="mb-2 resume-summary">
                     <h2
-                        className="font-bold mb-2 uppercase tracking-wide"
+                        className="font-bold mb-1.5 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         PROFESSIONAL SUMMARY
@@ -125,7 +125,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Experience */}
             {data.experience && data.experience.length > 0 && (
-                <section className="mb-3.5 resume-experience">
+                <section className="mb-2 resume-experience">
                     <h2
                         className="font-bold mb-3 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
@@ -133,9 +133,9 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
                         PROFESSIONAL EXPERIENCE
                     </h2>
 
-                    <div className="space-y-3.5">
+                    <div className="space-y-2.5">
                         {data.experience.map((exp, index) => (
-                            <div key={index} className="border-l-2 pl-3.5 experience-item" style={{ borderColor: activeColor }}>
+                            <div key={index} className="experience-item">
                                 <div className="flex justify-between items-baseline mb-1">
                                     <div>
                                         <h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>{exp.position}</h3>
@@ -161,7 +161,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Projects */}
             {data.project && data.project.length > 0 && (
-                <section className="mb-3.5">
+                <section className="mb-2">
                     {!data.project[0]?.isContinued && (
                         <h2 
                         className="font-bold mb-3 uppercase tracking-wide" 
@@ -173,7 +173,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
                     <div className="space-y-3">
                         {data.project.map((proj, index) => (
-                            <div key={index} className="border-l-2 pl-3.5 project-item" style={{ borderColor: "#d1d5db" }}>
+                            <div key={index} className="project-item">
                                 {!proj.isContinued && (
                                     <>
                                         <div className="flex justify-between items-baseline mb-0.5">
@@ -219,7 +219,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Education */}
             {data.education && data.education.length > 0 && (
-                <section className="mb-3.5">
+                <section className="mb-2">
                     <h2
                         className="font-bold mb-3 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
@@ -227,7 +227,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
                         EDUCATION
                     </h2>
 
-                    <div className="space-y-2.5">
+                    <div className="space-y-1.5">
                         {data.education.map((edu, index) => (
                             <div key={index} className="flex justify-between items-baseline education-item">
                                 <div>
@@ -248,9 +248,9 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Skills */}
             {data.skills && data.skills.length > 0 && (
-                <section className="mb-3.5 skill-group">
+                <section className="mb-2 skill-group">
                     <h2
-                        className="font-bold mb-2 uppercase tracking-wide"
+                        className="font-bold mb-1.5 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         CORE SKILLS
@@ -286,15 +286,15 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Key Achievements */}
             {data.achievements && data.achievements.length > 0 && (
-                <section className="mb-3.5">
+                <section className="mb-2">
                     <h2
-                        className="font-bold mb-2 uppercase tracking-wide"
+                        className="font-bold mb-1.5 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         KEY ACHIEVEMENTS
                     </h2>
 
-                    <div className="space-y-1.5 text-black" style={{ fontSize: "10.5pt" }}>
+                    <div className="space-y-1 text-black" style={{ fontSize: "10.5pt" }}>
                         {data.achievements.map((item, index) => {
                             const title = typeof item === 'string' ? item : (item?.title || item?.text || '');
                             const link = typeof item === 'object' ? item?.link : '';
@@ -326,15 +326,15 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Certifications */}
             {data.certificates && data.certificates.length > 0 && (
-                <section className="mb-3.5">
+                <section className="mb-2">
                     <h2
-                        className="font-bold mb-2 uppercase tracking-wide"
+                        className="font-bold mb-1.5 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         CERTIFICATIONS
                     </h2>
 
-                    <div className="space-y-1.5 text-black" style={{ fontSize: "10.5pt" }}>
+                    <div className="space-y-1 text-black" style={{ fontSize: "10.5pt" }}>
                         {data.certificates.map((item, index) => {
                             const name = typeof item === 'string' ? item : (item?.name || item?.title || '');
                             const link = typeof item === 'object' ? item?.link : '';
@@ -369,9 +369,9 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Languages */}
             {data.languages && data.languages.length > 0 && (
-                <section className="mb-3.5 resume-languages" style={{ breakInside: "avoid", pageBreakInside: "avoid" }}>
+                <section className="mb-2 resume-languages" style={{ breakInside: "avoid", pageBreakInside: "avoid" }}>
                     <h2
-                        className="font-bold mb-2 uppercase tracking-wide"
+                        className="font-bold mb-1.5 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         LANGUAGES
@@ -393,9 +393,9 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Hobbies & Interests */}
             {data.hobbies && data.hobbies.length > 0 && (
-                <section className="mb-3.5 resume-hobbies" style={{ breakInside: "avoid", pageBreakInside: "avoid" }}>
+                <section className="mb-2 resume-hobbies" style={{ breakInside: "avoid", pageBreakInside: "avoid" }}>
                     <h2
-                        className="font-bold mb-2 uppercase tracking-wide"
+                        className="font-bold mb-1.5 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         HOBBIES & INTERESTS

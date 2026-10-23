@@ -23,7 +23,7 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
         >
             {/* Header */}
             {isFirstPage ? (
-                <header className="mb-6 pb-4 border-b border-gray-300">
+                <header className="resume-header mb-6 pb-4 border-b border-gray-300">
                 <h1 
                     className="font-bold mb-2 tracking-wide uppercase text-black"
                     style={{ fontSize: "20pt", lineHeight: "1.2" }}
@@ -68,9 +68,9 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Professional Summary */}
             {data.professional_summary && (
-                <section className="mb-3.5 resume-summary">
+                <section className="mb-2 resume-summary">
                     <h2 
-                        className="font-bold mb-2 uppercase tracking-wide text-black"
+                        className="font-bold mb-1.5 uppercase tracking-wide text-black"
                         style={{ fontSize: "12.5pt" }}
                     >
                         PROFESSIONAL SUMMARY
@@ -86,7 +86,7 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Experience */}
             {data.experience && data.experience.length > 0 && (
-                <section className="mb-3.5 resume-experience">
+                <section className="mb-2 resume-experience">
                     <h2 
                         className="font-bold mb-3 uppercase tracking-wide text-black"
                         style={{ fontSize: "12.5pt" }}
@@ -120,7 +120,7 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Projects */}
             {data.project && data.project.length > 0 && (
-                <section className="mb-3.5">
+                <section className="mb-2">
                     {!data.project[0]?.isContinued && (
                         <h2 
                         className="font-bold mb-3 uppercase tracking-wide text-black"
@@ -178,7 +178,7 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Education */}
             {data.education && data.education.length > 0 && (
-                <section className="mb-3.5">
+                <section className="mb-2">
                     <h2 
                         className="font-bold mb-3 uppercase tracking-wide text-black"
                         style={{ fontSize: "12.5pt" }}
@@ -186,7 +186,7 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
                         EDUCATION
                     </h2>
 
-                    <div className="space-y-2.5">
+                    <div className="space-y-1.5">
                         {data.education.map((edu, index) => (
                                 <div key={index} className="flex justify-between items-baseline education-item">
                                 <div>
@@ -207,9 +207,9 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Skills */}
             {data.skills && data.skills.length > 0 && (
-                <section className="mb-3.5 skill-group">
+                <section className="mb-2 skill-group">
                     <h2 
-                        className="font-bold mb-2 uppercase tracking-wide text-black"
+                        className="font-bold mb-1.5 uppercase tracking-wide text-black"
                         style={{ fontSize: "12.5pt" }}
                     >
                         CORE SKILLS
@@ -245,15 +245,15 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Key Achievements */}
             {data.achievements && data.achievements.length > 0 && (
-                <section className="mb-3.5">
+                <section className="mb-2">
                     <h2 
-                        className="font-bold mb-2 uppercase tracking-wide text-black"
+                        className="font-bold mb-1.5 uppercase tracking-wide text-black"
                         style={{ fontSize: "12.5pt" }}
                     >
                         KEY ACHIEVEMENTS
                     </h2>
 
-                    <div className="space-y-1.5 text-black" style={{ fontSize: "10.5pt" }}>
+                    <div className="space-y-1 text-black" style={{ fontSize: "10.5pt" }}>
                         {data.achievements.map((item, index) => {
                             const title = typeof item === 'string' ? item : (item?.title || item?.text || '');
                             const link = typeof item === 'object' ? item?.link : '';
@@ -285,15 +285,15 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Certifications */}
             {data.certificates && data.certificates.length > 0 && (
-                <section className="mb-3.5">
+                <section className="mb-2">
                     <h2 
-                        className="font-bold mb-2 uppercase tracking-wide text-black"
+                        className="font-bold mb-1.5 uppercase tracking-wide text-black"
                         style={{ fontSize: "12.5pt" }}
                     >
                         CERTIFICATIONS
                     </h2>
 
-                    <div className="space-y-1.5 text-black" style={{ fontSize: "10.5pt" }}>
+                    <div className="space-y-1 text-black" style={{ fontSize: "10.5pt" }}>
                         {data.certificates.map((item, index) => {
                             const name = typeof item === 'string' ? item : (item?.name || item?.title || '');
                             const link = typeof item === 'object' ? item?.link : '';
@@ -325,9 +325,9 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Languages */}
             {data.languages && data.languages.length > 0 && (
-                <section className="mb-3.5 resume-languages" style={{ breakInside: "avoid", pageBreakInside: "avoid" }}>
+                <section className="mb-2 resume-languages" style={{ breakInside: "avoid", pageBreakInside: "avoid" }}>
                     <h2 
-                        className="font-bold mb-2 uppercase tracking-wide text-black"
+                        className="font-bold mb-1.5 uppercase tracking-wide text-black"
                         style={{ fontSize: "12.5pt" }}
                     >
                         LANGUAGES
@@ -349,9 +349,9 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Hobbies & Interests */}
             {data.hobbies && data.hobbies.length > 0 && (
-                <section className="mb-3.5 resume-hobbies" style={{ breakInside: "avoid", pageBreakInside: "avoid" }}>
+                <section className="mb-2 resume-hobbies" style={{ breakInside: "avoid", pageBreakInside: "avoid" }}>
                     <h2 
-                        className="font-bold mb-2 uppercase tracking-wide text-black"
+                        className="font-bold mb-1.5 uppercase tracking-wide text-black"
                         style={{ fontSize: "12.5pt" }}
                     >
                         HOBBIES & INTERESTS

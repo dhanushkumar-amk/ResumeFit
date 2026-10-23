@@ -13,7 +13,7 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
         <div className="max-w-4xl mx-auto p-8 bg-white text-gray-900 font-light">
             {/* Header */}
             {isFirstPage ? (
-                <header className="mb-10">
+                <header className="resume-header mb-10">
                 <h1 className="text-4xl font-thin mb-4 tracking-wide">
                     {data.personal_info?.full_name || "Your Name"}
                 </h1>
@@ -71,7 +71,7 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Projects */}
             {data.project && data.project.length > 0 && (
-                <section className="mb-3.5">
+                <section className="mb-2">
                     {!data.project[0]?.isContinued && (
                         <h2 
                         className="font-bold mb-3 uppercase tracking-wide text-black"

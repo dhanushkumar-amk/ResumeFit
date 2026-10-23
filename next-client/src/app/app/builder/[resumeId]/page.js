@@ -144,18 +144,18 @@ function ResumeBuilderContent() {
     }
   };
 
+  const [showDownloadTip, setShowDownloadTip] = useState(false);
+
   const downloadResume = () => {
-    if (typeof window !== 'undefined') {
-      toast('Tip: Select "Save as PDF" as Destination to keep all hyperlinks clickable!', {
-        icon: '💡',
-        duration: 4000,
-      });
-      setTimeout(() => {
-        window.print();
-      }, 300);
-    }
+    setShowDownloadTip(true);
   };
 
+  const confirmPrint = () => {
+    setShowDownloadTip(false);
+    setTimeout(() => {
+      window.print();
+    }, 150);
+  };
   const saveResume = async () => {
     try {
       let updatedResumeData = structuredClone(resumeData);
@@ -493,6 +493,52 @@ function ResumeBuilderContent() {
           </div>
         </div>
       </div>
+
+      {/* PDF Download Helper Modal to Ensure Clickable Links */}
+      {showDownloadTip && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 no-print">
+          <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 border border-gray-100 animate-in fade-in zoom-in duration-150">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="size-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xl shrink-0">
+                📄
+              </div>
+              <div>
+                <h3 className="font-bold text-gray-900 text-base">Save as PDF with Active Links</h3>
+                <p className="text-xs text-gray-500">Ensure all hyperlinks stay clickable in your downloaded resume</p>
+              </div>
+            </div>
+
+            <div className="bg-blue-50/70 border border-blue-200 rounded-lg p-3.5 mb-5 text-xs text-blue-900 leading-relaxed">
+              <p className="font-semibold mb-1 flex items-center gap-1.5 text-blue-800">
+                <span>💡</span> Crucial Step in Print Window:
+              </p>
+              <p>
+                In the Print destination dropdown, select <strong className="underline text-blue-950 font-bold">"Save as PDF"</strong> (built-in browser option).
+              </p>
+              <p className="mt-1 text-slate-600 text-[11px]">
+                Do not choose <em>"Microsoft Print to PDF"</em> as Windows driver strips clickable hyperlinks.
+              </p>
+            </div>
+
+            <div className="flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setShowDownloadTip(false)}
+                className="px-4 py-2 text-xs font-medium text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmPrint}
+                className="px-5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-colors flex items-center gap-1.5"
+              >
+                <DownloadIcon className="size-3.5" /> Continue to Download
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

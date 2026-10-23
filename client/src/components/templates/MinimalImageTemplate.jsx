@@ -169,7 +169,7 @@ const MinimalImageTemplate = ({ data, accentColor = "#000000", isFirstPage = tru
 
                     {/* Projects */}
                     {data.project && data.project.length > 0 && (
-                <section className="mb-3.5">
+                <section className="mb-2">
                     {!data.project[0]?.isContinued && (
                         <h2 
                                 className="font-bold tracking-wider text-black mb-3 uppercase"
