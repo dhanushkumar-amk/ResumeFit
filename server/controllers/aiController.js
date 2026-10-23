@@ -169,3 +169,66 @@ Provide data strictly in the following JSON format with no additional text befor
         return res.status(500).json({ message: error.message || 'Failed to parse and upload resume' });
     }
 };
+
+// controller for suggesting categorized skills based on user's professional summary
+// POST: /api/ai/suggest-skills
+export const suggestSkills = async (req, res) => {
+    try {
+        const { professional_summary } = req.body;
+
+        if (!professional_summary || !professional_summary.trim()) {
+            return res.status(400).json({ message: 'Professional summary is required to suggest skills' });
+        }
+
+        const systemPrompt = `You are an expert technical recruiter and resume ATS specialist.
+Analyze the user's professional summary and suggest relevant, high-impact skills categorized by domain (e.g., Frontend, Backend, Programming Languages, Databases, Tools & DevOps, Soft Skills).
+You MUST respond with valid JSON matching the exact schema:
+[
+  {
+    "category": "Frontend",
+    "skills": ["HTML", "React", "JavaScript"]
+  },
+  {
+    "category": "Backend",
+    "skills": ["Node.js", "Python", "SQL"]
+  }
+]
+Provide 3 to 5 relevant categories with 3 to 6 skills each. Return ONLY the JSON array, with no markdown, backticks, or other text before or after.`;
+
+        const userPrompt = `Professional Summary:
+${professional_summary.trim()}`;
+
+        const response = await ai.chat.completions.create({
+            model: process.env.OPENAI_MODEL || 'gemini-2.5-flash',
+            messages: [
+                { role: "system", content: systemPrompt },
+                { role: "user", content: userPrompt }
+            ]
+        });
+
+        let raw = response.choices[0]?.message?.content || "[]";
+        raw = raw.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+
+        let skills = [];
+        try {
+            skills = JSON.parse(raw);
+        } catch {
+            const match = raw.match(/\[[\s\S]*\]/);
+            if (match) {
+                skills = JSON.parse(match[0]);
+            } else {
+                throw new Error("Could not parse AI suggested skills as JSON");
+            }
+        }
+
+        if (!Array.isArray(skills)) {
+            skills = [];
+        }
+
+        return res.status(200).json({ skills });
+    } catch (error) {
+        console.error('Suggest skills error:', error);
+        return res.status(500).json({ message: error.message || 'Failed to suggest skills' });
+    }
+};
+

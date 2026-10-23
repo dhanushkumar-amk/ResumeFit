@@ -14,6 +14,7 @@ import {
   FileText,
   FolderIcon,
   GraduationCap,
+  Loader2,
   Share2Icon,
   Sparkles,
   User,
@@ -70,6 +71,7 @@ function ResumeBuilderContent() {
 
   const [activeSectionIndex, setActiveSectionIndex] = useState(0);
   const [removeBackground, setRemoveBackground] = useState(false);
+  const [isGeneratingSkills, setIsGeneratingSkills] = useState(false);
 
   const sections = [
     { id: 'personal', name: 'Personal Info', icon: User },
@@ -152,6 +154,66 @@ function ResumeBuilderContent() {
       });
     } catch (error) {
       console.error('Error saving resume:', error);
+    }
+  };
+
+  const suggestSkillsWithAI = async () => {
+    if (!resumeData.professional_summary || !resumeData.professional_summary.trim()) {
+      toast.error('Please add a Professional Summary first so AI can suggest skills based on it.');
+      return;
+    }
+
+    setIsGeneratingSkills(true);
+    const toastId = toast.loading('AI is analyzing your summary and suggesting skills...');
+
+    try {
+      const { data } = await api.post(
+        '/api/ai/suggest-skills',
+        { professional_summary: resumeData.professional_summary },
+        { headers: { Authorization: token } }
+      );
+
+      if (data.skills && Array.isArray(data.skills) && data.skills.length > 0) {
+        setResumeData((prev) => {
+          const existing = Array.isArray(prev.skills) ? [...prev.skills] : [];
+          if (existing.length === 0) {
+            return { ...prev, skills: data.skills };
+          }
+
+          // Merge suggested skills with existing categories
+          const merged = [...existing];
+          for (const newCat of data.skills) {
+            const matchIndex = merged.findIndex(
+              (c) =>
+                (c.category || '').toLowerCase() === (newCat.category || '').toLowerCase()
+            );
+            if (matchIndex >= 0) {
+              const currentSkills = merged[matchIndex].skills || [];
+              const toAdd = (newCat.skills || []).filter(
+                (s) => !currentSkills.some((cur) => cur.toLowerCase() === s.toLowerCase())
+              );
+              merged[matchIndex] = {
+                ...merged[matchIndex],
+                skills: [...currentSkills, ...toAdd],
+              };
+            } else {
+              merged.push(newCat);
+            }
+          }
+          return { ...prev, skills: merged };
+        });
+
+        toast.success('AI suggested skills added successfully!', { id: toastId });
+      } else {
+        toast.error('No skills could be generated from summary. Please refine it.', { id: toastId });
+      }
+    } catch (error) {
+      console.error('Suggest skills error:', error);
+      toast.error(error.response?.data?.message || error.message || 'Failed to suggest skills', {
+        id: toastId,
+      });
+    } finally {
+      setIsGeneratingSkills(false);
     }
   };
 
@@ -284,14 +346,33 @@ function ResumeBuilderContent() {
                   />
                 )}
               </div>
-              <button
-                onClick={() => {
-                  toast.promise(saveResume, { loading: 'Saving...' });
-                }}
-                className="bg-gradient-to-br from-green-100 to-green-200 ring-green-300 text-green-600 ring hover:ring-green-400 transition-all rounded-md px-6 py-2 mt-6 text-sm"
-              >
-                Save Changes
-              </button>
+              <div className="flex items-center justify-between gap-3 mt-6">
+                <button
+                  type="button"
+                  onClick={() => {
+                    toast.promise(saveResume, { loading: 'Saving...' });
+                  }}
+                  className="bg-gradient-to-br from-green-100 to-green-200 ring-green-300 text-green-600 ring hover:ring-green-400 transition-all rounded-md px-6 py-2 text-sm"
+                >
+                  Save Changes
+                </button>
+
+                {activeSection.id === 'skills' && (
+                  <button
+                    type="button"
+                    onClick={suggestSkillsWithAI}
+                    disabled={isGeneratingSkills}
+                    className="flex items-center gap-2 bg-gradient-to-br from-purple-100 to-purple-200 ring-purple-300 text-purple-700 ring hover:ring-purple-400 transition-all rounded-md px-4 py-2 text-sm disabled:opacity-50 cursor-pointer"
+                  >
+                    {isGeneratingSkills ? (
+                      <Loader2 className="w-4 h-4 animate-spin text-purple-600" />
+                    ) : (
+                      <Sparkles className="w-4 h-4 text-purple-600" />
+                    )}
+                    AI Suggest Skills
+                  </button>
+                )}
+              </div>
             </div>
           </div>
 
