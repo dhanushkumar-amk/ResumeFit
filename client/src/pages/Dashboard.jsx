@@ -1,4 +1,4 @@
-import { FilePenLineIcon, LoaderCircleIcon, PencilIcon, PlusIcon, TrashIcon, UploadCloud, UploadCloudIcon, XIcon } from 'lucide-react'
+import { FilePenLineIcon, LoaderCircleIcon, PencilIcon, PlusIcon, TrashIcon, UploadCloud, UploadCloudIcon, Sparkles, XIcon } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 import { dummyResumeData } from '../assets/assets'
 import {useNavigate} from 'react-router-dom'
@@ -19,7 +19,14 @@ const Dashboard = () => {
   const [resume, setResume] = useState(null)
   const [editResumeId, setEditResumeId] = useState('')
 
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(false);
+  const [showAiModal, setShowAiModal] = useState(false);
+  const [isAiGenerating, setIsAiGenerating] = useState(false);
+  const [aiRole, setAiRole] = useState('');
+  const [aiLevel, setAiLevel] = useState('Mid-level (3-5 years)');
+  const [aiSkills, setAiSkills] = useState('');
+  const [aiBackground, setAiBackground] = useState('');
+  const [aiTitle, setAiTitle] = useState('');
 
   const navigate = useNavigate()
 
@@ -60,6 +67,42 @@ const Dashboard = () => {
     }
     setIsLoading(false)
   }
+
+  const generateWithAi = async (event) => {
+    event.preventDefault();
+    if (!aiRole.trim()) {
+      toast.error('Please enter a target role or profession');
+      return;
+    }
+    setIsAiGenerating(true);
+    try {
+      const { data } = await api.post(
+        '/api/ai/generate-resume',
+        {
+          role: aiRole.trim(),
+          experienceLevel: aiLevel,
+          skills: aiSkills,
+          background: aiBackground,
+          title: aiTitle ? aiTitle.trim() : (aiRole.trim() + ' Resume'),
+        },
+        { headers: { Authorization: token } }
+      );
+      toast.success(data.message || 'Resume generated successfully with AI!');
+      setShowAiModal(false);
+      setAiRole('');
+      setAiSkills('');
+      setAiBackground('');
+      setAiTitle('');
+      if (data.resume) {
+        setAllResumes([data.resume, ...allResumes]);
+      }
+      navigate(`/app/builder/${data.resumeId}`);
+    } catch (error) {
+      toast.error(error?.response?.data?.message || error.message || 'Failed to generate resume with AI');
+    } finally {
+      setIsAiGenerating(false);
+    }
+  };
 
   const editTitle = async (event) => {
     try {
