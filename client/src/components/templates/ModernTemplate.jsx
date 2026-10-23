@@ -98,7 +98,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 
 				{/* Projects */}
 				{data.project && data.project.length > 0 && (
-                <section className="mb-5">
+                <section className="mb-3.5">
                     {!data.project[0]?.isContinued && (
                         <h2 
                             className="font-bold mb-3 pb-2 border-b uppercase tracking-wide text-black"
@@ -299,7 +299,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 
 					{/* Languages */}
 					{data.languages && data.languages.length > 0 && (
-						<section className="mt-6">
+						<section className="mt-6" resume-languages" style={{ breakInside: "avoid", pageBreakInside: "avoid" }}>
 							<h2 className="text-2xl font-light mb-4 pb-2 border-b border-gray-200">
 								Languages
 							</h2>
@@ -320,7 +320,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 
 					{/* Hobbies & Interests */}
 					{data.hobbies && data.hobbies.length > 0 && (
-						<section className="mt-6">
+						<section className="mt-6" resume-hobbies" style={{ breakInside: "avoid", pageBreakInside: "avoid" }}>
 							<h2 className="text-2xl font-light mb-4 pb-2 border-b border-gray-200">
 								Hobbies & Interests
 							</h2>

@@ -146,7 +146,13 @@ function ResumeBuilderContent() {
 
   const downloadResume = () => {
     if (typeof window !== 'undefined') {
-      window.print();
+      toast('Tip: Select "Save as PDF" as Destination to keep all hyperlinks clickable!', {
+        icon: '💡',
+        duration: 4000,
+      });
+      setTimeout(() => {
+        window.print();
+      }, 300);
     }
   };
 

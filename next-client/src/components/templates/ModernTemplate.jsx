@@ -87,7 +87,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 			<div className="p-8">
 				{/* Professional Summary */}
 				{data.professional_summary && (
-					<section className="mb-6 resume-summary">
+					<section className="mb-3.5 resume-summary">
 						<h2 
                             className="font-bold mb-3 pb-2 border-b uppercase tracking-wide text-black"
                             style={{ fontSize: "12.5pt", borderColor: "#e5e7eb" }}
@@ -105,7 +105,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 
 				{/* Experience */}
 				{data.experience && data.experience.length > 0 && (
-					<section className="mb-6 resume-experience">
+					<section className="mb-3.5 resume-experience">
 						<h2 
                             className="font-bold mb-3 pb-2 border-b uppercase tracking-wide text-black"
                             style={{ fontSize: "12.5pt", borderColor: "#e5e7eb" }}
@@ -139,7 +139,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 
 				{/* Projects */}
 				{data.project && data.project.length > 0 && (
-                <section className="mb-5">
+                <section className="mb-3.5">
                     {!data.project[0]?.isContinued && (
                         <h2 
                             className="font-bold mb-3 pb-2 border-b uppercase tracking-wide text-black"
@@ -197,7 +197,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 
 				{/* Education */}
 				{data.education && data.education.length > 0 && (
-					<section className="mb-6">
+					<section className="mb-3.5">
 						<h2 
                             className="font-bold mb-3 pb-2 border-b uppercase tracking-wide text-black"
                             style={{ fontSize: "12.5pt", borderColor: "#e5e7eb" }}
@@ -226,7 +226,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 
 				{/* Skills */}
 				{data.skills && data.skills.length > 0 && (
-					<section className="mb-6 skill-group">
+					<section className="mb-3.5 skill-group">
 						<h2 
                             className="font-bold mb-3 pb-2 border-b uppercase tracking-wide text-black"
                             style={{ fontSize: "12.5pt", borderColor: "#e5e7eb" }}
@@ -264,7 +264,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 
 				{/* Key Achievements */}
 				{data.achievements && data.achievements.length > 0 && (
-					<section className="mb-6">
+					<section className="mb-3.5">
 						<h2 
                             className="font-bold mb-3 pb-2 border-b uppercase tracking-wide text-black"
                             style={{ fontSize: "12.5pt", borderColor: "#e5e7eb" }}
@@ -291,8 +291,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 													className="ml-2 inline-flex items-center gap-0.5 text-blue-600 hover:underline font-medium"
 													style={{ fontSize: "9.5pt" }}
 												>
-													[{linkText}]
-													<ExternalLink className="size-2.5 inline" />
+													{linkText || "Credential"} <ExternalLink className="size-2.5 inline" />
 												</a>
 											)}
 										</div>
@@ -305,7 +304,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 
 				{/* Certifications */}
 				{data.certificates && data.certificates.length > 0 && (
-					<section className="mb-6">
+					<section className="mb-3.5">
 						<h2 
                             className="font-bold mb-3 pb-2 border-b uppercase tracking-wide text-black"
                             style={{ fontSize: "12.5pt", borderColor: "#e5e7eb" }}
@@ -345,7 +344,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 
 				{/* Languages */}
 				{data.languages && data.languages.length > 0 && (
-					<section className="mb-6">
+					<section className="mb-3.5 resume-languages" style={{ breakInside: "avoid", pageBreakInside: "avoid" }}>
 						<h2 
                             className="font-bold mb-3 pb-2 border-b uppercase tracking-wide text-black"
                             style={{ fontSize: "12.5pt", borderColor: "#e5e7eb" }}
@@ -369,7 +368,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 
 				{/* Hobbies & Interests */}
 				{data.hobbies && data.hobbies.length > 0 && (
-					<section className="mb-6">
+					<section className="mb-3.5 resume-hobbies" style={{ breakInside: "avoid", pageBreakInside: "avoid" }}>
 						<h2 
                             className="font-bold mb-3 pb-2 border-b uppercase tracking-wide text-black"
                             style={{ fontSize: "12.5pt", borderColor: "#e5e7eb" }}

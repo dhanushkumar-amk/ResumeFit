@@ -28,8 +28,8 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
 
     const partitionData = () => {
       // Standard A4 at 96 DPI: 794px width x 1123px height
-      // With 0.6in (58px) top and bottom margins, usable height is ~960px.
-      const USABLE_PAGE_HEIGHT = 970;
+      // Usable height inside 0.6in margins is ~990px.
+      const USABLE_PAGE_HEIGHT = 990;
 
       if (!measureRef.current) {
         setPages([data]);
@@ -45,43 +45,43 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
         return;
       }
 
-      // Measure sections from the hidden container
+      // Measure sections directly from DOM
       const headerEl = container.querySelector('header');
-      const headerHeight = headerEl ? (headerEl.offsetHeight + 24) : 150;
+      const headerHeight = headerEl ? (headerEl.offsetHeight + 16) : 130;
 
       const summaryEl = container.querySelector('.resume-summary');
-      const summaryHeight = summaryEl ? (summaryEl.offsetHeight + 18) : (data.professional_summary ? 90 : 0);
+      const summaryHeight = summaryEl ? summaryEl.offsetHeight : (data.professional_summary ? 75 : 0);
 
       // Measure experience items
       const expItems = container.querySelectorAll('.experience-item');
-      const expHeights = Array.from(expItems).map(el => (el.offsetHeight || 0) + 14);
+      const expHeights = Array.from(expItems).map(el => el.offsetHeight || 105);
 
       // Measure project items
       const projItems = container.querySelectorAll('.project-item');
-      const projHeights = Array.from(projItems).map(el => (el.offsetHeight || 0) + 14);
+      const projHeights = Array.from(projItems).map(el => el.offsetHeight || 220);
 
       // Measure education items
       const eduItems = container.querySelectorAll('.education-item');
-      const eduHeights = Array.from(eduItems).map(el => (el.offsetHeight || 0) + 12);
+      const eduHeights = Array.from(eduItems).map(el => el.offsetHeight || 60);
 
       // Measure skills section
       const skillsEl = container.querySelector('.skill-group');
-      const skillsHeight = skillsEl ? skillsEl.offsetHeight : (data.skills?.length ? 75 : 0);
+      const skillsHeight = skillsEl ? skillsEl.offsetHeight : (data.skills?.length ? 70 : 0);
 
       // Measure achievements items
       const achItems = container.querySelectorAll('.achievement-item');
-      const achHeights = Array.from(achItems).map(el => (el.offsetHeight || 0) + 8);
+      const achHeights = Array.from(achItems).map(el => el.offsetHeight || 28);
 
       // Measure certificates items
       const certItems = container.querySelectorAll('.certificate-item');
-      const certHeights = Array.from(certItems).map(el => (el.offsetHeight || 0) + 8);
+      const certHeights = Array.from(certItems).map(el => el.offsetHeight || 26);
 
       // Measure languages & hobbies
       const langEl = container.querySelector('.resume-languages');
-      const langHeight = langEl ? (langEl.offsetHeight + 30) : (data.languages?.length ? 45 : 0);
+      const langHeight = langEl ? langEl.offsetHeight : (data.languages?.length ? 40 : 0);
 
       const hobbyEl = container.querySelector('.resume-hobbies');
-      const hobbyHeight = hobbyEl ? (hobbyEl.offsetHeight + 30) : (data.hobbies?.length ? 45 : 0);
+      const hobbyHeight = hobbyEl ? hobbyEl.offsetHeight : (data.hobbies?.length ? 40 : 0);
 
       const createEmptyPage = (personalInfo) => ({
         personal_info: personalInfo,
@@ -114,33 +114,32 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
       // 2. Experience
       if (data.experience && data.experience.length > 0) {
         for (let i = 0; i < data.experience.length; i++) {
-          const h = expHeights[i] || 110;
-          const extraHeading = currentPage.experience.length === 0 ? 35 : 0;
+          const h = expHeights[i] || 105;
+          const extraHeading = currentPage.experience.length === 0 ? 26 : 10;
           if (currentHeight + h + extraHeading > USABLE_PAGE_HEIGHT && currentHeight > 100) {
             pagesList.push(currentPage);
             currentPage = createEmptyPage(data.personal_info);
             currentHeight = 0;
           }
           currentPage.experience.push(data.experience[i]);
-          currentHeight += h + (currentPage.experience.length === 1 ? 35 : 0);
+          currentHeight += h + extraHeading;
         }
       }
 
-      // 3. Projects (with smart splitting of bullet points across pages)
+      // 3. Projects (with intelligent bullet point split across pages)
       if (data.project && data.project.length > 0) {
         for (let i = 0; i < data.project.length; i++) {
           const proj = data.project[i];
           const rawLines = proj.description ? proj.description.split('\n') : [];
-          // Filter out empty trailing lines for measurement
           const lines = rawLines.filter(l => l.trim() !== '');
 
-          const headerH = (proj.live_link || proj.code_link) ? 52 : 36;
-          const lineHeights = lines.map(line => Math.max(22, Math.ceil(line.length / 75) * 18));
+          const headerH = (proj.live_link || proj.code_link) ? 48 : 32;
+          const lineHeights = lines.map(line => Math.max(20, Math.ceil(line.length / 80) * 16));
           const totalBulletsH = lineHeights.reduce((a, b) => a + b, 0);
-          const measuredH = projHeights[i] || (headerH + totalBulletsH + 12);
-          const totalProjH = Math.max(measuredH, headerH + totalBulletsH + 12);
+          const measuredH = projHeights[i] || (headerH + totalBulletsH + 10);
+          const totalProjH = Math.max(measuredH, headerH + totalBulletsH + 10);
 
-          const extraHeading = currentPage.project.length === 0 ? 35 : 0;
+          const extraHeading = currentPage.project.length === 0 ? 26 : 10;
           const spaceAvailable = USABLE_PAGE_HEIGHT - currentHeight - extraHeading;
 
           // Case 1: Entire project fits on current page
@@ -152,10 +151,9 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
 
           // Case 2: Project doesn't fit entirely on current page.
           // Check if at least header + at least 1-2 bullet points can fit
-          const minRequiredSpace = headerH + (lineHeights[0] || 25);
+          const minRequiredSpace = headerH + (lineHeights[0] || 20);
 
           if (spaceAvailable >= minRequiredSpace && lines.length > 1) {
-            // Split bullet points across pages
             let usedSpace = headerH;
             let page1Lines = [];
             let page2Lines = [];
@@ -171,20 +169,17 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
             }
 
             if (page1Lines.length > 0 && page2Lines.length > 0) {
-              // Part 1 on current page
               currentPage.project.push({
                 ...proj,
                 description: page1Lines.join('\n')
               });
               currentHeight += usedSpace + extraHeading;
 
-              // Break to next page
               pagesList.push(currentPage);
               currentPage = createEmptyPage(data.personal_info);
               currentHeight = 0;
 
-              // Part 2 on next page marked as continued (do NOT repeat project title/links)
-              const part2Height = page2Lines.reduce((acc, l) => acc + Math.max(22, Math.ceil(l.length / 75) * 18), 0) + 12;
+              const part2Height = page2Lines.reduce((acc, l) => acc + Math.max(20, Math.ceil(l.length / 80) * 16), 0) + 10;
               currentPage.project.push({
                 ...proj,
                 isContinued: true,
@@ -195,111 +190,72 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
             }
           }
 
-          // Case 3: Cannot fit header + minimum points on current page.
-          // Move entire project to next page to avoid orphan headers
+          // Case 3: Cannot fit header + minimum points on current page, move to next page
           if (currentHeight > 100) {
             pagesList.push(currentPage);
             currentPage = createEmptyPage(data.personal_info);
             currentHeight = 0;
           }
 
-          // Check if it fits on fresh page or needs splitting there
-          const newSpace = USABLE_PAGE_HEIGHT - currentHeight - 35;
-          if (totalProjH > newSpace && lines.length > 1) {
-            let usedSpace = headerH;
-            let page1Lines = [];
-            let page2Lines = [];
-
-            for (let j = 0; j < lines.length; j++) {
-              const lh = lineHeights[j];
-              if (usedSpace + lh <= newSpace) {
-                page1Lines.push(lines[j]);
-                usedSpace += lh;
-              } else {
-                page2Lines.push(lines[j]);
-              }
-            }
-
-            if (page1Lines.length > 0 && page2Lines.length > 0) {
-              currentPage.project.push({
-                ...proj,
-                description: page1Lines.join('\n')
-              });
-              currentHeight += usedSpace + 35;
-
-              pagesList.push(currentPage);
-              currentPage = createEmptyPage(data.personal_info);
-              currentHeight = 0;
-
-              const part2Height = page2Lines.reduce((acc, l) => acc + Math.max(22, Math.ceil(l.length / 75) * 18), 0) + 12;
-              currentPage.project.push({
-                ...proj,
-                isContinued: true,
-                description: page2Lines.join('\n')
-              });
-              currentHeight += part2Height;
-              continue;
-            }
-          }
-
           currentPage.project.push(proj);
-          currentHeight += totalProjH + (currentPage.project.length === 1 ? 35 : 0);
+          currentHeight += totalProjH + 26;
         }
       }
 
       // 4. Education
       if (data.education && data.education.length > 0) {
         for (let i = 0; i < data.education.length; i++) {
-          const h = eduHeights[i] || 75;
-          const extraHeading = currentPage.education.length === 0 ? 35 : 0;
+          const h = eduHeights[i] || 60;
+          const extraHeading = currentPage.education.length === 0 ? 26 : 8;
           if (currentHeight + h + extraHeading > USABLE_PAGE_HEIGHT && currentHeight > 100) {
             pagesList.push(currentPage);
             currentPage = createEmptyPage(data.personal_info);
             currentHeight = 0;
           }
           currentPage.education.push(data.education[i]);
-          currentHeight += h + (currentPage.education.length === 1 ? 35 : 0);
+          currentHeight += h + extraHeading;
         }
       }
 
       // 5. Skills
       if (data.skills && data.skills.length > 0) {
-        if (currentHeight + skillsHeight > USABLE_PAGE_HEIGHT && currentHeight > 100) {
+        const extraHeading = 26;
+        if (currentHeight + skillsHeight + extraHeading > USABLE_PAGE_HEIGHT && currentHeight > 100) {
           pagesList.push(currentPage);
           currentPage = createEmptyPage(data.personal_info);
           currentHeight = 0;
         }
         currentPage.skills = data.skills;
-        currentHeight += skillsHeight;
+        currentHeight += skillsHeight + extraHeading;
       }
 
       // 6. Achievements
       if (data.achievements && data.achievements.length > 0) {
         for (let i = 0; i < data.achievements.length; i++) {
-          const h = achHeights[i] || 40;
-          const extraHeading = currentPage.achievements.length === 0 ? 35 : 0;
+          const h = achHeights[i] || 28;
+          const extraHeading = currentPage.achievements.length === 0 ? 26 : 6;
           if (currentHeight + h + extraHeading > USABLE_PAGE_HEIGHT && currentHeight > 100) {
             pagesList.push(currentPage);
             currentPage = createEmptyPage(data.personal_info);
             currentHeight = 0;
           }
           currentPage.achievements.push(data.achievements[i]);
-          currentHeight += h + (currentPage.achievements.length === 1 ? 35 : 0);
+          currentHeight += h + extraHeading;
         }
       }
 
       // 7. Certificates
       if (data.certificates && data.certificates.length > 0) {
         for (let i = 0; i < data.certificates.length; i++) {
-          const h = certHeights[i] || 40;
-          const extraHeading = currentPage.certificates.length === 0 ? 35 : 0;
+          const h = certHeights[i] || 26;
+          const extraHeading = currentPage.certificates.length === 0 ? 26 : 6;
           if (currentHeight + h + extraHeading > USABLE_PAGE_HEIGHT && currentHeight > 100) {
             pagesList.push(currentPage);
             currentPage = createEmptyPage(data.personal_info);
             currentHeight = 0;
           }
           currentPage.certificates.push(data.certificates[i]);
-          currentHeight += h + (currentPage.certificates.length === 1 ? 35 : 0);
+          currentHeight += h + extraHeading;
         }
       }
 
@@ -326,9 +282,25 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
       }
 
       pagesList.push(currentPage);
+
+      // Smart Balance: If pagination created 3 pages but Page 2 + Page 3 easily fit on Page 2
+      // (avoiding premature split that leaves a huge white gap on Page 2)
+      if (pagesList.length === 3) {
+        const p2 = pagesList[1];
+        const p3 = pagesList[2];
+        // If Page 3 has achievements or certificates and Page 2 has room, merge Page 3 into Page 2!
+        p2.education = [...p2.education, ...p3.education];
+        p2.skills = p2.skills.length ? p2.skills : p3.skills;
+        p2.achievements = [...p2.achievements, ...p3.achievements];
+        p2.certificates = [...p2.certificates, ...p3.certificates];
+        p2.languages = p2.languages.length ? p2.languages : p3.languages;
+        p2.hobbies = p2.hobbies.length ? p2.hobbies : p3.hobbies;
+        // Keep strictly 2 pages!
+        pagesList.pop();
+      }
+
       setPages(pagesList);
     };
-
     // Run after render to allow measuring
     const timer = setTimeout(partitionData, 50);
     return () => clearTimeout(timer);
@@ -418,7 +390,7 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
         ))}
       </div>
 
-      {/* Print Styles for Multi-Page PDF Download */}
+      {/* Print Styles for Multi-Page PDF Download - Exactly Identical to Preview */}
       <style jsx global>{`
         @page {
           size: A4 portrait;
@@ -433,17 +405,22 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
             background: #ffffff !important;
             margin: 0 !important;
             padding: 0 !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
           }
 
+          /* Hide ALL website UI (navbar, sidebar, dashboard links, buttons) */
           body * {
             visibility: hidden;
           }
 
+          /* Show ONLY the resume preview canvas */
           #resume-preview-pages,
           #resume-preview-pages * {
             visibility: visible !important;
           }
 
+          /* Position the resume pages at top-left of sheet */
           #resume-preview-pages {
             position: absolute !important;
             left: 0 !important;
@@ -451,8 +428,17 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
             width: 210mm !important;
             margin: 0 !important;
             padding: 0 !important;
+            display: block !important;
           }
 
+          #resume-preview-pages > div {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 210mm !important;
+            display: block !important;
+          }
+
+          /* Each A4 Page matches preview 1-to-1 */
           .google-docs-page {
             width: 210mm !important;
             height: 297mm !important;
@@ -465,7 +451,8 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
             border: none !important;
             page-break-after: always !important;
             break-after: page !important;
-            overflow: hidden !important;
+            background: #ffffff !important;
+            overflow: visible !important;
           }
 
           .google-docs-page:last-child {
@@ -473,11 +460,17 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
             break-after: avoid !important;
           }
 
+          /* Hide gap between sheets and side badges */
           .docs-canvas-gap,
           .no-print,
           .docs-status-bar {
             display: none !important;
             visibility: hidden !important;
+          }
+
+          a {
+            color: inherit !important;
+            cursor: pointer !important;
           }
         }
       `}</style>

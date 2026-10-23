@@ -43,7 +43,7 @@ const Navbar = () => {
   // =========================================================================
   if (user) {
     return (
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 print:hidden no-print">
         <nav className="flex items-center justify-between w-full py-4 px-6 md:px-16 lg:px-24 xl:px-40 text-sm">
           {/* Logo (Identical size & padding to Home) */}
           <Link href="/app" className="flex items-center gap-2 shrink-0">

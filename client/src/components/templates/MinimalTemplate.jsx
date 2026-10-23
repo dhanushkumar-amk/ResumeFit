@@ -71,7 +71,7 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Projects */}
             {data.project && data.project.length > 0 && (
-                <section className="mb-5">
+                <section className="mb-3.5">
                     {!data.project[0]?.isContinued && (
                         <h2 
                         className="font-bold mb-3 uppercase tracking-wide text-black"
@@ -265,7 +265,7 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Languages */}
             {data.languages && data.languages.length > 0 && (
-                <section className="mt-6">
+                <section className="mt-6" resume-languages" style={{ breakInside: "avoid", pageBreakInside: "avoid" }}>
                     <h2 className="text-sm uppercase tracking-widest mb-4 font-medium" style={{ color: accentColor }}>
                         Languages
                     </h2>
@@ -286,7 +286,7 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Hobbies & Interests */}
             {data.hobbies && data.hobbies.length > 0 && (
-                <section className="mt-6">
+                <section className="mt-6" resume-hobbies" style={{ breakInside: "avoid", pageBreakInside: "avoid" }}>
                     <h2 className="text-sm uppercase tracking-widest mb-4 font-medium" style={{ color: accentColor }}>
                         Hobbies & Interests
                     </h2>

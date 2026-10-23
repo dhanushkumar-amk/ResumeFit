@@ -56,7 +56,7 @@ const MinimalImageTemplate = ({ data, accentColor = "#000000", isFirstPage = tru
                 {/* Left Sidebar */}
                 <aside className="col-span-1 border-r border-gray-300 p-6 pt-4">
                     {/* Contact */}
-                    <section className="mb-6 resume-summary">
+                    <section className="mb-3.5 resume-summary">
                         <h2 
                             className="font-bold tracking-wider text-black mb-3 uppercase"
                             style={{ fontSize: "12.5pt" }}
@@ -105,7 +105,7 @@ const MinimalImageTemplate = ({ data, accentColor = "#000000", isFirstPage = tru
 
                     {/* Education */}
                     {data.education && data.education.length > 0 && (
-                        <section className="mb-6 resume-experience">
+                        <section className="mb-3.5 resume-experience">
                             <h2 
                                 className="font-bold tracking-wider text-black mb-3 uppercase"
                                 style={{ fontSize: "12.5pt" }}
@@ -161,7 +161,7 @@ const MinimalImageTemplate = ({ data, accentColor = "#000000", isFirstPage = tru
                 <main className="col-span-2 p-6 pt-4">
                     {/* Summary */}
                     {data.professional_summary && (
-                        <section className="mb-6">
+                        <section className="mb-3.5">
                             <h2 
                                 className="font-bold tracking-wider text-black mb-2 uppercase"
                                 style={{ fontSize: "12.5pt" }}
@@ -179,7 +179,7 @@ const MinimalImageTemplate = ({ data, accentColor = "#000000", isFirstPage = tru
 
                     {/* Experience */}
                     {data.experience && data.experience.length > 0 && (
-                        <section className="mb-6">
+                        <section className="mb-3.5">
                             <h2 
                                 className="font-bold tracking-wider text-black mb-3 uppercase"
                                 style={{ fontSize: "12.5pt" }}
@@ -212,7 +212,7 @@ const MinimalImageTemplate = ({ data, accentColor = "#000000", isFirstPage = tru
 
                     {/* Projects */}
                     {data.project && data.project.length > 0 && (
-                <section className="mb-5">
+                <section className="mb-3.5">
                     {!data.project[0]?.isContinued && (
                         <h2 
                                 className="font-bold tracking-wider text-black mb-3 uppercase"
@@ -270,7 +270,7 @@ const MinimalImageTemplate = ({ data, accentColor = "#000000", isFirstPage = tru
 
                     {/* Key Achievements */}
                     {data.achievements && data.achievements.length > 0 && (
-                        <section className="mb-6">
+                        <section className="mb-3.5">
                             <h2 
                                 className="font-bold tracking-wider text-black mb-2 uppercase"
                                 style={{ fontSize: "12.5pt" }}
@@ -296,8 +296,7 @@ const MinimalImageTemplate = ({ data, accentColor = "#000000", isFirstPage = tru
                                                         className="ml-2 inline-flex items-center gap-0.5 text-blue-600 hover:underline font-medium"
                                                         style={{ fontSize: "9pt" }}
                                                     >
-                                                        [{linkText}]
-                                                        <ExternalLink className="size-2.5 inline" />
+                                                        {linkText || "Credential"} <ExternalLink className="size-2.5 inline" />
                                                     </a>
                                                 )}
                                             </div>
@@ -310,7 +309,7 @@ const MinimalImageTemplate = ({ data, accentColor = "#000000", isFirstPage = tru
 
                     {/* Certifications */}
                     {data.certificates && data.certificates.length > 0 && (
-                        <section className="mb-6">
+                        <section className="mb-3.5">
                             <h2 
                                 className="font-bold tracking-wider text-black mb-2 uppercase"
                                 style={{ fontSize: "12.5pt" }}
@@ -349,7 +348,7 @@ const MinimalImageTemplate = ({ data, accentColor = "#000000", isFirstPage = tru
 
                     {/* Languages */}
                     {data.languages && data.languages.length > 0 && (
-                        <section className="mb-6">
+                        <section className="mb-3.5 resume-languages" style={{ breakInside: "avoid", pageBreakInside: "avoid" }}>
                             <h2 
                                 className="font-bold tracking-wider text-black mb-2 uppercase"
                                 style={{ fontSize: "12.5pt" }}
@@ -373,7 +372,7 @@ const MinimalImageTemplate = ({ data, accentColor = "#000000", isFirstPage = tru
 
                     {/* Hobbies & Interests */}
                     {data.hobbies && data.hobbies.length > 0 && (
-                        <section className="mb-6">
+                        <section className="mb-3.5 resume-hobbies" style={{ breakInside: "avoid", pageBreakInside: "avoid" }}>
                             <h2 
                                 className="font-bold tracking-wider text-black mb-2 uppercase"
                                 style={{ fontSize: "12.5pt" }}
