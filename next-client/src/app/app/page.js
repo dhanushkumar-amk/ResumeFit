@@ -42,11 +42,36 @@ function DashboardContent() {
   const [isLoading, setIsLoading] = useState(false);
   const [showAiModal, setShowAiModal] = useState(false);
   const [isAiGenerating, setIsAiGenerating] = useState(false);
+  
+  // Comprehensive AI Generator Form Fields
+  const [aiFullName, setAiFullName] = useState('');
+  const [aiEmail, setAiEmail] = useState('');
+  const [aiPhone, setAiPhone] = useState('');
+  const [aiLocation, setAiLocation] = useState('');
+  const [aiLinkedin, setAiLinkedin] = useState('');
+  const [aiGithub, setAiGithub] = useState('');
+  const [aiPortfolio, setAiPortfolio] = useState('');
   const [aiRole, setAiRole] = useState('');
-  const [aiLevel, setAiLevel] = useState('Mid-level (3-5 years)');
-  const [aiSkills, setAiSkills] = useState('');
-  const [aiBackground, setAiBackground] = useState('');
+  const [aiLevel, setAiLevel] = useState('Experienced');
+  const [aiProfessionalSummary, setAiProfessionalSummary] = useState('');
+  const [aiEducation, setAiEducation] = useState('');
+  const [aiTechnicalSkills, setAiTechnicalSkills] = useState('');
+  const [aiWorkExperience, setAiWorkExperience] = useState('');
+  const [aiProjects, setAiProjects] = useState('');
+  const [aiCertifications, setAiCertifications] = useState('');
+  const [aiAchievements, setAiAchievements] = useState('');
+  const [aiInternships, setAiInternships] = useState('');
+  const [aiLanguages, setAiLanguages] = useState('');
+  const [aiJobDescription, setAiJobDescription] = useState('');
   const [aiTitle, setAiTitle] = useState('');
+
+  // Prepopulate user info when modal opens
+  useEffect(() => {
+    if (user && !aiFullName) {
+      if (user.name) setAiFullName(user.name);
+      if (user.email) setAiEmail(user.email);
+    }
+  }, [user, showAiModal]);
 
   const loadAllResumes = async () => {
     try {
@@ -100,7 +125,7 @@ function DashboardContent() {
   const generateWithAi = async (event) => {
     event.preventDefault();
     if (!aiRole.trim()) {
-      toast.error('Please enter a target role or profession');
+      toast.error('Please enter your target job title');
       return;
     }
     setIsAiGenerating(true);
@@ -108,20 +133,31 @@ function DashboardContent() {
       const { data } = await api.post(
         '/api/ai/generate-resume',
         {
+          fullName: aiFullName.trim(),
+          email: aiEmail.trim(),
+          phone: aiPhone.trim(),
+          location: aiLocation.trim(),
+          linkedin: aiLinkedin.trim(),
+          github: aiGithub.trim(),
+          portfolio: aiPortfolio.trim(),
           role: aiRole.trim(),
           experienceLevel: aiLevel,
-          skills: aiSkills,
-          background: aiBackground,
-          title: aiTitle ? aiTitle.trim() : (aiRole.trim() + ' Resume'),
+          professionalSummary: aiProfessionalSummary.trim(),
+          education: aiEducation.trim(),
+          technicalSkills: aiTechnicalSkills.trim(),
+          workExperience: aiWorkExperience.trim(),
+          projects: aiProjects.trim(),
+          certifications: aiCertifications.trim(),
+          achievements: aiAchievements.trim(),
+          internships: aiInternships.trim(),
+          languages: aiLanguages.trim(),
+          jobDescription: aiJobDescription.trim(),
+          title: aiTitle.trim() ? aiTitle.trim() : (aiRole.trim() + ' Resume'),
         },
         { headers: { Authorization: token } }
       );
       toast.success(data.message || 'Resume generated successfully with AI!');
       setShowAiModal(false);
-      setAiRole('');
-      setAiSkills('');
-      setAiBackground('');
-      setAiTitle('');
       if (data.resume) {
         setAllResumes([data.resume, ...allResumes]);
       }
@@ -394,135 +430,381 @@ function DashboardContent() {
         )}
       </div>
 
-      {/* Modal: Generate with AI */}
+      {/* Modal: Generate with AI - Comprehensive Guided Questionnaire */}
       {showAiModal && (
         <form
           onSubmit={generateWithAi}
           onClick={() => !isAiGenerating && setShowAiModal(false)}
-          className="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative bg-white border border-slate-100 shadow-2xl rounded-2xl w-full max-w-lg p-6 my-8 animate-in fade-in zoom-in duration-150"
+            className="relative bg-white border border-slate-100 shadow-2xl rounded-3xl w-full max-w-3xl my-6 flex flex-col max-h-[92vh] overflow-hidden animate-in fade-in zoom-in-95 duration-200"
           >
-            <div className="flex items-center gap-3 mb-2">
-              <div className="size-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-                <Sparkles size={20} />
-              </div>
-              <div>
-                <h2 className="text-lg font-bold text-slate-900">Generate Resume with AI</h2>
-                <p className="text-xs text-slate-500">Provide your target role and let AI craft an ATS-tailored resume.</p>
-              </div>
-            </div>
+            {/* Modal Header */}
+            <div className="px-6 sm:px-8 pt-6 pb-4 border-b border-slate-100 bg-gradient-to-r from-emerald-50/60 via-white to-teal-50/40">
+              <div className="flex items-start justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="size-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/25 shrink-0">
+                    <Sparkles size={22} />
+                  </div>
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 text-[11px] font-bold uppercase tracking-wider mb-1">
+                      AI Resume Generator
+                    </div>
+                    <h2 className="text-xl font-bold text-slate-900 tracking-tight">
+                      Craft Your ATS-Tailored Resume
+                    </h2>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Fill out your details below. Only <span className="text-emerald-700 font-semibold">Target Job Title</span> is required — all other fields are optional and will be intelligently completed by AI!
+                    </p>
+                  </div>
+                </div>
 
-            <div className="space-y-3.5 my-5 text-left">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Target Job Title / Profession <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Senior Full Stack Developer, DevOps Engineer, Data Scientist"
-                  value={aiRole}
-                  onChange={(e) => setAiRole(e.target.value)}
-                  className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-xs focus:border-emerald-600 outline-none text-slate-900"
-                  autoFocus
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Experience Level
-                  </label>
-                  <select
-                    value={aiLevel}
-                    onChange={(e) => setAiLevel(e.target.value)}
-                    className="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-xs focus:border-emerald-600 outline-none text-slate-900 bg-white"
+                {!isAiGenerating && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAiModal(false)}
+                    className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
                   >
-                    <option value="Entry-level (0-2 years)">Entry-level (0-2 years)</option>
-                    <option value="Mid-level (3-5 years)">Mid-level (3-5 years)</option>
-                    <option value="Senior (5+ years)">Senior (5+ years)</option>
-                    <option value="Lead / Manager">Lead / Manager</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Resume Title <span className="text-slate-400 font-normal">(Optional)</span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Full Stack 2026"
-                    value={aiTitle}
-                    onChange={(e) => setAiTitle(e.target.value)}
-                    className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-xs focus:border-emerald-600 outline-none text-slate-900"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Key Skills or Tech Stack <span className="text-slate-400 font-normal">(Optional)</span>
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. React, Next.js, TypeScript, Node.js, AWS, PostgreSQL, Docker"
-                  value={aiSkills}
-                  onChange={(e) => setAiSkills(e.target.value)}
-                  className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-xs focus:border-emerald-600 outline-none text-slate-900"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Background Highlights / Focus Areas <span className="text-slate-400 font-normal">(Optional)</span>
-                </label>
-                <textarea
-                  rows={2}
-                  placeholder="e.g. 4 years building scalable cloud microservices and high-performance frontend web apps"
-                  value={aiBackground}
-                  onChange={(e) => setAiBackground(e.target.value)}
-                  className="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-xs focus:border-emerald-600 outline-none text-slate-900 resize-none"
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
-              <button
-                type="button"
-                disabled={isAiGenerating}
-                onClick={() => setShowAiModal(false)}
-                className="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                disabled={isAiGenerating}
-                className="px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-95 text-white rounded-xl transition text-xs font-bold shadow-md shadow-emerald-600/25 flex items-center gap-2 disabled:opacity-60 cursor-pointer"
-              >
-                {isAiGenerating ? (
-                  <>
-                    <LoaderCircleIcon className="animate-spin size-4 text-white" />
-                    <span>Generating with AI...</span>
-                  </>
-                ) : (
-                  <>
-                    <Sparkles size={14} />
-                    <span>Generate Resume</span>
-                  </>
+                    <XIcon size={20} />
+                  </button>
                 )}
-              </button>
+              </div>
             </div>
 
-            {!isAiGenerating && (
-              <XIcon
-                className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer transition-colors"
-                onClick={() => setShowAiModal(false)}
-              />
-            )}
+            {/* Modal Scrollable Body */}
+            <div className="px-6 sm:px-8 py-5 overflow-y-auto space-y-6 text-left">
+              
+              {/* Section 1: Target Position & Experience Level */}
+              <div className="bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-200/70">
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="size-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center">1</span>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">Target Role & Career Level</h3>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-bold text-slate-800 mb-1">
+                      Target Job Title <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Senior Full Stack Engineer, Data Scientist, Product Manager"
+                      value={aiRole}
+                      onChange={(e) => setAiRole(e.target.value)}
+                      className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs font-medium focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-slate-900 transition"
+                      autoFocus
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      Experience Level
+                    </label>
+                    <select
+                      value={aiLevel}
+                      onChange={(e) => setAiLevel(e.target.value)}
+                      className="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-xs font-medium focus:border-emerald-600 outline-none text-slate-900 cursor-pointer"
+                    >
+                      <option value="Fresher / Entry-Level (0-2 years)">Fresher / Entry-Level (0-2 years)</option>
+                      <option value="Experienced (3-6 years)">Experienced (3-6 years)</option>
+                      <option value="Senior / Lead (7+ years)">Senior / Lead (7+ years)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      Resume Document Title <span className="text-slate-400 font-normal">(Optional)</span>
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. My Tech Resume 2026"
+                      value={aiTitle}
+                      onChange={(e) => setAiTitle(e.target.value)}
+                      className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs focus:border-emerald-600 outline-none text-slate-900"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Section 2: Personal Contact Information */}
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="size-5 rounded-full bg-slate-800 text-white text-[11px] font-bold flex items-center justify-center">2</span>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">Contact Information</h3>
+                  <span className="text-[11px] text-slate-400 font-normal">(Optional)</span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Full Name</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Dhanush Kumar"
+                      value={aiFullName}
+                      onChange={(e) => setAiFullName(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:border-emerald-600 outline-none text-slate-900 transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Email Address</label>
+                    <input
+                      type="email"
+                      placeholder="e.g. dhanush@example.com"
+                      value={aiEmail}
+                      onChange={(e) => setAiEmail(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:border-emerald-600 outline-none text-slate-900 transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Phone Number</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. +91 98765 43210"
+                      value={aiPhone}
+                      onChange={(e) => setAiPhone(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:border-emerald-600 outline-none text-slate-900 transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Location / City</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Bangalore, India"
+                      value={aiLocation}
+                      onChange={(e) => setAiLocation(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:border-emerald-600 outline-none text-slate-900 transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">LinkedIn Profile URL</label>
+                    <input
+                      type="url"
+                      placeholder="https://linkedin.com/in/username"
+                      value={aiLinkedin}
+                      onChange={(e) => setAiLinkedin(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:border-emerald-600 outline-none text-slate-900 transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">GitHub Profile URL</label>
+                    <input
+                      type="url"
+                      placeholder="https://github.com/username"
+                      value={aiGithub}
+                      onChange={(e) => setAiGithub(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:border-emerald-600 outline-none text-slate-900 transition"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Portfolio / Personal Website URL</label>
+                    <input
+                      type="url"
+                      placeholder="https://dhanushkumar.dev"
+                      value={aiPortfolio}
+                      onChange={(e) => setAiPortfolio(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:border-emerald-600 outline-none text-slate-900 transition"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Section 3: Summary, Skills & Education */}
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="size-5 rounded-full bg-slate-800 text-white text-[11px] font-bold flex items-center justify-center">3</span>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">Summary, Skills & Education</h3>
+                  <span className="text-[11px] text-slate-400 font-normal">(Optional)</span>
+                </div>
+
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Professional Summary Highlights</label>
+                    <textarea
+                      rows={2}
+                      placeholder="e.g. Enthusiastic software engineer with focus on scalable cloud backend, microservices, and React SPAs"
+                      value={aiProfessionalSummary}
+                      onChange={(e) => setAiProfessionalSummary(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:border-emerald-600 outline-none text-slate-900 resize-none transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Technical Skills</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. React, Next.js, Node.js, Express, MongoDB, PostgreSQL, Python, Docker, AWS"
+                      value={aiTechnicalSkills}
+                      onChange={(e) => setAiTechnicalSkills(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:border-emerald-600 outline-none text-slate-900 transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Education Details</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. B.E. Computer Science, PSG College of Technology, 2024, GPA 8.5/10"
+                      value={aiEducation}
+                      onChange={(e) => setAiEducation(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:border-emerald-600 outline-none text-slate-900 transition"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Section 4: Work Experience, Internships & Projects */}
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="size-5 rounded-full bg-slate-800 text-white text-[11px] font-bold flex items-center justify-center">4</span>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">Experience, Internships & Projects</h3>
+                  <span className="text-[11px] text-slate-400 font-normal">(Optional)</span>
+                </div>
+
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Work Experience</label>
+                    <textarea
+                      rows={2}
+                      placeholder="e.g. Frontend Developer at TechCorp (2023-Present) - built design system, cut bundle size by 30%"
+                      value={aiWorkExperience}
+                      onChange={(e) => setAiWorkExperience(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:border-emerald-600 outline-none text-slate-900 resize-none transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Internships</label>
+                    <textarea
+                      rows={2}
+                      placeholder="e.g. SDE Intern at CloudBase (6 months) - built REST APIs in Node.js and improved testing coverage"
+                      value={aiInternships}
+                      onChange={(e) => setAiInternships(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:border-emerald-600 outline-none text-slate-900 resize-none transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Projects & Descriptions</label>
+                    <textarea
+                      rows={2}
+                      placeholder="e.g. AI Resume Builder (Next.js, Express, MongoDB) - ATS scoring engine, 2-page pagination, PDF export"
+                      value={aiProjects}
+                      onChange={(e) => setAiProjects(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:border-emerald-600 outline-none text-slate-900 resize-none transition"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Section 5: Certifications, Achievements & Languages */}
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="size-5 rounded-full bg-slate-800 text-white text-[11px] font-bold flex items-center justify-center">5</span>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">Certifications, Achievements & Languages</h3>
+                  <span className="text-[11px] text-slate-400 font-normal">(Optional)</span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Certifications</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. AWS Certified Developer"
+                      value={aiCertifications}
+                      onChange={(e) => setAiCertifications(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:border-emerald-600 outline-none text-slate-900 transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Achievements</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. 1st Place Smart Hackathon"
+                      value={aiAchievements}
+                      onChange={(e) => setAiAchievements(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:border-emerald-600 outline-none text-slate-900 transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">Languages Known</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. English, Tamil, Hindi"
+                      value={aiLanguages}
+                      onChange={(e) => setAiLanguages(e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:border-emerald-600 outline-none text-slate-900 transition"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Section 6: Target Job Description (ATS Optimization) */}
+              <div className="bg-emerald-50/50 rounded-2xl p-4 sm:p-5 border border-emerald-200/80">
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="size-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center">6</span>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-900">Target Job Description (ATS Optimization)</h3>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-200/60 text-emerald-800">High Match</span>
+                </div>
+                <p className="text-[11px] text-emerald-800/80 mb-2.5">
+                  Paste the job posting description here. The AI will strategically weave in matching keywords and required skills to boost your ATS pass rate!
+                </p>
+                <textarea
+                  rows={3}
+                  placeholder="Paste the target job description or requirements here..."
+                  value={aiJobDescription}
+                  onChange={(e) => setAiJobDescription(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-white border border-emerald-200 rounded-xl text-xs focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none text-slate-900 resize-none transition"
+                />
+              </div>
+
+            </div>
+
+            {/* Modal Footer */}
+            <div className="px-6 sm:px-8 py-4 border-t border-slate-100 bg-slate-50/80 flex items-center justify-between gap-3">
+              <p className="text-[11px] text-slate-500 hidden sm:block">
+                Press <span className="font-semibold text-slate-700">Generate</span> to build your ATS resume.
+              </p>
+
+              <div className="flex items-center gap-2.5 ml-auto">
+                <button
+                  type="button"
+                  disabled={isAiGenerating}
+                  onClick={() => setShowAiModal(false)}
+                  className="px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-200/60 rounded-xl transition cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isAiGenerating}
+                  className="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-95 text-white rounded-xl transition-all text-xs font-bold shadow-md shadow-emerald-600/30 flex items-center gap-2 disabled:opacity-60 cursor-pointer"
+                >
+                  {isAiGenerating ? (
+                    <>
+                      <LoaderCircleIcon className="animate-spin size-4 text-white" />
+                      <span>Crafting ATS Resume...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles size={15} />
+                      <span>Generate with AI</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
           </div>
         </form>
       )}
