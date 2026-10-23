@@ -28,6 +28,7 @@ export const createResume = async (req, res) => {
                 website: ''
             },
             skills: [],
+            achievements: [],
             experience: [],
             project: [],
             education: []

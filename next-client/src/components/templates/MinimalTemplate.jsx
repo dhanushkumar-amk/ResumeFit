@@ -234,6 +234,33 @@ const MinimalTemplate = ({ data, accentColor = "#000000" }) => {
                     </div>
                 </section>
             )}
+
+            {/* Key Achievements */}
+            {data.achievements && data.achievements.length > 0 && (
+                <section className="mb-6">
+                    <h2 
+                        className="font-bold mb-2 uppercase tracking-wide text-black"
+                        style={{ fontSize: "12.5pt" }}
+                    >
+                        KEY ACHIEVEMENTS
+                    </h2>
+
+                    <div className="space-y-1.5 text-black" style={{ fontSize: "10.5pt" }}>
+                        {data.achievements.map((item, index) => {
+                            const text = typeof item === 'string' ? item : (item?.text || item?.title || '');
+                            if (!text) return null;
+                            return (
+                                <div key={index} className="flex items-start gap-2">
+                                    <span className="shrink-0">•</span>
+                                    <div className="flex-1 leading-relaxed">
+                                        <FormattedText text={text} />
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </section>
+            )}
         </div>
     );
 };

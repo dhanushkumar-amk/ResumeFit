@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import {
   ArrowLeftIcon,
+  Award,
   Briefcase,
   ChevronLeft,
   ChevronRight,
@@ -28,6 +29,7 @@ import ExperienceForm from '../../../../components/ExperienceForm';
 import EducationForm from '../../../../components/EducationForm';
 import ProjectForm from '../../../../components/ProjectForm';
 import SkillsForm from '../../../../components/SkillsForm';
+import AchievementsForm from '../../../../components/AchievementsForm';
 import Loader from '../../../../components/Loader';
 import { useSelector } from 'react-redux';
 import api from '../../../../configs/api';
@@ -47,6 +49,7 @@ function ResumeBuilderContent() {
     education: [],
     project: [],
     skills: [],
+    achievements: [],
     template: 'classic',
     accent_color: '#1F2937',
     public: false,
@@ -80,6 +83,7 @@ function ResumeBuilderContent() {
     { id: 'education', name: 'Education', icon: GraduationCap },
     { id: 'projects', name: 'Projects', icon: FolderIcon },
     { id: 'skills', name: 'Skills', icon: Sparkles },
+    { id: 'achievements', name: 'Achievements', icon: Award },
   ];
 
   const activeSection = sections[activeSectionIndex];
@@ -342,6 +346,14 @@ function ResumeBuilderContent() {
                     data={resumeData.skills}
                     onChange={(data) =>
                       setResumeData((prev) => ({ ...prev, skills: data }))
+                    }
+                  />
+                )}
+                {activeSection.id === 'achievements' && (
+                  <AchievementsForm
+                    data={resumeData.achievements}
+                    onChange={(data) =>
+                      setResumeData((prev) => ({ ...prev, achievements: data }))
                     }
                   />
                 )}

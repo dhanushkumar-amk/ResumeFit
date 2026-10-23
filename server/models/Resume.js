@@ -8,6 +8,7 @@ const ResumeSchema = new mongoose.Schema({
     accent_color: { type: String, default: "#1F2937" },
     professional_summary: { type: String, default: '' },
     skills: [{ type: mongoose.Schema.Types.Mixed }],
+    achievements: [{ type: mongoose.Schema.Types.Mixed }],
     personal_info: {
         image: {type: String, default: '' },
         full_name: {type: String, default: '' },
