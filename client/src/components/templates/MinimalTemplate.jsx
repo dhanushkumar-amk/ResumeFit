@@ -220,6 +220,48 @@ const MinimalTemplate = ({ data, accentColor }) => {
                     </div>
                 </section>
             )}
+
+            {/* Languages */}
+            {data.languages && data.languages.length > 0 && (
+                <section className="mt-6">
+                    <h2 className="text-sm uppercase tracking-widest mb-4 font-medium" style={{ color: accentColor }}>
+                        Languages
+                    </h2>
+                    <div className="flex flex-wrap gap-x-6 gap-y-1 text-gray-700">
+                        {data.languages.map((item, index) => {
+                            const lang = typeof item === 'string' ? item : (item?.name || item?.language || '');
+                            if (!lang) return null;
+                            return (
+                                <div key={index} className="flex items-center gap-1.5">
+                                    <span>•</span>
+                                    <span>{lang}</span>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </section>
+            )}
+
+            {/* Hobbies & Interests */}
+            {data.hobbies && data.hobbies.length > 0 && (
+                <section className="mt-6">
+                    <h2 className="text-sm uppercase tracking-widest mb-4 font-medium" style={{ color: accentColor }}>
+                        Hobbies & Interests
+                    </h2>
+                    <div className="flex flex-wrap gap-x-6 gap-y-1 text-gray-700">
+                        {data.hobbies.map((item, index) => {
+                            const hobby = typeof item === 'string' ? item : (item?.name || item?.hobby || '');
+                            if (!hobby) return null;
+                            return (
+                                <div key={index} className="flex items-center gap-1.5">
+                                    <span>•</span>
+                                    <span>{hobby}</span>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </section>
+            )}
         </div>
     );
 }

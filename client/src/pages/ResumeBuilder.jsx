@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { dummyResumeData } from '../assets/assets'
-import { ArrowLeftIcon, Award, BadgeCheck, Briefcase, ChevronLeft, ChevronRight, DownloadIcon, EyeIcon, EyeOffIcon, FileText, FolderIcon, GraduationCap, Loader2, Share2Icon, Sparkles, User } from 'lucide-react'
+import { ArrowLeftIcon, Award, BadgeCheck, Briefcase, ChevronLeft, ChevronRight, DownloadIcon, EyeIcon, EyeOffIcon, FileText, FolderIcon, GraduationCap, Heart, Languages, Loader2, Share2Icon, Sparkles, User } from 'lucide-react'
 import PersonalInfoForm from '../components/PersonalInfoForm'
 import ResumePreview from '../components/ResumePreview'
 import TemplateSelector from '../components/TemplateSelector'
@@ -13,6 +13,8 @@ import ProjectForm from '../components/ProjectForm'
 import SkillsForm from '../components/SkillsForm'
 import AchievementsForm from '../components/AchievementsForm'
 import CertificatesForm from '../components/CertificatesForm'
+import LanguagesForm from '../components/LanguagesForm'
+import HobbiesForm from '../components/HobbiesForm'
 import { useSelector } from 'react-redux'
 import api from '../configs/api'
 import toast from 'react-hot-toast'
@@ -33,6 +35,8 @@ const ResumeBuilder = () => {
     skills: [],
     achievements: [],
     certificates: [],
+    languages: [],
+    hobbies: [],
     template: "classic",
     accent_color: "#3B82F6",
     public: false,
@@ -46,6 +50,8 @@ const ResumeBuilder = () => {
         ...data.resume,
         achievements: data.resume.achievements || [],
         certificates: data.resume.certificates || [],
+        languages: data.resume.languages || [],
+        hobbies: data.resume.hobbies || [],
       })
       document.title = data.resume.title;
     }
@@ -67,6 +73,8 @@ const ResumeBuilder = () => {
     { id: "skills", name: "Skills", icon: Sparkles },
     { id: "achievements", name: "Achievements", icon: Award },
     { id: "certificates", name: "Certifications", icon: BadgeCheck },
+    { id: "languages", name: "Languages", icon: Languages },
+    { id: "hobbies", name: "Hobbies", icon: Heart },
   ]
 
   const activeSection = sections[activeSectionIndex]
@@ -133,6 +141,12 @@ const saveResume = async () => {
         certificates: (data.resume.certificates && Array.isArray(data.resume.certificates))
           ? data.resume.certificates
           : (prev.certificates || []),
+        languages: (data.resume.languages && Array.isArray(data.resume.languages))
+          ? data.resume.languages
+          : (prev.languages || []),
+        hobbies: (data.resume.hobbies && Array.isArray(data.resume.hobbies))
+          ? data.resume.hobbies
+          : (prev.hobbies || []),
       }))
     }
     toast.success(data.message)
@@ -263,6 +277,12 @@ const suggestSkillsWithAI = async () => {
                   )}
                   {activeSection.id === 'certificates' && (
                     <CertificatesForm data={resumeData.certificates} onChange={(data)=> setResumeData(prev=> ({...prev, certificates: data}))}/>
+                  )}
+                  {activeSection.id === 'languages' && (
+                    <LanguagesForm data={resumeData.languages} onChange={(data)=> setResumeData(prev=> ({...prev, languages: data}))}/>
+                  )}
+                  {activeSection.id === 'hobbies' && (
+                    <HobbiesForm data={resumeData.hobbies} onChange={(data)=> setResumeData(prev=> ({...prev, hobbies: data}))}/>
                   )}
                   
               </div>

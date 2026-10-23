@@ -57,6 +57,8 @@ function ResumeBuilderContent() {
     skills: [],
     achievements: [],
     certificates: [],
+    languages: [],
+    hobbies: [],
     template: 'classic',
     accent_color: '#1F2937',
     public: false,
@@ -73,6 +75,8 @@ function ResumeBuilderContent() {
           ...data.resume,
           achievements: data.resume.achievements || [],
           certificates: data.resume.certificates || [],
+          languages: data.resume.languages || [],
+          hobbies: data.resume.hobbies || [],
         });
         if (typeof document !== 'undefined') {
           document.title = data.resume.title;
@@ -96,6 +100,8 @@ function ResumeBuilderContent() {
     { id: 'skills', name: 'Skills', icon: Sparkles },
     { id: 'achievements', name: 'Achievements', icon: Award },
     { id: 'certificates', name: 'Certifications', icon: BadgeCheck },
+    { id: 'languages', name: 'Languages', icon: Languages },
+    { id: 'hobbies', name: 'Hobbies', icon: Heart },
   ];
 
   const activeSection = sections[activeSectionIndex];
@@ -173,6 +179,12 @@ function ResumeBuilderContent() {
           certificates: (data.resume.certificates && Array.isArray(data.resume.certificates))
             ? data.resume.certificates
             : (prev.certificates || []),
+          languages: (data.resume.languages && Array.isArray(data.resume.languages))
+            ? data.resume.languages
+            : (prev.languages || []),
+          hobbies: (data.resume.hobbies && Array.isArray(data.resume.hobbies))
+            ? data.resume.hobbies
+            : (prev.hobbies || []),
         }));
       }
       toast.success({
@@ -385,6 +397,22 @@ function ResumeBuilderContent() {
                     data={resumeData.certificates}
                     onChange={(data) =>
                       setResumeData((prev) => ({ ...prev, certificates: data }))
+                    }
+                  />
+                )}
+                {activeSection.id === 'languages' && (
+                  <LanguagesForm
+                    data={resumeData.languages}
+                    onChange={(data) =>
+                      setResumeData((prev) => ({ ...prev, languages: data }))
+                    }
+                  />
+                )}
+                {activeSection.id === 'hobbies' && (
+                  <HobbiesForm
+                    data={resumeData.hobbies}
+                    onChange={(data) =>
+                      setResumeData((prev) => ({ ...prev, hobbies: data }))
                     }
                   />
                 )}

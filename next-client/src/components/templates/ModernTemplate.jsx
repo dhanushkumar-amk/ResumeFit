@@ -334,6 +334,54 @@ const ModernTemplate = ({ data, accentColor = "#000000" }) => {
 						</div>
 					</section>
 				)}
+
+				{/* Languages */}
+				{data.languages && data.languages.length > 0 && (
+					<section className="mb-6">
+						<h2 
+                            className="font-bold mb-3 pb-2 border-b uppercase tracking-wide text-black"
+                            style={{ fontSize: "12.5pt", borderColor: "#e5e7eb" }}
+                        >
+							LANGUAGES
+						</h2>
+						<div className="flex flex-wrap gap-x-6 gap-y-1 text-black" style={{ fontSize: "10.5pt" }}>
+							{data.languages.map((item, index) => {
+								const lang = typeof item === 'string' ? item : (item?.name || item?.language || '');
+								if (!lang) return null;
+								return (
+									<div key={index} className="flex items-center gap-1.5">
+										<span>•</span>
+										<span>{lang}</span>
+									</div>
+								);
+							})}
+						</div>
+					</section>
+				)}
+
+				{/* Hobbies & Interests */}
+				{data.hobbies && data.hobbies.length > 0 && (
+					<section className="mb-6">
+						<h2 
+                            className="font-bold mb-3 pb-2 border-b uppercase tracking-wide text-black"
+                            style={{ fontSize: "12.5pt", borderColor: "#e5e7eb" }}
+                        >
+							HOBBIES & INTERESTS
+						</h2>
+						<div className="flex flex-wrap gap-x-6 gap-y-1 text-black" style={{ fontSize: "10.5pt" }}>
+							{data.hobbies.map((item, index) => {
+								const hobby = typeof item === 'string' ? item : (item?.name || item?.hobby || '');
+								if (!hobby) return null;
+								return (
+									<div key={index} className="flex items-center gap-1.5">
+										<span>•</span>
+										<span>{hobby}</span>
+									</div>
+								);
+							})}
+						</div>
+					</section>
+				)}
 			</div>
 		</div>
 	);
