@@ -1,6 +1,7 @@
-import { Mail, Phone, MapPin, Linkedin, Globe, ExternalLink, Github } from "lucide-react";
+import FormattedText from "../FormattedText";
+import { Mail, Phone, MapPin, Linkedin, Globe, Github, ExternalLink } from "lucide-react";
 
-const ClassicTemplate = ({ data, accentColor }) => {
+const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pageNumber = 1 }) => {
     const formatDate = (dateStr) => {
         if (!dateStr) return "";
         const [year, month] = dateStr.split("-");
@@ -10,80 +11,153 @@ const ClassicTemplate = ({ data, accentColor }) => {
         });
     };
 
+    const activeColor = accentColor || "#000000";
+
     return (
-        <div className="max-w-4xl mx-auto p-8 bg-white text-gray-800 leading-relaxed">
+        <div
+            className="w-full bg-white text-black"
+            style={{
+                fontFamily: "Arial, Helvetica, sans-serif",
+                color: "#000000"
+            }}
+        >
             {/* Header */}
-            <header className="text-center mb-8 pb-6 border-b-2" style={{ borderColor: accentColor }}>
-                <h1 className="text-3xl font-bold mb-2" style={{ color: accentColor }}>
+            {isFirstPage ? (
+                <header className="text-center mb-6 pb-4 border-b-2" style={{ borderColor: activeColor }}>
+                <h1
+                    className="font-bold mb-2 tracking-tight"
+                    style={{ fontSize: "20pt", lineHeight: "1.2", color: activeColor }}
+                >
                     {data.personal_info?.full_name || "Your Name"}
                 </h1>
 
-                <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-600">
+                {data.personal_info?.profession && (
+                    <p
+                        className="font-medium text-black mb-2"
+                        style={{ fontSize: "11pt" }}
+                    >
+                        {data.personal_info.profession}
+                    </p>
+                )}
+
+                <div
+                    className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-black"
+                    style={{ fontSize: "10.5pt" }}
+                >
                     {data.personal_info?.email && (
                         <div className="flex items-center gap-1">
-                            <Mail className="size-4" />
+                            <Mail className="size-3.5" />
                             <span>{data.personal_info.email}</span>
                         </div>
                     )}
                     {data.personal_info?.phone && (
                         <div className="flex items-center gap-1">
-                            <Phone className="size-4" />
+                            <Phone className="size-3.5" />
                             <span>{data.personal_info.phone}</span>
                         </div>
                     )}
                     {data.personal_info?.location && (
                         <div className="flex items-center gap-1">
-                            <MapPin className="size-4" />
+                            <MapPin className="size-3.5" />
                             <span>{data.personal_info.location}</span>
                         </div>
                     )}
                     {data.personal_info?.linkedin && (
-                        <div className="flex items-center gap-1">
-                            <Linkedin className="size-4" />
-                            <span className="break-all">{data.personal_info.linkedin}</span>
-                        </div>
+                        <a
+                            href={data.personal_info.linkedin.startsWith('http') ? data.personal_info.linkedin : `https://${data.personal_info.linkedin}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1 hover:underline text-black"
+                        >
+                            <Linkedin className="size-3.5" />
+                            <span className="break-all">
+                                {data.personal_info.linkedin_username || data.personal_info.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com\/in\/?/i, 'linkedin.com/in/')}
+                            </span>
+                        </a>
                     )}
                     {data.personal_info?.website && (
-                        <div className="flex items-center gap-1">
-                            <Globe className="size-4" />
-                            <span className="break-all">{data.personal_info.website}</span>
-                        </div>
+                        <a
+                            href={data.personal_info.website.startsWith('http') ? data.personal_info.website : `https://${data.personal_info.website}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1 hover:underline text-black"
+                        >
+                            <Globe className="size-3.5" />
+                            <span className="break-all">
+                                {data.personal_info.website_name || data.personal_info.website.replace(/^https?:\/\/(www\.)?/i, '')}
+                            </span>
+                        </a>
+                    )}
+                    {data.personal_info?.github && (
+                        <a
+                            href={data.personal_info.github.startsWith('http') ? data.personal_info.github : `https://${data.personal_info.github}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1 hover:underline text-black"
+                        >
+                            <Github className="size-3.5" />
+                            <span className="break-all">
+                                {data.personal_info.github_username || data.personal_info.github.replace(/^https?:\/\/(www\.)?github\.com\/?/i, 'github.com/')}
+                            </span>
+                        </a>
                     )}
                 </div>
             </header>
+            ) : (
+                data.personal_info?.full_name ? (
+                    <div className="flex justify-between items-center border-b border-gray-300 pb-1 mb-5 text-xs text-gray-500 font-normal">
+                        <span className="font-semibold text-gray-700 tracking-wide uppercase">{data.personal_info.full_name}</span>
+                        <span>Resume • Page {pageNumber}</span>
+                    </div>
+                ) : null
+            )}
 
             {/* Professional Summary */}
             {data.professional_summary && (
-                <section className="mb-6">
-                    <h2 className="text-xl font-semibold mb-3" style={{ color: accentColor }}>
+                <section className="mb-5 resume-summary">
+                    <h2
+                        className="font-bold mb-2 uppercase tracking-wide"
+                        style={{ fontSize: "12.5pt", color: activeColor }}
+                    >
                         PROFESSIONAL SUMMARY
                     </h2>
-                    <p className="text-gray-700 leading-relaxed">{data.professional_summary}</p>
+                    <div
+                        className="text-black leading-relaxed"
+                        style={{ fontSize: "11pt" }}
+                    >
+                        <FormattedText text={data.professional_summary} />
+                    </div>
                 </section>
             )}
 
             {/* Experience */}
             {data.experience && data.experience.length > 0 && (
-                <section className="mb-6">
-                    <h2 className="text-xl font-semibold mb-4" style={{ color: accentColor }}>
+                <section className="mb-5">
+                    <h2
+                        className="font-bold mb-3 uppercase tracking-wide"
+                        style={{ fontSize: "12.5pt", color: activeColor }}
+                    >
                         PROFESSIONAL EXPERIENCE
                     </h2>
 
-                    <div className="space-y-4">
+                    <div className="space-y-3.5">
                         {data.experience.map((exp, index) => (
-                            <div key={index} className="border-l-3 pl-4" style={{ borderColor: accentColor }}>
-                                <div className="flex justify-between items-start mb-2">
+                            <div key={index} className="border-l-2 pl-3.5 project-item" style={{ borderColor: activeColor }}>
+                                <div className="flex justify-between items-baseline mb-1">
                                     <div>
-                                        <h3 className="font-semibold text-gray-900">{exp.position}</h3>
-                                        <p className="text-gray-700 font-medium">{exp.company}</p>
+                                        <h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>{exp.position}</h3>
+                                        <p className="font-semibold text-black" style={{ fontSize: "11pt" }}>{exp.company}</p>
                                     </div>
-                                    <div className="text-right text-sm text-gray-600">
+                                    <div className="text-right text-black font-normal" style={{ fontSize: "10pt" }}>
                                         <p>{formatDate(exp.start_date)} - {exp.is_current ? "Present" : formatDate(exp.end_date)}</p>
                                     </div>
                                 </div>
                                 {exp.description && (
-                                    <div className="text-gray-700 leading-relaxed whitespace-pre-line">
-                                        {exp.description}
+                                    <div
+                                        className="text-black leading-relaxed whitespace-pre-line"
+                                        style={{ fontSize: "10.5pt" }}
+                                    >
+                                        <FormattedText text={exp.description} />
                                     </div>
                                 )}
                             </div>
@@ -94,42 +168,77 @@ const ClassicTemplate = ({ data, accentColor }) => {
 
             {/* Projects */}
             {data.project && data.project.length > 0 && (
-                <section className="mb-6">
-                    <h2 className="text-xl font-semibold mb-4" style={{ color: accentColor }}>
+                <section className="mb-5">
+                    <h2
+                        className="font-bold mb-3 uppercase tracking-wide"
+                        style={{ fontSize: "12.5pt", color: activeColor }}
+                    >
                         PROJECTS
                     </h2>
 
-                    <ul className="space-y-3 ">
+                    <div className="space-y-3">
                         {data.project.map((proj, index) => (
-                            <div key={index} className="flex justify-between items-start border-l-3 border-gray-300 pl-6">
-                                <div>
-                                    <li className="font-semibold text-gray-800 ">{proj.name}</li>
-                                    <p className="text-gray-600">{proj.description}</p>
+                            <div key={index} className="border-l-2 pl-3.5 project-item" style={{ borderColor: "#d1d5db" }}>
+                                <div className="flex justify-between items-baseline mb-0.5">
+                                    <div className="flex items-baseline gap-1.5 flex-wrap">
+                                        <h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>{proj.name}</h3>
+                                        {proj.type && <span className="text-black text-xs font-medium uppercase tracking-wider">- {proj.type}</span>}
+                                    </div>
+                                    {proj.date && (
+                                        <span className="text-black font-normal text-right shrink-0" style={{ fontSize: "10pt" }}>
+                                            {formatDate(proj.date)}
+                                        </span>
+                                    )}
                                 </div>
+                                {(proj.live_link || proj.code_link) && (
+                                    <div className="flex items-center gap-3 mb-1 text-xs">
+                                        {proj.live_link && (
+                                            <a href={proj.live_link.startsWith('http') ? proj.live_link : `https://${proj.live_link}`} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline flex items-center gap-1 font-medium">
+                                                <ExternalLink className="size-3" /> Live Demo
+                                            </a>
+                                        )}
+                                        {proj.code_link && (
+                                            <a href={proj.code_link.startsWith('http') ? proj.code_link : `https://${proj.code_link}`} target="_blank" rel="noopener noreferrer" className="text-gray-700 hover:underline flex items-center gap-1 font-medium">
+                                                <Github className="size-3" /> Code
+                                            </a>
+                                        )}
+                                    </div>
+                                )}
+                                {proj.description && (
+                                    <div
+                                        className="text-black leading-relaxed"
+                                        style={{ fontSize: "10.5pt" }}
+                                    >
+                                        <FormattedText text={proj.description} />
+                                    </div>
+                                )}
                             </div>
                         ))}
-                    </ul>
+                    </div>
                 </section>
             )}
 
             {/* Education */}
             {data.education && data.education.length > 0 && (
-                <section className="mb-6">
-                    <h2 className="text-xl font-semibold mb-4" style={{ color: accentColor }}>
+                <section className="mb-5">
+                    <h2
+                        className="font-bold mb-3 uppercase tracking-wide"
+                        style={{ fontSize: "12.5pt", color: activeColor }}
+                    >
                         EDUCATION
                     </h2>
 
-                    <div className="space-y-3">
+                    <div className="space-y-2.5">
                         {data.education.map((edu, index) => (
-                            <div key={index} className="flex justify-between items-start">
+                            <div key={index} className="flex justify-between items-baseline">
                                 <div>
-                                    <h3 className="font-semibold text-gray-900">
+                                    <h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>
                                         {edu.degree} {edu.field && `in ${edu.field}`}
                                     </h3>
-                                    <p className="text-gray-700">{edu.institution}</p>
-                                    {edu.gpa && <p className="text-sm text-gray-600">GPA: {edu.gpa}</p>}
+                                    <p className="text-black font-medium" style={{ fontSize: "10.5pt" }}>{edu.institution}</p>
+                                    {edu.gpa && <p className="text-black text-xs mt-0.5">GPA: {edu.gpa}</p>}
                                 </div>
-                                <div className="text-sm text-gray-600">
+                                <div className="text-right text-black font-normal" style={{ fontSize: "10pt" }}>
                                     <p>{formatDate(edu.graduation_date)}</p>
                                 </div>
                             </div>
@@ -140,12 +249,18 @@ const ClassicTemplate = ({ data, accentColor }) => {
 
             {/* Skills */}
             {data.skills && data.skills.length > 0 && (
-                <section className="mb-6">
-                    <h2 className="text-xl font-semibold mb-4" style={{ color: accentColor }}>
+                <section className="mb-5">
+                    <h2
+                        className="font-bold mb-2 uppercase tracking-wide"
+                        style={{ fontSize: "12.5pt", color: activeColor }}
+                    >
                         CORE SKILLS
                     </h2>
 
-                    <div className="flex flex-col gap-y-1">
+                    <div
+                        className="flex flex-col gap-y-1 text-black"
+                        style={{ fontSize: "10.5pt" }}
+                    >
                         {data.skills.map((skillItem, index) => {
                             if (typeof skillItem === 'object' && skillItem !== null) {
                                 const cat = skillItem.category || skillItem.name;
@@ -154,14 +269,14 @@ const ClassicTemplate = ({ data, accentColor }) => {
                                     : (Array.isArray(skillItem.items) ? skillItem.items : []);
                                 if (!cat && items.length === 0) return null;
                                 return (
-                                    <div key={index} className="text-gray-700">
+                                    <div key={index} className="text-black">
                                         {cat ? <span className="font-bold">• {cat}: </span> : <span>• </span>}
                                         <span className="font-normal">{items.join(', ')}</span>
                                     </div>
                                 );
                             }
                             return (
-                                <div key={index} className="text-gray-700">
+                                <div key={index} className="text-black font-medium">
                                     • {skillItem}
                                 </div>
                             );
@@ -170,43 +285,39 @@ const ClassicTemplate = ({ data, accentColor }) => {
                 </section>
             )}
 
-            {/* Achievements */}
+            {/* Key Achievements */}
             {data.achievements && data.achievements.length > 0 && (
-                <section className="mb-6">
-                    <h2 className="text-xl font-semibold mb-3" style={{ color: accentColor }}>
+                <section className="mb-5">
+                    <h2
+                        className="font-bold mb-2 uppercase tracking-wide"
+                        style={{ fontSize: "12.5pt", color: activeColor }}
+                    >
                         KEY ACHIEVEMENTS
                     </h2>
 
-                    <div className="space-y-1.5 text-gray-700">
+                    <div className="space-y-1.5 text-black" style={{ fontSize: "10.5pt" }}>
                         {data.achievements.map((item, index) => {
-                            const text = typeof item === 'string' ? item : (item?.text || item?.title || '');
-                            if (!text) return null;
-
-                            // Parse inline markdown links [text](url)
-                            const parts = [];
-                            const regex = /\[([^\]]+)\]\(([^)]+)\)/g;
-                            let lastIndex = 0;
-                            let match;
-                            while ((match = regex.exec(text)) !== null) {
-                                if (match.index > lastIndex) {
-                                    parts.push(text.substring(lastIndex, match.index));
-                                }
-                                parts.push(
-                                    <a key={match.index} href={match[2]} target="_blank" rel="noopener noreferrer" className="underline font-medium hover:text-blue-600">
-                                        {match[1]}
-                                    </a>
-                                );
-                                lastIndex = regex.lastIndex;
-                            }
-                            if (lastIndex < text.length) {
-                                parts.push(text.substring(lastIndex));
-                            }
-
+                            const title = typeof item === 'string' ? item : (item?.title || item?.text || '');
+                            const link = typeof item === 'object' ? item?.link : '';
+                            const linkText = (typeof item === 'object' && item?.link_text) ? item.link_text : (link ? 'Credential' : '');
+                            if (!title && !link) return null;
                             return (
                                 <div key={index} className="flex items-start gap-2">
                                     <span className="shrink-0">•</span>
                                     <div className="flex-1 leading-relaxed">
-                                        {parts.length > 0 ? parts : text}
+                                        <FormattedText text={title} />
+                                        {link && (
+                                            <a
+                                                href={link.startsWith('http') ? link : `https://${link}`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="ml-2 inline-flex items-center gap-0.5 text-blue-600 hover:underline font-medium"
+                                                style={{ fontSize: "9.5pt" }}
+                                            >
+                                                [{linkText}]
+                                                <ExternalLink className="size-2.5 inline" />
+                                            </a>
+                                        )}
                                     </div>
                                 </div>
                             );
@@ -218,8 +329,8 @@ const ClassicTemplate = ({ data, accentColor }) => {
             {/* Certifications */}
             {data.certificates && data.certificates.length > 0 && (
                 <section className="mb-5">
-                    <h2 
-                        className="font-bold mb-2 uppercase tracking-wide" 
+                    <h2
+                        className="font-bold mb-2 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         CERTIFICATIONS
@@ -230,7 +341,6 @@ const ClassicTemplate = ({ data, accentColor }) => {
                             const name = typeof item === 'string' ? item : (item?.name || item?.title || '');
                             const link = typeof item === 'object' ? item?.link : '';
                             if (!name) return null;
-
                             return (
                                 <div key={index} className="flex items-start gap-2">
                                     <span className="shrink-0">•</span>
@@ -241,10 +351,11 @@ const ClassicTemplate = ({ data, accentColor }) => {
                                                 href={link.startsWith('http') ? link : `https://${link}`}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="ml-2 underline font-medium hover:text-blue-600"
+                                                className="ml-2 inline-flex items-center gap-0.5 text-blue-600 hover:underline font-medium"
                                                 style={{ fontSize: "9.5pt" }}
                                             >
                                                 [Credential]
+                                                <ExternalLink className="size-2.5 inline" />
                                             </a>
                                         )}
                                     </div>
@@ -258,8 +369,8 @@ const ClassicTemplate = ({ data, accentColor }) => {
             {/* Languages */}
             {data.languages && data.languages.length > 0 && (
                 <section className="mb-5">
-                    <h2 
-                        className="font-bold mb-2 uppercase tracking-wide" 
+                    <h2
+                        className="font-bold mb-2 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         LANGUAGES
@@ -282,8 +393,8 @@ const ClassicTemplate = ({ data, accentColor }) => {
             {/* Hobbies & Interests */}
             {data.hobbies && data.hobbies.length > 0 && (
                 <section className="mb-5">
-                    <h2 
-                        className="font-bold mb-2 uppercase tracking-wide" 
+                    <h2
+                        className="font-bold mb-2 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
                     >
                         HOBBIES & INTERESTS
@@ -304,6 +415,6 @@ const ClassicTemplate = ({ data, accentColor }) => {
             )}
         </div>
     );
-}
+};
 
 export default ClassicTemplate;

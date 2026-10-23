@@ -1,6 +1,6 @@
 import { Mail, Phone, MapPin, Linkedin, Globe, ExternalLink, Github } from "lucide-react";
 
-const ModernTemplate = ({ data, accentColor }) => {
+const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pageNumber = 1 }) => {
 	const formatDate = (dateStr) => {
 		if (!dateStr) return "";
 		const [year, month] = dateStr.split("-");
@@ -13,7 +13,8 @@ const ModernTemplate = ({ data, accentColor }) => {
 	return (
 		<div className="max-w-4xl mx-auto bg-white text-gray-800">
 			{/* Header */}
-			<header className="p-8 text-white" style={{ backgroundColor: accentColor }}>
+			{isFirstPage ? (
+                <header className="p-8 text-white" style={{ backgroundColor: accentColor }}>
 				<h1 className="text-4xl font-light mb-3">
 					{data.personal_info?.full_name || "Your Name"}
 				</h1>
@@ -51,6 +52,14 @@ const ModernTemplate = ({ data, accentColor }) => {
 					)}
 				</div>
 			</header>
+            ) : (
+                data.personal_info?.full_name ? (
+                    <div className="flex justify-between items-center border-b border-gray-300 pb-1 mb-5 text-xs text-gray-500 font-normal">
+                        <span className="font-semibold text-gray-700 tracking-wide uppercase">{data.personal_info.full_name}</span>
+                        <span>Resume • Page {pageNumber}</span>
+                    </div>
+                ) : null
+            )}
 
 			<div className="p-8">
 				{/* Professional Summary */}

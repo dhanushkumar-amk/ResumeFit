@@ -1,7 +1,7 @@
 import FormattedText from "../FormattedText";
 import { Mail, Phone, MapPin, Linkedin, Globe, Github, ExternalLink } from "lucide-react";
 
-const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
+const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pageNumber = 1 }) => {
     const formatDate = (dateStr) => {
         if (!dateStr) return "";
         const [year, month] = dateStr.split("-");
@@ -15,14 +15,15 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
 
     return (
         <div
-            className="max-w-4xl mx-auto p-8 bg-white text-black"
+            className="w-full bg-white text-black"
             style={{
                 fontFamily: "Arial, Helvetica, sans-serif",
                 color: "#000000"
             }}
         >
             {/* Header */}
-            <header className="text-center mb-6 pb-4 border-b-2" style={{ borderColor: activeColor }}>
+            {isFirstPage ? (
+                <header className="text-center mb-6 pb-4 border-b-2" style={{ borderColor: activeColor }}>
                 <h1
                     className="font-bold mb-2 tracking-tight"
                     style={{ fontSize: "20pt", lineHeight: "1.2", color: activeColor }}
@@ -102,10 +103,18 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
                     )}
                 </div>
             </header>
+            ) : (
+                data.personal_info?.full_name ? (
+                    <div className="flex justify-between items-center border-b border-gray-300 pb-1 mb-5 text-xs text-gray-500 font-normal">
+                        <span className="font-semibold text-gray-700 tracking-wide uppercase">{data.personal_info.full_name}</span>
+                        <span>Resume • Page {pageNumber}</span>
+                    </div>
+                ) : null
+            )}
 
             {/* Professional Summary */}
             {data.professional_summary && (
-                <section className="mb-5">
+                <section className="mb-5 resume-summary">
                     <h2
                         className="font-bold mb-2 uppercase tracking-wide"
                         style={{ fontSize: "12.5pt", color: activeColor }}
@@ -133,7 +142,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
 
                     <div className="space-y-3.5">
                         {data.experience.map((exp, index) => (
-                            <div key={index} className="border-l-2 pl-3.5" style={{ borderColor: activeColor }}>
+                            <div key={index} className="border-l-2 pl-3.5 project-item" style={{ borderColor: activeColor }}>
                                 <div className="flex justify-between items-baseline mb-1">
                                     <div>
                                         <h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>{exp.position}</h3>
@@ -169,7 +178,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
 
                     <div className="space-y-3">
                         {data.project.map((proj, index) => (
-                            <div key={index} className="border-l-2 pl-3.5" style={{ borderColor: "#d1d5db" }}>
+                            <div key={index} className="border-l-2 pl-3.5 project-item" style={{ borderColor: "#d1d5db" }}>
                                 <div className="flex justify-between items-baseline mb-0.5">
                                     <div className="flex items-baseline gap-1.5 flex-wrap">
                                         <h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>{proj.name}</h3>

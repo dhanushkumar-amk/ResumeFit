@@ -258,7 +258,7 @@ function ResumeBuilderContent() {
 
   return (
     <div>
-      <div className="max-w-7xl mx-auto px-4 py-6">
+      <div className="max-w-7xl mx-auto px-4 py-6 print:hidden">
         <Link
           href={'/app'}
           className="inline-flex gap-2 items-center text-slate-500 hover:text-slate-700 transition-all"
@@ -267,10 +267,10 @@ function ResumeBuilderContent() {
         </Link>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 pb-8">
-        <div className="grid lg:grid-cols-12 gap-8">
+      <div className="max-w-7xl mx-auto px-4 pb-8 print:p-0 print:m-0 print:max-w-none">
+        <div className="grid lg:grid-cols-12 gap-8 print:block">
           {/* Left Panel - Form */}
-          <div className="relative lg:col-span-5 rounded-lg overflow-hidden">
+          <div className="relative lg:col-span-5 rounded-lg overflow-hidden print:hidden">
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 pt-1">
               {/* progress bar */}
               <hr className="absolute top-0 left-0 right-0 border-2 border-gray-200" />
@@ -448,8 +448,8 @@ function ResumeBuilderContent() {
           </div>
 
           {/* Right Panel - Preview */}
-          <div className="lg:col-span-7 max-lg:mt-6">
-            <div className="relative w-full">
+          <div className="lg:col-span-7 max-lg:mt-6 print:m-0 print:p-0 print:w-full">
+            <div className="relative w-full print:hidden">
               <div className="absolute bottom-3 left-0 right-0 flex items-center justify-end gap-2">
                 {resumeData.public && (
                   <button

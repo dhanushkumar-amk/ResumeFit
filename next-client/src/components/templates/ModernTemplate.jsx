@@ -1,7 +1,7 @@
 import FormattedText from "../FormattedText";
 import { Mail, Phone, MapPin, Linkedin, Globe, Github, ExternalLink } from "lucide-react";
 
-const ModernTemplate = ({ data, accentColor = "#000000" }) => {
+const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pageNumber = 1 }) => {
 	const formatDate = (dateStr) => {
 		if (!dateStr) return "";
 		const [year, month] = dateStr.split("-");
@@ -15,14 +15,15 @@ const ModernTemplate = ({ data, accentColor = "#000000" }) => {
 
 	return (
 		<div 
-            className="max-w-4xl mx-auto bg-white text-black"
+            className="w-full bg-white text-black"
             style={{ 
                 fontFamily: "Arial, Helvetica, sans-serif",
                 color: "#000000"
             }}
         >
 			{/* Header */}
-			<header className="p-8 text-white" style={{ backgroundColor: activeColor }}>
+			{isFirstPage ? (
+                <header className="p-8 text-white" style={{ backgroundColor: activeColor }}>
 				<h1 
                     className="font-bold mb-2 tracking-tight text-white"
                     style={{ fontSize: "20pt", lineHeight: "1.2" }}
@@ -81,6 +82,14 @@ const ModernTemplate = ({ data, accentColor = "#000000" }) => {
 					)}
 				</div>
 			</header>
+            ) : (
+                data.personal_info?.full_name ? (
+                    <div className="flex justify-between items-center border-b border-gray-300 pb-1 mb-5 text-xs text-gray-500 font-normal">
+                        <span className="font-semibold text-gray-700 tracking-wide uppercase">{data.personal_info.full_name}</span>
+                        <span>Resume • Page {pageNumber}</span>
+                    </div>
+                ) : null
+            )}
 
 			<div className="p-8">
 				{/* Professional Summary */}

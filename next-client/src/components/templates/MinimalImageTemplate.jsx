@@ -1,7 +1,7 @@
 import FormattedText from "../FormattedText";
 import { Mail, Phone, MapPin, Linkedin, Globe, Github, ExternalLink } from "lucide-react";
 
-const MinimalImageTemplate = ({ data, accentColor = "#000000" }) => {
+const MinimalImageTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pageNumber = 1 }) => {
     const formatDate = (dateStr) => {
         if (!dateStr) return "";
         const [year, month] = dateStr.split("-");
@@ -15,7 +15,7 @@ const MinimalImageTemplate = ({ data, accentColor = "#000000" }) => {
 
     return (
         <div 
-            className="max-w-5xl mx-auto bg-white text-black"
+            className="w-full bg-white text-black"
             style={{ 
                 fontFamily: "Arial, Helvetica, sans-serif",
                 color: "#000000"

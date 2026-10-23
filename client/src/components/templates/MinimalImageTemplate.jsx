@@ -1,6 +1,6 @@
 import { Mail, Phone, MapPin, ExternalLink, Github } from "lucide-react";
 
-const MinimalImageTemplate = ({ data, accentColor }) => {
+const MinimalImageTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pageNumber = 1 }) => {
     const formatDate = (dateStr) => {
         if (!dateStr) return "";
         const [year, month] = dateStr.split("-");
