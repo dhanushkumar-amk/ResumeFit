@@ -1,5 +1,6 @@
 "use client";
 
+import RichTextEditor from './RichTextEditor';
 import { Briefcase, Loader2, Plus, Sparkles, Trash2 } from 'lucide-react'
 import React, { useState } from 'react'
 import { useSelector } from 'react-redux'
@@ -108,7 +109,12 @@ const updateExperience = (index, field, value)=>{
                                 Enhance with AI
                             </button>
                         </div>
-                        <textarea value={experience.description || ""} onChange={(e)=> updateExperience(index, "description", e.target.value)} rows={4} className="w-full text-sm px-3 py-2 rounded-lg resize-none" placeholder="Describe your key responsibilities and achievements..."/>
+                        <RichTextEditor
+                            value={experience.description || ""}
+                            onChange={(val) => updateExperience(index, "description", val)}
+                            rows={4}
+                            placeholder="Describe your key responsibilities and achievements..."
+                        />
                     </div>
                 </div>
             ))}

@@ -1,3 +1,4 @@
+import FormattedText from "../FormattedText";
 import { Mail, Phone, MapPin, Linkedin, Globe, Github } from "lucide-react";
 
 const ClassicTemplate = ({ data, accentColor }) => {
@@ -108,11 +109,7 @@ const ClassicTemplate = ({ data, accentColor }) => {
                                         <p>{formatDate(exp.start_date)} - {exp.is_current ? "Present" : formatDate(exp.end_date)}</p>
                                     </div>
                                 </div>
-                                {exp.description && (
-                                    <div className="text-gray-700 leading-relaxed whitespace-pre-line">
-                                        {exp.description}
-                                    </div>
-                                )}
+                                {exp.description && (<div className="text-gray-700 leading-relaxed whitespace-pre-line"><FormattedText text={exp.description} /></div>)}
                             </div>
                         ))}
                     </div>

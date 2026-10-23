@@ -1,3 +1,4 @@
+import FormattedText from "../FormattedText";
 
 const MinimalTemplate = ({ data, accentColor }) => {
     const formatDate = (dateStr) => {
@@ -42,9 +43,7 @@ const MinimalTemplate = ({ data, accentColor }) => {
             {/* Professional Summary */}
             {data.professional_summary && (
                 <section className="mb-10">
-                    <p className=" text-gray-700">
-                        {data.professional_summary}
-                    </p>
+                    <div className="text-gray-700 leading-relaxed whitespace-pre-line"><FormattedText text={data.professional_summary} /></div>
                 </section>
             )}
 
@@ -65,11 +64,7 @@ const MinimalTemplate = ({ data, accentColor }) => {
                                     </span>
                                 </div>
                                 <p className="text-gray-600 mb-2">{exp.company}</p>
-                                {exp.description && (
-                                    <div className="text-gray-700 leading-relaxed whitespace-pre-line">
-                                        {exp.description}
-                                    </div>
-                                )}
+                                {exp.description && (<div className="text-gray-700 leading-relaxed whitespace-pre-line"><FormattedText text={exp.description} /></div>)}
                             </div>
                         ))}
                     </div>

@@ -1,3 +1,4 @@
+import FormattedText from "../FormattedText";
 import { Mail, Phone, MapPin, Linkedin, Globe, Github } from "lucide-react";
 
 const ModernTemplate = ({ data, accentColor }) => {

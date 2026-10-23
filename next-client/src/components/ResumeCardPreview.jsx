@@ -1,5 +1,6 @@
 "use client";
 
+import FormattedText from "./FormattedText";
 import React from 'react';
 import ClassicTemplate from './templates/ClassicTemplate';
 import ModernTemplate from './templates/ModernTemplate';

@@ -1,5 +1,6 @@
 "use client";
 
+import RichTextEditor from './RichTextEditor';
 import { Plus, Trash2 } from 'lucide-react';
 import React from 'react'
 
@@ -55,7 +56,12 @@ const updateProject = (index, field, value)=>{
 
                         <input value={project.type || ""} onChange={(e)=>updateProject(index, "type", e.target.value)} type="text" placeholder="Project Type" className="px-3 py-2 text-sm rounded-lg"/>
 
-                        <textarea rows={4} value={project.description || ""} onChange={(e)=>updateProject(index, "description", e.target.value)} placeholder="Describe your project..." className="w-full px-3 py-2 text-sm rounded-lg resize-none"/>
+                        <RichTextEditor
+                            value={project.description || ""}
+                            onChange={(val) => updateProject(index, "description", val)}
+                            rows={4}
+                            placeholder="Describe your project..."
+                        />
             
                     </div>
 
