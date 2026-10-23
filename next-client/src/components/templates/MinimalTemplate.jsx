@@ -41,34 +41,75 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
                 )}
 
                 <div 
-                    className="flex flex-wrap gap-x-5 gap-y-1 text-black font-normal"
-                    style={{ fontSize: "10.5pt" }}
+                    className="flex flex-wrap gap-x-5 gap-y-1.5 text-black font-normal"
+                    style={{ fontSize: "10pt" }}
                 >
                     {data.personal_info?.email && (
-                        <a href={`mailto:${data.personal_info.email}`} className="hover:underline text-black">
-                            {data.personal_info.email}
-                        </a>
+                        <div className="inline-flex items-center gap-1.5">
+                            <Mail className="size-3.5 text-gray-700 shrink-0" />
+                            <span className="font-semibold text-gray-900">Email:</span>
+                            <a href={`mailto:${data.personal_info.email}`} className="hover:underline text-black">
+                                {data.personal_info.email}
+                            </a>
+                        </div>
                     )}
                     {data.personal_info?.phone && (
-                        <a href={`tel:${data.personal_info.phone.replace(/[^0-9+]/g, '')}`} className="hover:underline text-black">
-                            {data.personal_info.phone}
-                        </a>
+                        <div className="inline-flex items-center gap-1.5">
+                            <Phone className="size-3.5 text-gray-700 shrink-0" />
+                            <span className="font-semibold text-gray-900">Phone:</span>
+                            <a href={`tel:${data.personal_info.phone.replace(/[^0-9+]/g, '')}`} className="hover:underline text-black">
+                                {data.personal_info.phone}
+                            </a>
+                        </div>
                     )}
-                    {data.personal_info?.location && <span>{data.personal_info.location}</span>}
+                    {data.personal_info?.location && (
+                        <div className="inline-flex items-center gap-1.5">
+                            <MapPin className="size-3.5 text-gray-700 shrink-0" />
+                            <span className="font-semibold text-gray-900">Location:</span>
+                            <span>{data.personal_info.location}</span>
+                        </div>
+                    )}
                     {data.personal_info?.linkedin && (
-                        <a href={data.personal_info.linkedin.startsWith('http') ? data.personal_info.linkedin : `https://${data.personal_info.linkedin}`} target="_blank" rel="noopener noreferrer" className="break-all hover:underline text-black">
-                            {data.personal_info.linkedin_username || data.personal_info.linkedin}
-                        </a>
-                    )}
-                    {data.personal_info?.website && (
-                        <a href={data.personal_info.website.startsWith('http') ? data.personal_info.website : `https://${data.personal_info.website}`} target="_blank" rel="noopener noreferrer" className="break-all hover:underline text-black">
-                            {data.personal_info.website_name || data.personal_info.website}
-                        </a>
+                        <div className="inline-flex items-center gap-1.5">
+                            <Linkedin className="size-3.5 text-gray-700 shrink-0" />
+                            <span className="font-semibold text-gray-900">LinkedIn:</span>
+                            <a 
+                                href={data.personal_info.linkedin.startsWith('http') ? data.personal_info.linkedin : `https://${data.personal_info.linkedin}`} 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                className="break-all hover:underline text-black"
+                            >
+                                {data.personal_info.linkedin.replace(/^https?:\/\/(www\.)?/i, '')}
+                            </a>
+                        </div>
                     )}
                     {data.personal_info?.github && (
-                        <a href={data.personal_info.github.startsWith('http') ? data.personal_info.github : `https://${data.personal_info.github}`} target="_blank" rel="noopener noreferrer" className="break-all hover:underline text-black">
-                            {data.personal_info.github_username || data.personal_info.github}
-                        </a>
+                        <div className="inline-flex items-center gap-1.5">
+                            <Github className="size-3.5 text-gray-700 shrink-0" />
+                            <span className="font-semibold text-gray-900">GitHub:</span>
+                            <a 
+                                href={data.personal_info.github.startsWith('http') ? data.personal_info.github : `https://${data.personal_info.github}`} 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                className="break-all hover:underline text-black"
+                            >
+                                {data.personal_info.github.replace(/^https?:\/\/(www\.)?/i, '')}
+                            </a>
+                        </div>
+                    )}
+                    {data.personal_info?.website && (
+                        <div className="inline-flex items-center gap-1.5">
+                            <Globe className="size-3.5 text-gray-700 shrink-0" />
+                            <span className="font-semibold text-gray-900">Website:</span>
+                            <a 
+                                href={data.personal_info.website.startsWith('http') ? data.personal_info.website : `https://${data.personal_info.website}`} 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                className="break-all hover:underline text-black"
+                            >
+                                {data.personal_info.website.replace(/^https?:\/\/(www\.)?/i, '')}
+                            </a>
+                        </div>
                     )}
                 </div>
             </header>
