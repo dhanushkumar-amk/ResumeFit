@@ -9,6 +9,9 @@ const ResumeSchema = new mongoose.Schema({
     professional_summary: { type: String, default: '' },
     skills: [{ type: mongoose.Schema.Types.Mixed }],
     achievements: [{ type: mongoose.Schema.Types.Mixed }],
+    certificates: [{ type: mongoose.Schema.Types.Mixed }],
+    languages: [{ type: mongoose.Schema.Types.Mixed }],
+    hobbies: [{ type: mongoose.Schema.Types.Mixed }],
     personal_info: {
         image: {type: String, default: '' },
         full_name: {type: String, default: '' },

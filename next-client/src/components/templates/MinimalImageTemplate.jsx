@@ -300,6 +300,45 @@ const MinimalImageTemplate = ({ data, accentColor = "#000000" }) => {
                             </div>
                         </section>
                     )}
+
+                    {/* Certifications */}
+                    {data.certificates && data.certificates.length > 0 && (
+                        <section className="mb-6">
+                            <h2 
+                                className="font-bold tracking-wider text-black mb-2 uppercase"
+                                style={{ fontSize: "12.5pt" }}
+                            >
+                                CERTIFICATIONS
+                            </h2>
+                            <div className="space-y-1.5 text-black" style={{ fontSize: "10pt" }}>
+                                {data.certificates.map((item, index) => {
+                                    const name = typeof item === 'string' ? item : (item?.name || item?.title || '');
+                                    const link = typeof item === 'object' ? item?.link : '';
+                                    if (!name) return null;
+                                    return (
+                                        <div key={index} className="flex items-start gap-2">
+                                            <span className="shrink-0">•</span>
+                                            <div className="flex-1 leading-relaxed">
+                                                <span className="font-medium">{name}</span>
+                                                {link && (
+                                                    <a
+                                                        href={link.startsWith('http') ? link : `https://${link}`}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="ml-2 inline-flex items-center gap-0.5 text-blue-600 hover:underline font-medium"
+                                                        style={{ fontSize: "9pt" }}
+                                                    >
+                                                        [Credential]
+                                                        <ExternalLink className="size-2.5 inline" />
+                                                    </a>
+                                                )}
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </section>
+                    )}
                 </main>
             </div>
         </div>

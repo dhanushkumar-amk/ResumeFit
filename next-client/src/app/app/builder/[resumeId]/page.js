@@ -6,6 +6,7 @@ import { useParams } from 'next/navigation';
 import {
   ArrowLeftIcon,
   Award,
+  BadgeCheck,
   Briefcase,
   ChevronLeft,
   ChevronRight,
@@ -30,6 +31,7 @@ import EducationForm from '../../../../components/EducationForm';
 import ProjectForm from '../../../../components/ProjectForm';
 import SkillsForm from '../../../../components/SkillsForm';
 import AchievementsForm from '../../../../components/AchievementsForm';
+import CertificatesForm from '../../../../components/CertificatesForm';
 import Loader from '../../../../components/Loader';
 import { useSelector } from 'react-redux';
 import api from '../../../../configs/api';
@@ -50,6 +52,7 @@ function ResumeBuilderContent() {
     project: [],
     skills: [],
     achievements: [],
+    certificates: [],
     template: 'classic',
     accent_color: '#1F2937',
     public: false,
@@ -65,6 +68,7 @@ function ResumeBuilderContent() {
         setResumeData({
           ...data.resume,
           achievements: data.resume.achievements || [],
+          certificates: data.resume.certificates || [],
         });
         if (typeof document !== 'undefined') {
           document.title = data.resume.title;
@@ -87,6 +91,7 @@ function ResumeBuilderContent() {
     { id: 'projects', name: 'Projects', icon: FolderIcon },
     { id: 'skills', name: 'Skills', icon: Sparkles },
     { id: 'achievements', name: 'Achievements', icon: Award },
+    { id: 'certificates', name: 'Certifications', icon: BadgeCheck },
   ];
 
   const activeSection = sections[activeSectionIndex];
@@ -161,6 +166,9 @@ function ResumeBuilderContent() {
           achievements: (data.resume.achievements && Array.isArray(data.resume.achievements))
             ? data.resume.achievements
             : (prev.achievements || []),
+          certificates: (data.resume.certificates && Array.isArray(data.resume.certificates))
+            ? data.resume.certificates
+            : (prev.certificates || []),
         }));
       }
       toast.success({
@@ -365,6 +373,14 @@ function ResumeBuilderContent() {
                     data={resumeData.achievements}
                     onChange={(data) =>
                       setResumeData((prev) => ({ ...prev, achievements: data }))
+                    }
+                  />
+                )}
+                {activeSection.id === 'certificates' && (
+                  <CertificatesForm
+                    data={resumeData.certificates}
+                    onChange={(data) =>
+                      setResumeData((prev) => ({ ...prev, certificates: data }))
                     }
                   />
                 )}

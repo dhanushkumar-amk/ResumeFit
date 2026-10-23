@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { dummyResumeData } from '../assets/assets'
-import { ArrowLeftIcon, Award, Briefcase, ChevronLeft, ChevronRight, DownloadIcon, EyeIcon, EyeOffIcon, FileText, FolderIcon, GraduationCap, Loader2, Share2Icon, Sparkles, User } from 'lucide-react'
+import { ArrowLeftIcon, Award, BadgeCheck, Briefcase, ChevronLeft, ChevronRight, DownloadIcon, EyeIcon, EyeOffIcon, FileText, FolderIcon, GraduationCap, Loader2, Share2Icon, Sparkles, User } from 'lucide-react'
 import PersonalInfoForm from '../components/PersonalInfoForm'
 import ResumePreview from '../components/ResumePreview'
 import TemplateSelector from '../components/TemplateSelector'
@@ -12,6 +12,7 @@ import EducationForm from '../components/EducationForm'
 import ProjectForm from '../components/ProjectForm'
 import SkillsForm from '../components/SkillsForm'
 import AchievementsForm from '../components/AchievementsForm'
+import CertificatesForm from '../components/CertificatesForm'
 import { useSelector } from 'react-redux'
 import api from '../configs/api'
 import toast from 'react-hot-toast'
@@ -31,6 +32,7 @@ const ResumeBuilder = () => {
     project: [],
     skills: [],
     achievements: [],
+    certificates: [],
     template: "classic",
     accent_color: "#3B82F6",
     public: false,
@@ -43,6 +45,7 @@ const ResumeBuilder = () => {
       setResumeData({
         ...data.resume,
         achievements: data.resume.achievements || [],
+        certificates: data.resume.certificates || [],
       })
       document.title = data.resume.title;
     }
@@ -63,6 +66,7 @@ const ResumeBuilder = () => {
     { id: "projects", name: "Projects", icon: FolderIcon },
     { id: "skills", name: "Skills", icon: Sparkles },
     { id: "achievements", name: "Achievements", icon: Award },
+    { id: "certificates", name: "Certifications", icon: BadgeCheck },
   ]
 
   const activeSection = sections[activeSectionIndex]
@@ -126,6 +130,9 @@ const saveResume = async () => {
         achievements: (data.resume.achievements && Array.isArray(data.resume.achievements))
           ? data.resume.achievements
           : (prev.achievements || []),
+        certificates: (data.resume.certificates && Array.isArray(data.resume.certificates))
+          ? data.resume.certificates
+          : (prev.certificates || []),
       }))
     }
     toast.success(data.message)
@@ -253,6 +260,9 @@ const suggestSkillsWithAI = async () => {
                   )}
                   {activeSection.id === 'achievements' && (
                     <AchievementsForm data={resumeData.achievements} onChange={(data)=> setResumeData(prev=> ({...prev, achievements: data}))}/>
+                  )}
+                  {activeSection.id === 'certificates' && (
+                    <CertificatesForm data={resumeData.certificates} onChange={(data)=> setResumeData(prev=> ({...prev, certificates: data}))}/>
                   )}
                   
               </div>

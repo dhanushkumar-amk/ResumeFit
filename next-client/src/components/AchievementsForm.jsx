@@ -188,8 +188,8 @@ const AchievementsForm = ({ data = [], onChange }) => {
                     value={item}
                     onChange={(e) => updateAchievement(index, e.target.value)}
                     placeholder="e.g. Won 1st place in National AI Hackathon with 500+ participants [View Credential](https://...)"
-                    style={{ outline: 'none', boxShadow: 'none' }}
-                    className="w-full text-sm bg-transparent border-none outline-none focus:outline-none focus:ring-0 focus:border-none focus-visible:outline-none placeholder:text-gray-400 resize-y min-h-[50px] leading-relaxed text-gray-800"
+                    style={{ outline: 'none', boxShadow: 'none', caretColor: '#111827' }}
+                    className="w-full text-sm bg-transparent border-none outline-none focus:outline-none focus:ring-0 focus:border-none focus-visible:outline-none placeholder:text-gray-400 resize-y min-h-[50px] leading-relaxed text-gray-800 cursor-text"
                   />
 
                   {/* Inline Toolbar */}

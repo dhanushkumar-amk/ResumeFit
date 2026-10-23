@@ -227,6 +227,43 @@ const ModernTemplate = ({ data, accentColor }) => {
 							</div>
 						</section>
 					)}
+
+					{/* Certifications */}
+					{data.certificates && data.certificates.length > 0 && (
+						<section className="mt-6">
+							<h2 className="text-2xl font-light mb-4 pb-2 border-b border-gray-200">
+								Certifications
+							</h2>
+
+							<div className="space-y-2 text-gray-700">
+								{data.certificates.map((item, index) => {
+									const name = typeof item === 'string' ? item : (item?.name || item?.title || '');
+									const link = typeof item === 'object' ? item?.link : '';
+									if (!name) return null;
+
+									return (
+										<div key={index} className="flex items-start gap-2">
+											<span className="shrink-0">•</span>
+											<div className="flex-1 leading-relaxed">
+												<span className="font-medium">{name}</span>
+												{link && (
+													<a
+														href={link.startsWith('http') ? link : `https://${link}`}
+														target="_blank"
+														rel="noopener noreferrer"
+														className="ml-2 underline font-medium hover:text-blue-600"
+														style={{ fontSize: "9.5pt" }}
+													>
+														[Credential]
+													</a>
+												)}
+											</div>
+										</div>
+									);
+								})}
+							</div>
+						</section>
+					)}
 				</div>
 			</div>
 		</div>

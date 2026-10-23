@@ -214,6 +214,46 @@ const ClassicTemplate = ({ data, accentColor }) => {
                     </div>
                 </section>
             )}
+
+            {/* Certifications */}
+            {data.certificates && data.certificates.length > 0 && (
+                <section className="mb-5">
+                    <h2 
+                        className="font-bold mb-2 uppercase tracking-wide" 
+                        style={{ fontSize: "12.5pt", color: activeColor }}
+                    >
+                        CERTIFICATIONS
+                    </h2>
+
+                    <div className="space-y-1.5 text-black" style={{ fontSize: "10.5pt" }}>
+                        {data.certificates.map((item, index) => {
+                            const name = typeof item === 'string' ? item : (item?.name || item?.title || '');
+                            const link = typeof item === 'object' ? item?.link : '';
+                            if (!name) return null;
+
+                            return (
+                                <div key={index} className="flex items-start gap-2">
+                                    <span className="shrink-0">•</span>
+                                    <div className="flex-1 leading-relaxed">
+                                        <span className="font-medium">{name}</span>
+                                        {link && (
+                                            <a
+                                                href={link.startsWith('http') ? link : `https://${link}`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="ml-2 underline font-medium hover:text-blue-600"
+                                                style={{ fontSize: "9.5pt" }}
+                                            >
+                                                [Credential]
+                                            </a>
+                                        )}
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </section>
+            )}
         </div>
     );
 }
