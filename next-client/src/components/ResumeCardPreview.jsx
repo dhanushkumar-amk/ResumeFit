@@ -84,6 +84,7 @@ export default function ResumeCardPreview({ resume }) {
               description: 'AI-assisted resume optimizer scoring keyword relevancy with real-time PDF generation.',
             },
           ],
+    achievements: resume?.achievements || [],
   };
 
   const renderTemplate = () => {

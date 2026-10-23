@@ -169,6 +169,51 @@ const ClassicTemplate = ({ data, accentColor }) => {
                     </div>
                 </section>
             )}
+
+            {/* Achievements */}
+            {data.achievements && data.achievements.length > 0 && (
+                <section className="mb-6">
+                    <h2 className="text-xl font-semibold mb-3" style={{ color: accentColor }}>
+                        KEY ACHIEVEMENTS
+                    </h2>
+
+                    <div className="space-y-1.5 text-gray-700">
+                        {data.achievements.map((item, index) => {
+                            const text = typeof item === 'string' ? item : (item?.text || item?.title || '');
+                            if (!text) return null;
+
+                            // Parse inline markdown links [text](url)
+                            const parts = [];
+                            const regex = /\[([^\]]+)\]\(([^)]+)\)/g;
+                            let lastIndex = 0;
+                            let match;
+                            while ((match = regex.exec(text)) !== null) {
+                                if (match.index > lastIndex) {
+                                    parts.push(text.substring(lastIndex, match.index));
+                                }
+                                parts.push(
+                                    <a key={match.index} href={match[2]} target="_blank" rel="noopener noreferrer" className="underline font-medium hover:text-blue-600">
+                                        {match[1]}
+                                    </a>
+                                );
+                                lastIndex = regex.lastIndex;
+                            }
+                            if (lastIndex < text.length) {
+                                parts.push(text.substring(lastIndex));
+                            }
+
+                            return (
+                                <div key={index} className="flex items-start gap-2">
+                                    <span className="shrink-0">•</span>
+                                    <div className="flex-1 leading-relaxed">
+                                        {parts.length > 0 ? parts : text}
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </section>
+            )}
         </div>
     );
 }
