@@ -38,21 +38,27 @@ const ModernTemplate = ({ data, accentColor }) => {
 						</div>
 					)}
 					{data.personal_info?.linkedin && (
-						<a target="_blank" href={data.personal_info?.linkedin} className="flex items-center gap-2">
+						<a target="_blank" rel="noopener noreferrer" href={data.personal_info.linkedin.startsWith('http') ? data.personal_info.linkedin : `https://${data.personal_info.linkedin}`} className="flex items-center gap-2 hover:underline">
 							<Linkedin className="size-4" />
-							<span className="break-all text-xs">{data.personal_info.linkedin.split("https://www.")[1] ? data.personal_info.linkedin.split("https://www.")[1] : data.personal_info.linkedin}</span>
+							<span className="break-all text-xs">
+								{data.personal_info.linkedin_username || (data.personal_info.linkedin.split("linkedin.com/in/")[1] ? `linkedin.com/in/${data.personal_info.linkedin.split("linkedin.com/in/")[1]}` : data.personal_info.linkedin)}
+							</span>
 						</a>
 					)}
 					{data.personal_info?.website && (
-						<a target="_blank" href={data.personal_info?.website} className="flex items-center gap-2">
+						<a target="_blank" rel="noopener noreferrer" href={data.personal_info.website.startsWith('http') ? data.personal_info.website : `https://${data.personal_info.website}`} className="flex items-center gap-2 hover:underline">
 							<Globe className="size-4" />
-							<span className="break-all text-xs">{data.personal_info.website.split("https://")[1] ? data.personal_info.website.split("https://")[1] : data.personal_info.website}</span>
+							<span className="break-all text-xs">
+								{data.personal_info.website_name || (data.personal_info.website.replace(/^https?:\/\/(www\.)?/i, ''))}
+							</span>
 						</a>
 					)}
 					{data.personal_info?.github && (
 						<a target="_blank" rel="noopener noreferrer" href={data.personal_info.github.startsWith('http') ? data.personal_info.github : `https://${data.personal_info.github}`} className="flex items-center gap-2 hover:underline">
 							<Github className="size-4" />
-							<span className="break-all text-xs">{data.personal_info.github_username || (data.personal_info.github.split("github.com/")[1] ? `github.com/${data.personal_info.github.split("github.com/")[1]}` : data.personal_info.github)}</span>
+							<span className="break-all text-xs">
+								{data.personal_info.github_username || (data.personal_info.github.split("github.com/")[1] ? `github.com/${data.personal_info.github.split("github.com/")[1]}` : data.personal_info.github)}
+							</span>
 						</a>
 					)}
 				</div>

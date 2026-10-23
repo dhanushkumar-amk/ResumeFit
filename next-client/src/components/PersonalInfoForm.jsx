@@ -1,25 +1,69 @@
 "use client";
 
-import { BriefcaseBusiness, Github, Globe, Linkedin, Mail, MapPin, Phone, User } from 'lucide-react'
-import React from 'react'
+import { BriefcaseBusiness, Github, Globe, Linkedin, Mail, MapPin, Phone, User } from 'lucide-react';
+import React from 'react';
 
-const PersonalInfoForm = ({data, onChange, removeBackground, setRemoveBackground}) => {
+const PersonalInfoForm = ({ data, onChange, removeBackground, setRemoveBackground }) => {
 
-    const handleChange = (field, value)=>{
-        onChange({...data, [field]: value})
-    }
+    const handleChange = (field, value) => {
+        onChange({ ...data, [field]: value });
+    };
 
+    // --- LINKEDIN HANDLERS ---
+    const handleLinkedinUrlChange = (e) => {
+        const rawVal = e.target.value;
+        const updates = { linkedin: rawVal };
+        const trimmed = rawVal.trim();
+        if (trimmed) {
+            // Auto extract username from URLs like https://linkedin.com/in/dhanushkumar-amk/
+            const match = trimmed.match(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/([a-zA-Z0-9_\-]+)\/?$/i);
+            if (match && match[1]) {
+                const extracted = match[1];
+                if (!data.linkedin_username || data.linkedin_username === '' || data.linkedin_username === data._autoLinkedin) {
+                    updates.linkedin_username = extracted;
+                    updates._autoLinkedin = extracted;
+                }
+            }
+        }
+        onChange({ ...data, ...updates });
+    };
+
+    const handleLinkedinUsernameChange = (e) => {
+        onChange({ ...data, linkedin_username: e.target.value, _autoLinkedin: undefined });
+    };
+
+    // --- WEBSITE / PORTFOLIO HANDLERS ---
+    const handleWebsiteUrlChange = (e) => {
+        const rawVal = e.target.value;
+        const updates = { website: rawVal };
+        const trimmed = rawVal.trim();
+        if (trimmed) {
+            // Clean domain name: strip http://, https://, www., and trailing slash
+            const cleanDomain = trimmed.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/$/, '');
+            if (cleanDomain) {
+                if (!data.website_name || data.website_name === '' || data.website_name === data._autoWebsite) {
+                    updates.website_name = cleanDomain;
+                    updates._autoWebsite = cleanDomain;
+                }
+            }
+        }
+        onChange({ ...data, ...updates });
+    };
+
+    const handleWebsiteNameChange = (e) => {
+        onChange({ ...data, website_name: e.target.value, _autoWebsite: undefined });
+    };
+
+    // --- GITHUB HANDLERS ---
     const handleGithubUrlChange = (e) => {
         const rawVal = e.target.value;
         const updates = { github: rawVal };
-
         const trimmed = rawVal.trim();
         if (trimmed) {
-            // Extract username from URLs like https://github.com/dhanushkumar-amk, github.com/dhanushkumar-amk, or just dhanushkumar-amk
+            // Auto extract username from URLs like https://github.com/dhanushkumar-amk
             const match = trimmed.match(/(?:https?:\/\/)?(?:www\.)?github\.com\/([a-zA-Z0-9_\-]+)\/?$/i);
             if (match && match[1]) {
                 const extracted = match[1];
-                // Auto-fill username if display name is empty or previously auto-filled
                 if (!data.github_username || data.github_username === '' || data.github_username === data._autoGithub) {
                     updates.github_username = extracted;
                     updates._autoGithub = extracted;
@@ -33,20 +77,21 @@ const PersonalInfoForm = ({data, onChange, removeBackground, setRemoveBackground
         onChange({ ...data, github_username: e.target.value, _autoGithub: undefined });
     };
 
-    const fields = [
-        {key: "full_name", label: "Full Name", icon: User, type: "text", required: true},
-        {key: "email", label: "Email Address", icon: Mail, type: "email", required: true},
+    // Base personal details
+    const baseFields = [
+        { key: "full_name", label: "Full Name", icon: User, type: "text", required: true },
+        { key: "email", label: "Email Address", icon: Mail, type: "email", required: true },
         { key: "phone", label: "Phone Number", icon: Phone, type: "tel" },
         { key: "location", label: "Location", icon: MapPin, type: "text" },
         { key: "profession", label: "Profession", icon: BriefcaseBusiness, type: "text" },
-        { key: "linkedin", label: "LinkedIn Profile", icon: Linkedin, type: "url" },
-        { key: "website", label: "Personal Website", icon: Globe, type: "url" }
-    ]
+    ];
 
   return (
     <div>
       <h3 className='text-lg font-semibold text-gray-900'>Personal Information</h3>
       <p className='text-sm text-gray-600'>Get Started with the personal information</p>
+
+      {/* Image Upload */}
       <div className='flex items-center gap-2'>
         <label>
             {data.image ? (
@@ -72,7 +117,8 @@ const PersonalInfoForm = ({data, onChange, removeBackground, setRemoveBackground
         )}
       </div>
 
-    {fields.map((field)=>{
+      {/* Basic Contact Fields */}
+      {baseFields.map((field) => {
         const Icon = field.icon;
         return (
             <div key={field.key} className='space-y-1 mt-5'>
@@ -81,43 +127,107 @@ const PersonalInfoForm = ({data, onChange, removeBackground, setRemoveBackground
                     {field.label}
                     {field.required && <span className="text-red-500">*</span>}
                 </label>
-                <input type={field.type} value={data[field.key] || ""} onChange={(e)=>handleChange(field.key, e.target.value)} className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' placeholder={`Enter your ${field.label.toLowerCase()}`} required={field.required}/>
+                <input 
+                    type={field.type} 
+                    value={data[field.key] || ""} 
+                    onChange={(e)=>handleChange(field.key, e.target.value)} 
+                    className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
+                    placeholder={`Enter your ${field.label.toLowerCase()}`} 
+                    required={field.required}
+                />
             </div>
-        )
-    })}
+        );
+      })}
 
-    {/* GitHub Profile URL (Optional) */}
-    <div className='space-y-1 mt-5'>
-        <label className="flex items-center gap-2 text-sm font-medium text-gray-600">
-            <Github className="size-4"/>
-            GitHub Profile
-        </label>
-        <input 
-            type="url" 
-            value={data.github || ""} 
-            onChange={handleGithubUrlChange} 
-            className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
-            placeholder="Enter your github profile (e.g. https://github.com/username)"
-        />
+      {/* 1. LINKEDIN PROFILE & DISPLAY NAME */}
+      <div className='space-y-1 mt-5'>
+          <label className="flex items-center gap-2 text-sm font-medium text-gray-600">
+              <Linkedin className="size-4"/>
+              LinkedIn Profile
+          </label>
+          <input 
+              type="url" 
+              value={data.linkedin || ""} 
+              onChange={handleLinkedinUrlChange} 
+              className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
+              placeholder="Enter your linkedin profile (e.g. https://linkedin.com/in/username)"
+          />
+      </div>
+
+      <div className='space-y-1 mt-5'>
+          <label className="flex items-center gap-2 text-sm font-medium text-gray-600">
+              <Linkedin className="size-4"/>
+              LinkedIn Display Name
+          </label>
+          <input 
+              type="text" 
+              value={data.linkedin_username || ""} 
+              onChange={handleLinkedinUsernameChange} 
+              className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
+              placeholder="Enter display name (e.g. username shown on resume)"
+          />
+      </div>
+
+      {/* 2. PERSONAL WEBSITE / PORTFOLIO & DISPLAY NAME */}
+      <div className='space-y-1 mt-5'>
+          <label className="flex items-center gap-2 text-sm font-medium text-gray-600">
+              <Globe className="size-4"/>
+              Personal Website / Portfolio
+          </label>
+          <input 
+              type="url" 
+              value={data.website || ""} 
+              onChange={handleWebsiteUrlChange} 
+              className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
+              placeholder="Enter your personal website (e.g. https://www.dhanushkumar.in)"
+          />
+      </div>
+
+      <div className='space-y-1 mt-5'>
+          <label className="flex items-center gap-2 text-sm font-medium text-gray-600">
+              <Globe className="size-4"/>
+              Website Display Name
+          </label>
+          <input 
+              type="text" 
+              value={data.website_name || ""} 
+              onChange={handleWebsiteNameChange} 
+              className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
+              placeholder="Enter display text (e.g. dhanushkumar.in or Portfolio)"
+          />
+      </div>
+
+      {/* 3. GITHUB PROFILE & DISPLAY NAME */}
+      <div className='space-y-1 mt-5'>
+          <label className="flex items-center gap-2 text-sm font-medium text-gray-600">
+              <Github className="size-4"/>
+              GitHub Profile
+          </label>
+          <input 
+              type="url" 
+              value={data.github || ""} 
+              onChange={handleGithubUrlChange} 
+              className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
+              placeholder="Enter your github profile (e.g. https://github.com/username)"
+          />
+      </div>
+
+      <div className='space-y-1 mt-5'>
+          <label className="flex items-center gap-2 text-sm font-medium text-gray-600">
+              <Github className="size-4"/>
+              GitHub Display Name
+          </label>
+          <input 
+              type="text" 
+              value={data.github_username || ""} 
+              onChange={handleGithubUsernameChange} 
+              className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
+              placeholder="Enter github username to display (e.g. dhanushkumar-amk)"
+          />
+      </div>
+
     </div>
+  );
+};
 
-    {/* GitHub Display Name / Username (Optional) */}
-    <div className='space-y-1 mt-5'>
-        <label className="flex items-center gap-2 text-sm font-medium text-gray-600">
-            <Github className="size-4"/>
-            GitHub Display Name
-        </label>
-        <input 
-            type="text" 
-            value={data.github_username || ""} 
-            onChange={handleGithubUsernameChange} 
-            className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
-            placeholder="Enter github username to display (e.g. dhanushkumar-amk)"
-        />
-    </div>
-
-    </div>
-  )
-}
-
-export default PersonalInfoForm
+export default PersonalInfoForm;
