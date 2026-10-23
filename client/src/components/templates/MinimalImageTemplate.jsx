@@ -44,7 +44,7 @@ const MinimalImageTemplate = ({ data, accentColor = "#000000", isFirstPage = tru
 
 
                     {/* Contact */}
-                    <section className="mb-8 skill-group">
+                    <section className="mb-8 resume-experience">
                         <h2 className="text-sm font-semibold tracking-widest text-zinc-600 mb-3">
                             CONTACT
                         </h2>
@@ -92,7 +92,7 @@ const MinimalImageTemplate = ({ data, accentColor = "#000000", isFirstPage = tru
 
                     {/* Skills */}
                     {data.skills && data.skills.length > 0 && (
-                        <section>
+                        <section className="skill-group">
                             <h2 className="text-sm font-semibold tracking-widest text-zinc-600 mb-3">
                                 SKILLS
                             </h2>

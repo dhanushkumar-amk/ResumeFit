@@ -64,14 +64,7 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
                     )}
                 </div>
             </header>
-            ) : (
-                data.personal_info?.full_name ? (
-                    <div className="flex justify-between items-center border-b border-gray-300 pb-1 mb-5 text-xs text-gray-500 font-normal">
-                        <span className="font-semibold text-gray-700 tracking-wide uppercase">{data.personal_info.full_name}</span>
-                        <span>Resume • Page {pageNumber}</span>
-                    </div>
-                ) : null
-            )}
+            ) : null}
 
             {/* Professional Summary */}
             {data.professional_summary && (
@@ -93,7 +86,7 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Experience */}
             {data.experience && data.experience.length > 0 && (
-                <section className="mb-6 skill-group">
+                <section className="mb-6 resume-experience">
                     <h2 
                         className="font-bold mb-3 uppercase tracking-wide text-black"
                         style={{ fontSize: "12.5pt" }}
@@ -214,7 +207,7 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
             {/* Skills */}
             {data.skills && data.skills.length > 0 && (
-                <section className="mb-6">
+                <section className="mb-6 skill-group">
                     <h2 
                         className="font-bold mb-2 uppercase tracking-wide text-black"
                         style={{ fontSize: "12.5pt" }}

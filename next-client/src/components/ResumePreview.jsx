@@ -29,7 +29,7 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
     const partitionData = () => {
       // Standard A4 at 96 DPI: 794px width x 1123px height
       // With 0.6in (58px) top and bottom margins, usable height is ~960px.
-      const USABLE_PAGE_HEIGHT = 940;
+      const USABLE_PAGE_HEIGHT = 970;
 
       if (!measureRef.current) {
         setPages([data]);
@@ -66,7 +66,7 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
 
       // Measure skills section
       const skillsEl = container.querySelector('.skill-group');
-      const skillsHeight = skillsEl ? (skillsEl.offsetHeight + 35) : (data.skills?.length ? 90 : 0);
+      const skillsHeight = skillsEl ? skillsEl.offsetHeight : (data.skills?.length ? 75 : 0);
 
       // Measure achievements items
       const achItems = container.querySelectorAll('.achievement-item');
@@ -361,6 +361,8 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
           left: '-99999px',
           top: 0,
           width: '794px',
+          padding: '0.6in',
+          boxSizing: 'border-box',
           visibility: 'hidden',
           pointerEvents: 'none'
         }}
@@ -383,22 +385,33 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
               </div>
             )}
 
-            {/* Individual A4 Sheet */}
-            <div
-              className={"google-docs-page w-full max-w-[820px] bg-white border border-gray-300 shadow-md rounded-sm relative " + classes}
-              style={{
-                minHeight: '1123px',
-                padding: '0.6in',
-                boxSizing: 'border-box',
-                fontFamily: 'Arial, Helvetica, sans-serif',
-                color: '#111827'
-              }}
-            >
-              {renderTemplate(pageData, index === 0, index + 1)}
-
-              {/* Docs Page Number at bottom right */}
-              <div className="absolute bottom-3 right-6 text-[10px] text-gray-400 font-medium no-print select-none">
+            <div className="relative w-full max-w-[820px] flex justify-center">
+              {/* Side Page Number Indicator (outside the white canvas on the right side) */}
+              <div
+                className="no-print select-none hidden lg:flex items-center gap-1.5 px-3 py-1 bg-white/95 border border-gray-200 text-gray-600 rounded-full text-xs font-semibold shadow-xs"
+                style={{
+                  position: 'absolute',
+                  left: 'calc(100% + 14px)',
+                  top: '16px',
+                  whiteSpace: 'nowrap'
+                }}
+              >
+                <span className="w-2 h-2 rounded-full bg-blue-500"></span>
                 Page {index + 1} of {pages.length}
+              </div>
+
+              {/* Individual A4 Sheet (100% clean canvas with no numbers on it) */}
+              <div
+                className={"google-docs-page w-full bg-white border border-gray-300 shadow-md rounded-sm relative " + classes}
+                style={{
+                  minHeight: '1123px',
+                  padding: '0.6in',
+                  boxSizing: 'border-box',
+                  fontFamily: 'Arial, Helvetica, sans-serif',
+                  color: '#111827'
+                }}
+              >
+                {renderTemplate(pageData, index === 0, index + 1)}
               </div>
             </div>
           </React.Fragment>

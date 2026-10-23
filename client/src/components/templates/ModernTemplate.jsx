@@ -52,14 +52,7 @@ const ModernTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pag
 					)}
 				</div>
 			</header>
-            ) : (
-                data.personal_info?.full_name ? (
-                    <div className="flex justify-between items-center border-b border-gray-300 pb-1 mb-5 text-xs text-gray-500 font-normal">
-                        <span className="font-semibold text-gray-700 tracking-wide uppercase">{data.personal_info.full_name}</span>
-                        <span>Resume • Page {pageNumber}</span>
-                    </div>
-                ) : null
-            )}
+            ) : null}
 
 			<div className="p-8">
 				{/* Professional Summary */}

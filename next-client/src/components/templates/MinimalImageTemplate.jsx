@@ -105,7 +105,7 @@ const MinimalImageTemplate = ({ data, accentColor = "#000000", isFirstPage = tru
 
                     {/* Education */}
                     {data.education && data.education.length > 0 && (
-                        <section className="mb-6 skill-group">
+                        <section className="mb-6 resume-experience">
                             <h2 
                                 className="font-bold tracking-wider text-black mb-3 uppercase"
                                 style={{ fontSize: "12.5pt" }}
@@ -128,7 +128,7 @@ const MinimalImageTemplate = ({ data, accentColor = "#000000", isFirstPage = tru
 
                     {/* Skills */}
                     {data.skills && data.skills.length > 0 && (
-                        <section>
+                        <section className="skill-group">
                             <h2 
                                 className="font-bold tracking-wider text-black mb-3 uppercase"
                                 style={{ fontSize: "12.5pt" }}
