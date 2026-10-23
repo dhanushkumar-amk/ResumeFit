@@ -86,6 +86,8 @@ export default function ResumeCardPreview({ resume }) {
           ],
     achievements: resume?.achievements || [],
     certificates: resume?.certificates || [],
+    languages: resume?.languages || [],
+    hobbies: resume?.hobbies || [],
   };
 
   const renderTemplate = () => {
