@@ -33,6 +33,13 @@ const AchievementsForm = ({ data = [], onChange }) => {
   const addAchievement = () => {
     if (achievements.length >= MAX_ACHIEVEMENTS) return;
     onChange([...achievements, ""]);
+    // Focus the newly added input
+    setTimeout(() => {
+      const nextIndex = achievements.length;
+      if (inputRefs.current[nextIndex]) {
+        inputRefs.current[nextIndex].focus();
+      }
+    }, 50);
   };
 
   const removeAchievement = (index) => {
@@ -48,7 +55,7 @@ const AchievementsForm = ({ data = [], onChange }) => {
     onChange(updated);
   };
 
-  // Bold formatting: toggles or wraps **text**
+  // Bold formatting: wraps selection with **text** or removes it
   const applyBold = (index) => {
     const input = inputRefs.current[index];
     if (!input) return;
@@ -59,7 +66,6 @@ const AchievementsForm = ({ data = [], onChange }) => {
     const selectedText = currentVal.substring(start, end);
 
     if (selectedText.length > 0) {
-      // Toggle off if already bolded
       if (
         selectedText.startsWith("**") &&
         selectedText.endsWith("**") &&
@@ -96,7 +102,7 @@ const AchievementsForm = ({ data = [], onChange }) => {
     }
   };
 
-  // Open inline link insertion
+  // Open inline link modal
   const openLinkModal = (index) => {
     const input = inputRefs.current[index];
     const currentVal = achievements[index] || "";
@@ -132,114 +138,109 @@ const AchievementsForm = ({ data = [], onChange }) => {
 
   return (
     <div className="space-y-4">
-      {/* Header */}
-      <div className="flex items-center justify-between gap-3">
-        <div>
-          <h3 className="flex items-center gap-2 text-lg font-semibold text-gray-900">
+      {/* Top bar with + button as drawn in user diagram */}
+      <div className="flex items-center justify-between pb-1">
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-semibold text-gray-800">
             Achievements
-            <span className="text-xs font-normal text-gray-500">
-              ({achievements.length}/{MAX_ACHIEVEMENTS})
-            </span>
-          </h3>
-          <p className="text-sm text-gray-500">
-            Add up to 10 achievements with bold and inline links
-          </p>
+          </span>
+          <span className="text-xs font-medium text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">
+            {achievements.length}/{MAX_ACHIEVEMENTS}
+          </span>
         </div>
 
         <button
           type="button"
           onClick={addAchievement}
           disabled={achievements.length >= MAX_ACHIEVEMENTS}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-sm bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer font-medium"
+          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 shadow-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
         >
-          <Plus className="size-4" />
-          Add Achievement
+          <Plus className="size-3.5" />
+          <span>Add Achievement</span>
         </button>
       </div>
 
-      {/* Achievements List */}
+      {/* List of achievements matching the sketch */}
       {achievements.length === 0 ? (
-        <div className="text-center py-8 text-gray-500 border border-dashed border-gray-200 rounded-lg">
-          <p className="text-sm font-medium text-gray-700">No achievements added yet</p>
+        <div className="text-center py-7 border border-dashed border-gray-200 rounded-xl bg-gray-50/50">
+          <p className="text-sm font-medium text-gray-600">No achievements added yet</p>
           <p className="text-xs text-gray-400 mt-1">
-            Click "+ Add Achievement" to add an achievement line
+            Click &quot;+ Add Achievement&quot; above to add your first achievement
           </p>
         </div>
       ) : (
         <div className="space-y-3">
           {achievements.map((item, index) => (
-            <div
-              key={index}
-              className="p-3 bg-white border border-gray-200 rounded-lg space-y-2 hover:border-gray-300 transition-colors"
-            >
-              {/* Row Header */}
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-gray-700">
-                  Achievement {index + 1}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => removeAchievement(index)}
-                  className="text-gray-400 hover:text-red-500 transition-colors cursor-pointer p-0.5"
-                  title="Remove"
-                >
-                  <Trash2 className="size-3.5" />
-                </button>
-              </div>
-
-              {/* Inline Editor Box */}
-              <div className="flex items-center gap-1.5 border border-gray-300 rounded-lg px-2 py-1.5 focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500 bg-white transition-all">
-                {/* Inline Toolbar Buttons (Bold, Link) */}
-                <div className="flex items-center gap-1 shrink-0 border-r border-gray-200 pr-1.5">
-                  <button
-                    type="button"
-                    onClick={() => applyBold(index)}
-                    className="p-1 rounded hover:bg-gray-100 text-gray-700 transition-colors"
-                    title="Bold (**text**)"
-                  >
-                    <Bold className="size-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => openLinkModal(index)}
-                    className="p-1 rounded hover:bg-blue-50 text-blue-600 transition-colors"
-                    title="Add Inline Link"
-                  >
-                    <Link2 className="size-3.5" />
-                  </button>
+            <div key={index} className="space-y-1.5">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+                {/* Left Label: Acivement 1, 2, 3... */}
+                <div className="sm:w-28 shrink-0 flex items-center justify-between sm:justify-start">
+                  <span className="text-xs font-semibold text-gray-600">
+                    Achievement {index + 1}
+                  </span>
                 </div>
 
-                {/* Input Line */}
-                <input
-                  ref={(el) => (inputRefs.current[index] = el)}
-                  type="text"
-                  value={item}
-                  onChange={(e) => updateAchievement(index, e.target.value)}
-                  placeholder="e.g. Awarded 1st place in National AI Hackathon out of 500+ teams"
-                  className="flex-1 text-sm bg-transparent border-0 outline-none px-1 placeholder:text-gray-400"
-                />
+                {/* Right Input Box with inline editor (bold, link, trash) */}
+                <div className="flex-1 flex items-center border border-gray-300 rounded-lg px-2.5 py-1.5 bg-white shadow-sm focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500 transition-all">
+                  <input
+                    ref={(el) => (inputRefs.current[index] = el)}
+                    type="text"
+                    value={item}
+                    onChange={(e) => updateAchievement(index, e.target.value)}
+                    placeholder="Enter achievement details..."
+                    className="flex-1 text-sm bg-transparent border-0 outline-none placeholder:text-gray-400 min-w-0"
+                  />
+
+                  {/* Inline controls */}
+                  <div className="flex items-center gap-0.5 pl-2 border-l border-gray-200 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => applyBold(index)}
+                      title="Bold (**text**)"
+                      className="p-1 rounded text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors cursor-pointer"
+                    >
+                      <Bold className="size-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openLinkModal(index)}
+                      title="Insert inline link"
+                      className="p-1 rounded text-gray-500 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
+                    >
+                      <Link2 className="size-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => removeAchievement(index)}
+                      title="Delete achievement"
+                      className="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors ml-1 cursor-pointer"
+                    >
+                      <Trash2 className="size-3.5" />
+                    </button>
+                  </div>
+                </div>
               </div>
 
-              {/* Inline Link Modal / Popover */}
+              {/* Inline Link Popover / Drawer (only when user clicks link on this item) */}
               {activeLinkIndex === index && (
-                <div className="p-2.5 bg-blue-50/70 border border-blue-200 rounded-lg space-y-2">
+                <div className="sm:ml-31 p-2.5 bg-blue-50/70 border border-blue-200 rounded-lg space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold text-blue-900 flex items-center gap-1">
-                      <Link2 className="size-3.5" /> Add Inline Link
+                      <Link2 className="size-3.5" /> Insert Link
                     </span>
                     <button
                       type="button"
                       onClick={() => setActiveLinkIndex(null)}
-                      className="text-gray-400 hover:text-gray-600 p-0.5"
+                      className="text-gray-400 hover:text-gray-600 p-0.5 cursor-pointer"
                     >
                       <X className="size-3.5" />
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <input
                       type="text"
-                      placeholder="Display text (e.g., Certificate)"
+                      placeholder="Display text (e.g. Credential)"
                       value={linkText}
                       onChange={(e) => setLinkText(e.target.value)}
                       className="w-full px-2 py-1 text-xs bg-white rounded border border-gray-300 outline-none"
@@ -257,7 +258,7 @@ const AchievementsForm = ({ data = [], onChange }) => {
                     <button
                       type="button"
                       onClick={() => setActiveLinkIndex(null)}
-                      className="px-2 py-0.5 text-xs text-gray-600 hover:text-gray-800"
+                      className="px-2 py-0.5 text-xs text-gray-600 hover:text-gray-800 cursor-pointer"
                     >
                       Cancel
                     </button>

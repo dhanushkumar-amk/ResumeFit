@@ -192,6 +192,50 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
                             </div>
                         </section>
                     )}
+
+                    {/* Key Achievements */}
+                    {data.achievements && data.achievements.length > 0 && (
+                        <section className="mt-6">
+                            <h2 className="text-sm uppercase tracking-widest font-semibold" style={{ color: accentColor }}>
+                                KEY ACHIEVEMENTS
+                            </h2>
+                            <div className="space-y-1.5 mt-3 text-zinc-700">
+                                {data.achievements.map((item, index) => {
+                                    const text = typeof item === 'string' ? item : (item?.title || item?.text || '');
+                                    if (!text) return null;
+
+                                    const parts = [];
+                                    const regex = /\[(.*?)\]\((.*?)\)/g;
+                                    let lastIndex = 0;
+                                    let match;
+
+                                    while ((match = regex.exec(text)) !== null) {
+                                        if (match.index > lastIndex) {
+                                            parts.push(text.substring(lastIndex, match.index));
+                                        }
+                                        parts.push(
+                                            <a key={match.index} href={match[2]} target="_blank" rel="noopener noreferrer" className="underline font-medium hover:text-blue-600">
+                                                {match[1]}
+                                            </a>
+                                        );
+                                        lastIndex = regex.lastIndex;
+                                    }
+                                    if (lastIndex < text.length) {
+                                        parts.push(text.substring(lastIndex));
+                                    }
+
+                                    return (
+                                        <div key={index} className="flex items-start gap-2 text-sm">
+                                            <span className="shrink-0">•</span>
+                                            <div className="flex-1 leading-relaxed">
+                                                {parts.length > 0 ? parts : text}
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </section>
+                    )}
                 </main>
             </div>
         </div>
