@@ -31,6 +31,53 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
       // Inside 0.5in top/bottom margins, available printable height is ~1010px.
       const USABLE_PAGE_HEIGHT = 1010;
 
+      // Specialized 2-Column Sidebar Layout for minimal-image template
+      // Moves Education and Skills to Page 1 left sidebar to eliminate unwanted white space!
+      if (template === 'minimal-image') {
+        const createEmptyPage = (personalInfo) => ({
+          personal_info: personalInfo,
+          professional_summary: '',
+          experience: [],
+          project: [],
+          education: [],
+          skills: [],
+          achievements: [],
+          certificates: [],
+          languages: [],
+          hobbies: []
+        });
+
+        const page1 = createEmptyPage(data.personal_info);
+        const page2 = createEmptyPage(data.personal_info);
+
+        // Move second page left-side content (Education + Skills) to Page 1 left sidebar
+        page1.education = data.education || [];
+        page1.skills = data.skills || [];
+
+        // Put Languages & Hobbies on Page 2 left sidebar for a balanced layout
+        page2.languages = data.languages || [];
+        page2.hobbies = data.hobbies || [];
+
+        // Right column flow:
+        page1.professional_summary = data.professional_summary || '';
+        page1.experience = data.experience || [];
+
+        const projects = data.project || [];
+        if (projects.length > 1) {
+          page1.project = [projects[0]];
+          page2.project = projects.slice(1);
+        } else {
+          page1.project = projects;
+        }
+
+        page2.achievements = data.achievements || [];
+        page2.certificates = data.certificates || [];
+
+        setPages([page1, page2]);
+        return;
+      }
+
+
       if (!measureRef.current) {
         setPages([data]);
         return;
