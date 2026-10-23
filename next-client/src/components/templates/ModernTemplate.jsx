@@ -1,5 +1,5 @@
 import FormattedText from "../FormattedText";
-import { Mail, Phone, MapPin, Linkedin, Globe, Github } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, Globe, Github, ExternalLink } from "lucide-react";
 
 const ModernTemplate = ({ data, accentColor = "#000000" }) => {
 	const formatDate = (dateStr) => {
@@ -148,9 +148,26 @@ const ModernTemplate = ({ data, accentColor = "#000000" }) => {
 						<div className="space-y-3">
 							{data.project.map((proj, index) => (
 								<div key={index} className="space-y-1">
-									<div className="flex justify-between items-baseline">
-										<h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>{proj.name}</h3>
-										{proj.type && <span className="text-black text-xs uppercase tracking-wide font-medium">{proj.type}</span>}
+									<div className="flex justify-between items-baseline flex-wrap gap-2">
+										<div className="flex items-center gap-2 flex-wrap">
+											<h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>{proj.name}</h3>
+											{proj.type && <span className="text-black text-xs uppercase tracking-wide font-medium">• {proj.type}</span>}
+											{proj.live_link && (
+												<a href={proj.live_link.startsWith('http') ? proj.live_link : `https://${proj.live_link}`} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline flex items-center gap-0.5 font-medium">
+													<ExternalLink className="size-3" /> Live Demo
+												</a>
+											)}
+											{proj.code_link && (
+												<a href={proj.code_link.startsWith('http') ? proj.code_link : `https://${proj.code_link}`} target="_blank" rel="noopener noreferrer" className="text-xs text-gray-700 hover:underline flex items-center gap-0.5 font-medium">
+													<Github className="size-3" /> Code
+												</a>
+											)}
+										</div>
+										{proj.date && (
+											<span className="text-black font-normal text-right shrink-0" style={{ fontSize: "10pt" }}>
+												{formatDate(proj.date)}
+											</span>
+										)}
 									</div>
 									{proj.description && (
 										<div 

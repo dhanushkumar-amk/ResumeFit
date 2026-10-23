@@ -37,6 +37,9 @@ const ResumeSchema = new mongoose.Schema({
             name: { type: String },
             type: { type: String },
             description: { type: String },
+            date: { type: String, default: '' },
+            live_link: { type: String, default: '' },
+            code_link: { type: String, default: '' },
         }
     ],
     education: [
