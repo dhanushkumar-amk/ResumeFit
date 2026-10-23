@@ -1,6 +1,6 @@
 "use client";
 
-import { BriefcaseBusiness, Globe, Linkedin, Mail, MapPin, Phone, User } from 'lucide-react'
+import { BriefcaseBusiness, Github, Globe, Linkedin, Mail, MapPin, Phone, User } from 'lucide-react'
 import React from 'react'
 
 const PersonalInfoForm = ({data, onChange, removeBackground, setRemoveBackground}) => {
@@ -8,6 +8,30 @@ const PersonalInfoForm = ({data, onChange, removeBackground, setRemoveBackground
     const handleChange = (field, value)=>{
         onChange({...data, [field]: value})
     }
+
+    const handleGithubUrlChange = (e) => {
+        const rawVal = e.target.value;
+        const updates = { github: rawVal };
+
+        const trimmed = rawVal.trim();
+        if (trimmed) {
+            // Extract username from URLs like https://github.com/dhanushkumar-amk, github.com/dhanushkumar-amk, or just dhanushkumar-amk
+            const match = trimmed.match(/(?:https?:\/\/)?(?:www\.)?github\.com\/([a-zA-Z0-9_\-]+)\/?$/i);
+            if (match && match[1]) {
+                const extracted = match[1];
+                // Auto-fill username if display name is empty or previously auto-filled
+                if (!data.github_username || data.github_username === '' || data.github_username === data._autoGithub) {
+                    updates.github_username = extracted;
+                    updates._autoGithub = extracted;
+                }
+            }
+        }
+        onChange({ ...data, ...updates });
+    };
+
+    const handleGithubUsernameChange = (e) => {
+        onChange({ ...data, github_username: e.target.value, _autoGithub: undefined });
+    };
 
     const fields = [
         {key: "full_name", label: "Full Name", icon: User, type: "text", required: true},
@@ -61,6 +85,37 @@ const PersonalInfoForm = ({data, onChange, removeBackground, setRemoveBackground
             </div>
         )
     })}
+
+    {/* GitHub Profile URL (Optional) */}
+    <div className='space-y-1 mt-5'>
+        <label className="flex items-center gap-2 text-sm font-medium text-gray-600">
+            <Github className="size-4"/>
+            GitHub Profile
+        </label>
+        <input 
+            type="url" 
+            value={data.github || ""} 
+            onChange={handleGithubUrlChange} 
+            className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
+            placeholder="Enter your github profile (e.g. https://github.com/username)"
+        />
+    </div>
+
+    {/* GitHub Display Name / Username (Optional) */}
+    <div className='space-y-1 mt-5'>
+        <label className="flex items-center gap-2 text-sm font-medium text-gray-600">
+            <Github className="size-4"/>
+            GitHub Display Name
+        </label>
+        <input 
+            type="text" 
+            value={data.github_username || ""} 
+            onChange={handleGithubUsernameChange} 
+            className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
+            placeholder="Enter github username to display (e.g. dhanushkumar-amk)"
+        />
+    </div>
+
     </div>
   )
 }

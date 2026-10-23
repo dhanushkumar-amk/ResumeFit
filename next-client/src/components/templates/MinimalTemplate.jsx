@@ -27,6 +27,11 @@ const MinimalTemplate = ({ data, accentColor }) => {
                     {data.personal_info?.website && (
                         <span className="break-all">{data.personal_info.website}</span>
                     )}
+                    {data.personal_info?.github && (
+                        <a href={data.personal_info.github.startsWith('http') ? data.personal_info.github : `https://${data.personal_info.github}`} target="_blank" rel="noopener noreferrer" className="break-all hover:underline">
+                            {data.personal_info.github_username || data.personal_info.github}
+                        </a>
+                    )}
                 </div>
             </header>
 

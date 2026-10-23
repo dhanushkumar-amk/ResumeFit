@@ -24,6 +24,8 @@ export default function ResumeCardPreview({ resume }) {
       location: resume?.personal_info?.location || 'Coimbatore, India',
       linkedin: resume?.personal_info?.linkedin || '',
       website: resume?.personal_info?.website || '',
+      github: resume?.personal_info?.github || '',
+      github_username: resume?.personal_info?.github_username || '',
       image: resume?.personal_info?.image || '',
     },
     professional_summary:

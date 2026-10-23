@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, Linkedin, Globe } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, Globe, Github } from "lucide-react";
 
 const ModernTemplate = ({ data, accentColor }) => {
 	const formatDate = (dateStr) => {
@@ -47,6 +47,12 @@ const ModernTemplate = ({ data, accentColor }) => {
 						<a target="_blank" href={data.personal_info?.website} className="flex items-center gap-2">
 							<Globe className="size-4" />
 							<span className="break-all text-xs">{data.personal_info.website.split("https://")[1] ? data.personal_info.website.split("https://")[1] : data.personal_info.website}</span>
+						</a>
+					)}
+					{data.personal_info?.github && (
+						<a target="_blank" rel="noopener noreferrer" href={data.personal_info.github.startsWith('http') ? data.personal_info.github : `https://${data.personal_info.github}`} className="flex items-center gap-2 hover:underline">
+							<Github className="size-4" />
+							<span className="break-all text-xs">{data.personal_info.github_username || (data.personal_info.github.split("github.com/")[1] ? `github.com/${data.personal_info.github.split("github.com/")[1]}` : data.personal_info.github)}</span>
 						</a>
 					)}
 				</div>
