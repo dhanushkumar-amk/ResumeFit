@@ -29,7 +29,7 @@ const ColorPicker = ({selectedColor, onChange }) => {
                 <div key={color.value} className='relative cursor-pointer group flex flex-col' onClick={()=> {onChange(color.value); setIsOpen(false)}}>
                     <div className="w-12 h-12 rounded-full border-2 border-transparent group-hover:border-black/25 transition-colors" style={{backgroundColor : color.value}}>
                     </div>
-                    {selectedColor === color.value && (
+                    {(selectedColor === color.value || (color.name === "Black" && (selectedColor === "#000000" || selectedColor === "#1F2937" || !selectedColor))) && (
                         <div className='absolute top-0 left-0 right-0 bottom-4.5 flex items-center justify-center'>
                             <Check className="size-5 text-white"/>
                         </div>

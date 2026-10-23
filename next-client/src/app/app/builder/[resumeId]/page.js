@@ -47,7 +47,7 @@ function ResumeBuilderContent() {
     project: [],
     skills: [],
     template: 'classic',
-    accent_color: '#3B82F6',
+    accent_color: '#1F2937',
     public: false,
   });
 

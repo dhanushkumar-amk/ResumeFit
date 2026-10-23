@@ -158,7 +158,7 @@ Provide data strictly in the following JSON format with no additional text befor
             userId,
             title: title ? title.trim() : (parsedData?.personal_info?.full_name ? `${parsedData.personal_info.full_name}'s Resume` : 'Imported Resume'),
             template: 'classic',
-            accent_color: '#3B82F6',
+            accent_color: '#1F2937',
             public: false,
             ...parsedData
         });

@@ -12,7 +12,7 @@ import MinimalImageTemplate from './templates/MinimalImageTemplate';
  */
 export default function ResumeCardPreview({ resume }) {
   const template = resume?.template || 'classic';
-  const accentColor = resume?.accent_color || '#16a34a';
+  const accentColor = resume?.accent_color || '#1F2937';
 
   // Real data with fallback samples so empty resumes still show their template structure
   const previewData = {
