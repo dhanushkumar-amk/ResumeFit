@@ -266,13 +266,27 @@ const ModernTemplate = ({ data, accentColor = "#000000" }) => {
 
 						<div className="space-y-2 text-black" style={{ fontSize: "10.5pt" }}>
 							{data.achievements.map((item, index) => {
-								const text = typeof item === 'string' ? item : (item?.text || item?.title || '');
-								if (!text) return null;
+								const title = typeof item === 'string' ? item : (item?.title || item?.text || '');
+								const link = typeof item === 'object' ? item?.link : '';
+								const linkText = (typeof item === 'object' && item?.link_text) ? item.link_text : (link ? 'Credential' : '');
+								if (!title && !link) return null;
 								return (
 									<div key={index} className="flex items-start gap-2">
 										<span className="shrink-0">•</span>
 										<div className="flex-1 leading-relaxed">
-											<FormattedText text={text} />
+											<FormattedText text={title} />
+											{link && (
+												<a
+													href={link.startsWith('http') ? link : `https://${link}`}
+													target="_blank"
+													rel="noopener noreferrer"
+													className="ml-2 inline-flex items-center gap-0.5 text-blue-600 hover:underline font-medium"
+													style={{ fontSize: "9.5pt" }}
+												>
+													[{linkText}]
+													<ExternalLink className="size-2.5 inline" />
+												</a>
+											)}
 										</div>
 									</div>
 								);

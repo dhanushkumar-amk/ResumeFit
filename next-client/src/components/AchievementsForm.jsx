@@ -1,330 +1,273 @@
 "use client";
 
-import { Award, Bold, ExternalLink, Italic, Link2, Plus, Trash2, Underline, X } from 'lucide-react';
+import { Bold, Link2, Plus, Trash2, X } from 'lucide-react';
 import React, { useRef, useState } from 'react';
-import FormattedText from './FormattedText';
 
 const MAX_ACHIEVEMENTS = 10;
 
-const AchievementsForm = ({ data = [], onChange }) => {
-  const [activeLinkModal, setActiveLinkModal] = useState(null); // { index, text, url }
-  const textareaRefs = useRef({});
+const normalizeAchievements = (raw) => {
+  if (!Array.isArray(raw)) return [];
+  return raw.map((item) => {
+    if (typeof item === 'string') return item;
+    if (item && typeof item === 'object') {
+      const title = item.title || item.text || '';
+      const link = item.link || item.url || '';
+      const linkText = item.link_text || item.linkLabel || 'Link';
+      if (link) {
+        return title ? `${title} [${linkText}](${link})` : `[${linkText}](${link})`;
+      }
+      return title;
+    }
+    return '';
+  });
+};
 
-  const achievements = Array.isArray(data) ? data : [];
+const AchievementsForm = ({ data = [], onChange }) => {
+  const [activeLinkIndex, setActiveLinkIndex] = useState(null);
+  const [linkText, setLinkText] = useState("");
+  const [linkUrl, setLinkUrl] = useState("https://");
+  const inputRefs = useRef({});
+
+  const achievements = normalizeAchievements(data);
 
   const addAchievement = () => {
     if (achievements.length >= MAX_ACHIEVEMENTS) return;
     onChange([...achievements, ""]);
   };
 
-  const removeAchievement = (indexToRemove) => {
-    onChange(achievements.filter((_, idx) => idx !== indexToRemove));
+  const removeAchievement = (index) => {
+    onChange(achievements.filter((_, idx) => idx !== index));
+    if (activeLinkIndex === index) {
+      setActiveLinkIndex(null);
+    }
   };
 
-  const updateAchievement = (indexToUpdate, value) => {
+  const updateAchievement = (index, value) => {
     const updated = [...achievements];
-    updated[indexToUpdate] = value;
+    updated[index] = value;
     onChange(updated);
   };
 
-  // Formatting helpers (Bold, Italic, Underline)
-  const applyFormat = (index, type) => {
-    const textarea = textareaRefs.current[index];
-    if (!textarea) return;
+  // Bold formatting: toggles or wraps **text**
+  const applyBold = (index) => {
+    const input = inputRefs.current[index];
+    if (!input) return;
 
-    const start = textarea.selectionStart;
-    const end = textarea.selectionEnd;
+    const start = input.selectionStart;
+    const end = input.selectionEnd;
     const currentVal = achievements[index] || "";
     const selectedText = currentVal.substring(start, end);
 
-    let prefix = "";
-    let suffix = "";
-    if (type === "bold") {
-      prefix = "**";
-      suffix = "**";
-    } else if (type === "italic") {
-      prefix = "*";
-      suffix = "*";
-    } else if (type === "underline") {
-      prefix = "<u>";
-      suffix = "</u>";
-    }
-
     if (selectedText.length > 0) {
-      // Toggle off if already wrapped
+      // Toggle off if already bolded
       if (
-        selectedText.startsWith(prefix) &&
-        selectedText.endsWith(suffix) &&
-        selectedText.length >= prefix.length + suffix.length
+        selectedText.startsWith("**") &&
+        selectedText.endsWith("**") &&
+        selectedText.length >= 4
       ) {
-        const unwrapped = selectedText.slice(prefix.length, -suffix.length);
+        const unwrapped = selectedText.slice(2, -2);
         const newText =
           currentVal.substring(0, start) + unwrapped + currentVal.substring(end);
         updateAchievement(index, newText);
         setTimeout(() => {
-          textarea.focus();
-          textarea.setSelectionRange(start, start + unwrapped.length);
+          input.focus();
+          input.setSelectionRange(start, start + unwrapped.length);
         }, 0);
         return;
       }
 
-      // Wrap selected text
-      const formatted = prefix + selectedText + suffix;
+      const formatted = `**${selectedText}**`;
       const newText =
         currentVal.substring(0, start) + formatted + currentVal.substring(end);
       updateAchievement(index, newText);
       setTimeout(() => {
-        textarea.focus();
-        textarea.setSelectionRange(start, start + formatted.length);
+        input.focus();
+        input.setSelectionRange(start, start + formatted.length);
       }, 0);
     } else {
-      const placeholder = type === "bold" ? "bold text" : type === "italic" ? "italic text" : "underlined text";
-      const insertion = prefix + placeholder + suffix;
+      const placeholder = "**bold text**";
       const newText =
-        currentVal.substring(0, start) + insertion + currentVal.substring(end);
+        currentVal.substring(0, start) + placeholder + currentVal.substring(end);
       updateAchievement(index, newText);
       setTimeout(() => {
-        textarea.focus();
-        textarea.setSelectionRange(
-          start + prefix.length,
-          start + prefix.length + placeholder.length
-        );
+        input.focus();
+        input.setSelectionRange(start + 2, start + 11);
       }, 0);
     }
   };
 
-  // Open Link Inserter
-  const openLinkDialog = (index) => {
-    const textarea = textareaRefs.current[index];
+  // Open inline link insertion
+  const openLinkModal = (index) => {
+    const input = inputRefs.current[index];
     const currentVal = achievements[index] || "";
-    let selectedText = "";
-    if (textarea) {
-      selectedText = currentVal.substring(textarea.selectionStart, textarea.selectionEnd);
+    let selected = "";
+    if (input) {
+      selected = currentVal.substring(input.selectionStart, input.selectionEnd);
     }
-    setActiveLinkModal({
-      index,
-      text: selectedText || "",
-      url: "https://",
-    });
+    setLinkText(selected || "");
+    setLinkUrl("https://");
+    setActiveLinkIndex(index);
   };
 
-  // Insert Link as markdown [text](url)
-  const insertLink = () => {
-    if (!activeLinkModal) return;
-    const { index, text, url } = activeLinkModal;
-    const textarea = textareaRefs.current[index];
+  // Insert markdown link [text](url)
+  const confirmLink = (index) => {
+    const input = inputRefs.current[index];
     const currentVal = achievements[index] || "";
-    const cleanText = text.trim() || url.trim();
-    const cleanUrl = url.trim() || "#";
+    const cleanLabel = linkText.trim() || linkUrl.trim() || "Link";
+    const cleanUrl = linkUrl.trim() || "#";
+    const markdown = `[${cleanLabel}](${cleanUrl})`;
 
-    const markdownLink = `[${cleanText}](${cleanUrl})`;
-
-    if (textarea) {
-      const start = textarea.selectionStart;
-      const end = textarea.selectionEnd;
+    if (input) {
+      const start = input.selectionStart;
+      const end = input.selectionEnd;
       const newText =
-        currentVal.substring(0, start) + markdownLink + currentVal.substring(end);
+        currentVal.substring(0, start) + markdown + currentVal.substring(end);
       updateAchievement(index, newText);
     } else {
-      updateAchievement(index, currentVal ? `${currentVal} ${markdownLink}` : markdownLink);
+      updateAchievement(index, currentVal ? `${currentVal} ${markdown}` : markdown);
     }
 
-    setActiveLinkModal(null);
+    setActiveLinkIndex(null);
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <div>
           <h3 className="flex items-center gap-2 text-lg font-semibold text-gray-900">
             Achievements
-            <span className="text-xs font-normal px-2 py-0.5 bg-gray-100 text-gray-600 rounded-full">
-              Optional
+            <span className="text-xs font-normal text-gray-500">
+              ({achievements.length}/{MAX_ACHIEVEMENTS})
             </span>
           </h3>
           <p className="text-sm text-gray-500">
-            Add your key awards, honors, or milestones (Max {MAX_ACHIEVEMENTS})
+            Add up to 10 achievements with bold and inline links
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-medium text-gray-500">
-            {achievements.length} / {MAX_ACHIEVEMENTS}
-          </span>
-          <button
-            type="button"
-            onClick={addAchievement}
-            disabled={achievements.length >= MAX_ACHIEVEMENTS}
-            className="flex items-center gap-2 px-3 py-1 text-sm bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <Plus className="size-4" />
-            Add Achievement
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={addAchievement}
+          disabled={achievements.length >= MAX_ACHIEVEMENTS}
+          className="flex items-center gap-1.5 px-3 py-1.5 text-sm bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors whitespace-nowrap shrink-0 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer font-medium"
+        >
+          <Plus className="size-4" />
+          Add Achievement
+        </button>
       </div>
 
-      {/* Empty State */}
+      {/* Achievements List */}
       {achievements.length === 0 ? (
-        <div className="text-center py-8 text-gray-500">
-          <Award className="w-12 h-12 mx-auto mb-3 text-gray-300" />
-          <p>No achievements added yet.</p>
-          <p className="text-sm text-gray-400">
-            Click "Add Achievement" to add recognitions, awards, or publications.
+        <div className="text-center py-8 text-gray-500 border border-dashed border-gray-200 rounded-lg">
+          <p className="text-sm font-medium text-gray-700">No achievements added yet</p>
+          <p className="text-xs text-gray-400 mt-1">
+            Click "+ Add Achievement" to add an achievement line
           </p>
         </div>
       ) : (
-        <div className="space-y-4">
-          {achievements.map((achievementText, index) => (
+        <div className="space-y-3">
+          {achievements.map((item, index) => (
             <div
               key={index}
-              className="p-4 border border-gray-200 rounded-lg space-y-3 bg-white"
+              className="p-3 bg-white border border-gray-200 rounded-lg space-y-2 hover:border-gray-300 transition-colors"
             >
-              {/* Card Header */}
-              <div className="flex justify-between items-center">
-                <h4 className="font-semibold text-gray-800 text-sm">
-                  Achievement #{index + 1}
-                </h4>
+              {/* Row Header */}
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-gray-700">
+                  Achievement {index + 1}
+                </span>
                 <button
                   type="button"
                   onClick={() => removeAchievement(index)}
-                  className="text-red-500 hover:text-red-700 transition-colors"
-                  title="Remove achievement"
+                  className="text-gray-400 hover:text-red-500 transition-colors cursor-pointer p-0.5"
+                  title="Remove"
                 >
-                  <Trash2 className="size-4" />
+                  <Trash2 className="size-3.5" />
                 </button>
               </div>
 
-              {/* Editor Toolbar */}
-              <div className="border border-gray-200 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500 transition-all">
-                <div className="flex items-center gap-1 p-1.5 bg-gray-50 border-b border-gray-200 flex-wrap">
+              {/* Inline Editor Box */}
+              <div className="flex items-center gap-1.5 border border-gray-300 rounded-lg px-2 py-1.5 focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500 bg-white transition-all">
+                {/* Inline Toolbar Buttons (Bold, Link) */}
+                <div className="flex items-center gap-1 shrink-0 border-r border-gray-200 pr-1.5">
                   <button
                     type="button"
-                    onClick={() => applyFormat(index, "bold")}
-                    className="p-1.5 rounded hover:bg-gray-200 text-gray-700 transition-colors"
+                    onClick={() => applyBold(index)}
+                    className="p-1 rounded hover:bg-gray-100 text-gray-700 transition-colors"
                     title="Bold (**text**)"
                   >
                     <Bold className="size-3.5" />
                   </button>
                   <button
                     type="button"
-                    onClick={() => applyFormat(index, "italic")}
-                    className="p-1.5 rounded hover:bg-gray-200 text-gray-700 transition-colors"
-                    title="Italic (*text*)"
-                  >
-                    <Italic className="size-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => applyFormat(index, "underline")}
-                    className="p-1.5 rounded hover:bg-gray-200 text-gray-700 transition-colors"
-                    title="Underline"
-                  >
-                    <Underline className="size-3.5" />
-                  </button>
-
-                  <div className="h-4 w-px bg-gray-300 mx-1" />
-
-                  <button
-                    type="button"
-                    onClick={() => openLinkDialog(index)}
-                    className="flex items-center gap-1 px-2 py-1 rounded text-xs bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition-colors font-medium"
-                    title="Insert inline link"
+                    onClick={() => openLinkModal(index)}
+                    className="p-1 rounded hover:bg-blue-50 text-blue-600 transition-colors"
+                    title="Add Inline Link"
                   >
                     <Link2 className="size-3.5" />
-                    Add Link
                   </button>
-
-                  <span className="text-[11px] text-gray-400 ml-auto italic hidden sm:inline">
-                    Format with toolbar or markdown [link](url)
-                  </span>
                 </div>
 
-                {/* Textarea */}
-                <textarea
-                  ref={(el) => (textareaRefs.current[index] = el)}
-                  rows={2}
-                  value={achievementText}
+                {/* Input Line */}
+                <input
+                  ref={(el) => (inputRefs.current[index] = el)}
+                  type="text"
+                  value={item}
                   onChange={(e) => updateAchievement(index, e.target.value)}
-                  placeholder="e.g., Awarded 1st Place in National Hackathon among 500+ participants"
-                  className="w-full p-2.5 text-sm bg-transparent border-0 outline-none resize-y placeholder:text-gray-400"
+                  placeholder="e.g. Awarded 1st place in National AI Hackathon out of 500+ teams"
+                  className="flex-1 text-sm bg-transparent border-0 outline-none px-1 placeholder:text-gray-400"
                 />
               </div>
 
-              {/* Inline Link Dialog for this item */}
-              {activeLinkModal && activeLinkModal.index === index && (
-                <div className="p-3 bg-blue-50/80 border border-blue-200 rounded-lg space-y-2">
+              {/* Inline Link Modal / Popover */}
+              {activeLinkIndex === index && (
+                <div className="p-2.5 bg-blue-50/70 border border-blue-200 rounded-lg space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold text-blue-900 flex items-center gap-1">
-                      <Link2 className="size-3.5" /> Insert Inline Link
+                      <Link2 className="size-3.5" /> Add Inline Link
                     </span>
                     <button
                       type="button"
-                      onClick={() => setActiveLinkModal(null)}
-                      className="text-gray-400 hover:text-gray-600"
+                      onClick={() => setActiveLinkIndex(null)}
+                      className="text-gray-400 hover:text-gray-600 p-0.5"
                     >
                       <X className="size-3.5" />
                     </button>
                   </div>
 
-                  <div className="grid sm:grid-cols-2 gap-2">
-                    <div>
-                      <label className="block text-[11px] font-medium text-gray-600 mb-0.5">
-                        Link Text
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="e.g., Certificate / Project Demo"
-                        value={activeLinkModal.text}
-                        onChange={(e) =>
-                          setActiveLinkModal({ ...activeLinkModal, text: e.target.value })
-                        }
-                        className="w-full px-2.5 py-1 text-xs bg-white rounded border border-gray-300"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-medium text-gray-600 mb-0.5">
-                        URL Link
-                      </label>
-                      <input
-                        type="url"
-                        placeholder="https://example.com"
-                        value={activeLinkModal.url}
-                        onChange={(e) =>
-                          setActiveLinkModal({ ...activeLinkModal, url: e.target.value })
-                        }
-                        className="w-full px-2.5 py-1 text-xs bg-white rounded border border-gray-300"
-                      />
-                    </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      placeholder="Display text (e.g., Certificate)"
+                      value={linkText}
+                      onChange={(e) => setLinkText(e.target.value)}
+                      className="w-full px-2 py-1 text-xs bg-white rounded border border-gray-300 outline-none"
+                    />
+                    <input
+                      type="url"
+                      placeholder="https://..."
+                      value={linkUrl}
+                      onChange={(e) => setLinkUrl(e.target.value)}
+                      className="w-full px-2 py-1 text-xs bg-white rounded border border-gray-300 outline-none"
+                    />
                   </div>
 
-                  <div className="flex justify-end gap-2 pt-1">
+                  <div className="flex justify-end gap-1.5 pt-0.5">
                     <button
                       type="button"
-                      onClick={() => setActiveLinkModal(null)}
-                      className="px-2.5 py-1 text-xs text-gray-600 hover:text-gray-800"
+                      onClick={() => setActiveLinkIndex(null)}
+                      className="px-2 py-0.5 text-xs text-gray-600 hover:text-gray-800"
                     >
                       Cancel
                     </button>
                     <button
                       type="button"
-                      onClick={insertLink}
-                      className="px-3 py-1 text-xs bg-blue-600 text-white rounded hover:bg-blue-700 font-medium"
+                      onClick={() => confirmLink(index)}
+                      className="px-2.5 py-0.5 text-xs bg-blue-600 text-white rounded hover:bg-blue-700 font-medium cursor-pointer"
                     >
                       Insert Link
                     </button>
-                  </div>
-                </div>
-              )}
-
-              {/* Live Preview if text has formatting or links */}
-              {achievementText && (achievementText.includes("[") || achievementText.includes("*") || achievementText.includes("<")) && (
-                <div className="pt-1 text-xs text-gray-600 flex items-start gap-1.5">
-                  <span className="text-[10px] font-semibold uppercase text-gray-400 shrink-0 mt-0.5">
-                    Preview:
-                  </span>
-                  <div className="flex-1 bg-gray-50 px-2 py-1 rounded text-black font-normal leading-relaxed">
-                    <FormattedText text={achievementText} />
                   </div>
                 </div>
               )}
@@ -332,13 +275,6 @@ const AchievementsForm = ({ data = [], onChange }) => {
           ))}
         </div>
       )}
-
-      {/* Tip Box */}
-      <div className="bg-blue-50 p-3 rounded-lg">
-        <p className="text-sm text-blue-800">
-          <strong>Tip:</strong> Highlight your most notable accomplishments, awards, hackathon wins, or certifications. Include inline links to certificates or publications where applicable.
-        </p>
-      </div>
     </div>
   );
 };
