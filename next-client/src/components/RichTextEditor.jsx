@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from 'react';
-import { Bold, Italic, Underline } from 'lucide-react';
+import { Bold, Italic, List, Underline } from 'lucide-react';
 
 export default function RichTextEditor({
   value = '',
@@ -11,6 +11,51 @@ export default function RichTextEditor({
   className = '',
 }) {
   const textareaRef = useRef(null);
+
+  // Toggle or add Bullet Points (• )
+  const toggleBulletList = () => {
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const currentVal = value || '';
+
+    // Find full line boundaries of selection
+    const startLineIndex = currentVal.lastIndexOf('\n', start - 1) + 1;
+    let endLineIndex = currentVal.indexOf('\n', end);
+    if (endLineIndex === -1) endLineIndex = currentVal.length;
+
+    const selectedBlock = currentVal.substring(startLineIndex, endLineIndex);
+    const lines = selectedBlock.split('\n');
+
+    // Check if all lines already start with bullet
+    const allAreBullets = lines.every((l) => l.trim().startsWith('•') || l.trim().startsWith('-'));
+
+    const transformedLines = lines.map((line) => {
+      if (allAreBullets) {
+        // Remove bullet
+        return line.replace(/^(\s*)(?:[•\-])\s?/, '$1');
+      } else {
+        // Add bullet
+        const trimmed = line.trim();
+        if (trimmed.startsWith('•') || trimmed.startsWith('-')) {
+          return line;
+        }
+        return `• ${line}`;
+      }
+    });
+
+    const newBlock = transformedLines.join('\n');
+    const newText =
+      currentVal.substring(0, startLineIndex) + newBlock + currentVal.substring(endLineIndex);
+
+    onChange(newText);
+    setTimeout(() => {
+      textarea.focus();
+      textarea.setSelectionRange(startLineIndex, startLineIndex + newBlock.length);
+    }, 0);
+  };
 
   const applyFormat = (type) => {
     const textarea = textareaRef.current;
@@ -85,6 +130,46 @@ export default function RichTextEditor({
   };
 
   const handleKeyDown = (e) => {
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+
+    // Handle Enter key for continuing bullet points
+    if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
+      const start = textarea.selectionStart;
+      const currentVal = value || '';
+      const lineStart = currentVal.lastIndexOf('\n', start - 1) + 1;
+      const currentLine = currentVal.substring(lineStart, start);
+
+      const bulletMatch = currentLine.match(/^(\s*)([•\-])\s*(.*)$/);
+      if (bulletMatch) {
+        e.preventDefault();
+        const indent = bulletMatch[1];
+        const content = bulletMatch[3];
+
+        if (content.trim() === '') {
+          // Empty bullet line: remove bullet on Enter (exit list)
+          const newText =
+            currentVal.substring(0, lineStart) + currentVal.substring(start);
+          onChange(newText);
+          setTimeout(() => {
+            textarea.setSelectionRange(lineStart, lineStart);
+          }, 0);
+        } else {
+          // Continue bullet on next line
+          const insertion = `\n${indent}• `;
+          const newText =
+            currentVal.substring(0, start) + insertion + currentVal.substring(start);
+          onChange(newText);
+          setTimeout(() => {
+            const nextCursor = start + insertion.length;
+            textarea.setSelectionRange(nextCursor, nextCursor);
+          }, 0);
+        }
+        return;
+      }
+    }
+
+    // Keyboard shortcuts
     if (e.ctrlKey || e.metaKey) {
       const key = e.key.toLowerCase();
       if (key === 'b') {
@@ -96,6 +181,9 @@ export default function RichTextEditor({
       } else if (key === 'u') {
         e.preventDefault();
         applyFormat('underline');
+      } else if (key === 'l' || (e.shiftKey && key === '8')) {
+        e.preventDefault();
+        toggleBulletList();
       }
     }
   };
@@ -108,7 +196,7 @@ export default function RichTextEditor({
           type="button"
           onClick={() => applyFormat('bold')}
           className="inline-flex items-center justify-center size-7 rounded hover:bg-slate-200 active:bg-slate-300 font-bold transition-colors cursor-pointer"
-          title="Bold (Ctrl+B)"
+          title="Bold"
           aria-label="Format bold"
         >
           <Bold className="size-3.5" />
@@ -118,7 +206,7 @@ export default function RichTextEditor({
           type="button"
           onClick={() => applyFormat('italic')}
           className="inline-flex items-center justify-center size-7 rounded hover:bg-slate-200 active:bg-slate-300 italic transition-colors cursor-pointer"
-          title="Italic (Ctrl+I)"
+          title="Italic"
           aria-label="Format italic"
         >
           <Italic className="size-3.5" />
@@ -128,15 +216,27 @@ export default function RichTextEditor({
           type="button"
           onClick={() => applyFormat('underline')}
           className="inline-flex items-center justify-center size-7 rounded hover:bg-slate-200 active:bg-slate-300 underline transition-colors cursor-pointer"
-          title="Underline (Ctrl+U)"
+          title="Underline"
           aria-label="Format underline"
         >
           <Underline className="size-3.5" />
         </button>
 
-        <span className="text-[11px] text-slate-400 ml-auto hidden sm:inline">
-          Highlight text or press Ctrl+B / Ctrl+I / Ctrl+U
-        </span>
+        {/* Divider */}
+        <div className="h-4 w-px bg-slate-300 mx-1" />
+
+        {/* Bullet List Button */}
+        <button
+          type="button"
+          onClick={toggleBulletList}
+          className="inline-flex items-center justify-center size-7 rounded hover:bg-slate-200 active:bg-slate-300 transition-colors cursor-pointer"
+          title="Bullet List"
+          aria-label="Toggle bullet points"
+        >
+          <List className="size-4" />
+        </button>
+
+        
       </div>
 
       {/* Textarea */}

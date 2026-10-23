@@ -62,7 +62,7 @@ const ProfessionalSummaryForm = ({ data, onChange, setResumeData }) => {
           placeholder="Write a compelling professional summary that highlights your key strengths and career objectives..."
         />
         <p className="text-xs text-gray-500 max-w-4/5 mx-auto text-center">
-          Tip: Keep it concise (3-4 sentences) and highlight key strengths. Select text and click B, I, or U to style.
+          Tip: Keep it concise (3-4 sentences) and focus on your most relevant achievements and skills.
         </p>
       </div>
     </div>
