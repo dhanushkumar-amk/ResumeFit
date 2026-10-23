@@ -180,7 +180,7 @@ const AchievementsForm = ({ data = [], onChange }) => {
                 </div>
 
                 {/* Right Textarea Container with integrated controls */}
-                <div className="flex-1 border border-gray-300 rounded-lg p-2.5 bg-white shadow-sm focus-within:ring-2 focus-within:ring-purple-300 focus-within:border-purple-400 transition-all space-y-2">
+                <div className="flex-1 border border-gray-300 rounded-lg p-2.5 bg-white shadow-sm transition-all space-y-2">
                   {/* Large Textarea so user can see full text */}
                   <textarea
                     ref={(el) => (textareaRefs.current[index] = el)}
@@ -188,7 +188,8 @@ const AchievementsForm = ({ data = [], onChange }) => {
                     value={item}
                     onChange={(e) => updateAchievement(index, e.target.value)}
                     placeholder="e.g. Won 1st place in National AI Hackathon with 500+ participants [View Credential](https://...)"
-                    className="w-full text-sm bg-transparent border-0 outline-none placeholder:text-gray-400 resize-y min-h-[50px] leading-relaxed text-gray-800"
+                    style={{ outline: 'none', boxShadow: 'none' }}
+                    className="w-full text-sm bg-transparent border-none outline-none focus:outline-none focus:ring-0 focus:border-none focus-visible:outline-none placeholder:text-gray-400 resize-y min-h-[50px] leading-relaxed text-gray-800"
                   />
 
                   {/* Inline Toolbar */}
