@@ -40,7 +40,10 @@ const ResumeBuilder = () => {
    try {
     const {data} = await api.get('/api/resumes/get/' + resumeId, {headers: { Authorization: token }})
     if(data.resume){
-      setResumeData(data.resume)
+      setResumeData({
+        ...data.resume,
+        achievements: data.resume.achievements || [],
+      })
       document.title = data.resume.title;
     }
    } catch (error) {
@@ -116,7 +119,15 @@ const saveResume = async () => {
 
     const { data } = await api.put('/api/resumes/update', formData, {headers: { Authorization: token }})
 
-    setResumeData(data.resume)
+    if (data.resume) {
+      setResumeData(prev => ({
+        ...prev,
+        ...data.resume,
+        achievements: (data.resume.achievements && Array.isArray(data.resume.achievements))
+          ? data.resume.achievements
+          : (prev.achievements || []),
+      }))
+    }
     toast.success(data.message)
   } catch (error) {
     console.error("Error saving resume:", error)

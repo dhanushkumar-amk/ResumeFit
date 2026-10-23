@@ -62,7 +62,10 @@ function ResumeBuilderContent() {
         headers: { Authorization: token },
       });
       if (data.resume) {
-        setResumeData(data.resume);
+        setResumeData({
+          ...data.resume,
+          achievements: data.resume.achievements || [],
+        });
         if (typeof document !== 'undefined') {
           document.title = data.resume.title;
         }
@@ -151,7 +154,15 @@ function ResumeBuilderContent() {
         headers: { Authorization: token },
       });
 
-      setResumeData(data.resume);
+      if (data.resume) {
+        setResumeData(prev => ({
+          ...prev,
+          ...data.resume,
+          achievements: (data.resume.achievements && Array.isArray(data.resume.achievements))
+            ? data.resume.achievements
+            : (prev.achievements || []),
+        }));
+      }
       toast.success({
         title: 'Successfully saved!',
         description: 'All recent changes have been saved to your resume.'
