@@ -44,8 +44,16 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
                     className="flex flex-wrap gap-x-5 gap-y-1 text-black font-normal"
                     style={{ fontSize: "10.5pt" }}
                 >
-                    {data.personal_info?.email && <span>{data.personal_info.email}</span>}
-                    {data.personal_info?.phone && <span>{data.personal_info.phone}</span>}
+                    {data.personal_info?.email && (
+                        <a href={`mailto:${data.personal_info.email}`} className="hover:underline text-black">
+                            {data.personal_info.email}
+                        </a>
+                    )}
+                    {data.personal_info?.phone && (
+                        <a href={`tel:${data.personal_info.phone.replace(/[^0-9+]/g, '')}`} className="hover:underline text-black">
+                            {data.personal_info.phone}
+                        </a>
+                    )}
                     {data.personal_info?.location && <span>{data.personal_info.location}</span>}
                     {data.personal_info?.linkedin && (
                         <a href={data.personal_info.linkedin.startsWith('http') ? data.personal_info.linkedin : `https://${data.personal_info.linkedin}`} target="_blank" rel="noopener noreferrer" className="break-all hover:underline text-black">
@@ -298,22 +306,25 @@ const MinimalTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
                             const name = typeof item === 'string' ? item : (item?.name || item?.title || '');
                             const link = typeof item === 'object' ? item?.link : '';
                             if (!name) return null;
+                            const fullUrl = link ? (link.startsWith('http') ? link : `https://${link}`) : null;
                             return (
-                                <div key={index} className="flex items-start gap-2">
+                                <div key={index} className="flex items-start gap-2 certificate-item" style={{ breakInside: 'avoid', pageBreakInside: 'avoid' }}>
                                     <span className="shrink-0">•</span>
                                     <div className="flex-1 leading-relaxed">
-                                        <span className="font-medium">{name}</span>
-                                        {link && (
+                                        {fullUrl ? (
                                             <a
-                                                href={link.startsWith('http') ? link : `https://${link}`}
+                                                href={fullUrl}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="ml-2 inline-flex items-center gap-0.5 text-blue-600 hover:underline font-medium"
-                                                style={{ fontSize: "9.5pt" }}
+                                                className="text-black hover:text-blue-600 font-medium hover:underline inline-flex items-center gap-1.5 flex-wrap"
                                             >
-                                                [Credential]
-                                                <ExternalLink className="size-2.5 inline" />
+                                                <span>{name}</span>
+                                                <span className="text-blue-600 font-normal text-xs inline-flex items-center gap-0.5 hover:underline">
+                                                    Credential <ExternalLink className="size-2.5 inline" />
+                                                </span>
                                             </a>
+                                        ) : (
+                                            <span className="font-medium">{name}</span>
                                         )}
                                     </div>
                                 </div>
