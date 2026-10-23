@@ -16,6 +16,8 @@ import {
   FileText,
   FolderIcon,
   GraduationCap,
+  Heart,
+  Languages,
   Loader2,
   Share2Icon,
   Sparkles,
@@ -32,6 +34,8 @@ import ProjectForm from '../../../../components/ProjectForm';
 import SkillsForm from '../../../../components/SkillsForm';
 import AchievementsForm from '../../../../components/AchievementsForm';
 import CertificatesForm from '../../../../components/CertificatesForm';
+import LanguagesForm from '../../../../components/LanguagesForm';
+import HobbiesForm from '../../../../components/HobbiesForm';
 import Loader from '../../../../components/Loader';
 import { useSelector } from 'react-redux';
 import api from '../../../../configs/api';
