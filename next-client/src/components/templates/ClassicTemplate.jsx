@@ -171,19 +171,9 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
                         {data.project.map((proj, index) => (
                             <div key={index} className="border-l-2 pl-3.5" style={{ borderColor: "#d1d5db" }}>
                                 <div className="flex justify-between items-baseline mb-0.5">
-                                    <div className="flex items-center gap-2 flex-wrap">
+                                    <div className="flex items-baseline gap-1.5 flex-wrap">
                                         <h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>{proj.name}</h3>
-                                        {proj.type && <span className="text-black text-xs font-medium uppercase tracking-wider">• {proj.type}</span>}
-                                        {proj.live_link && (
-                                            <a href={proj.live_link.startsWith('http') ? proj.live_link : `https://${proj.live_link}`} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline flex items-center gap-0.5 font-medium">
-                                                <ExternalLink className="size-3" /> Live Demo
-                                            </a>
-                                        )}
-                                        {proj.code_link && (
-                                            <a href={proj.code_link.startsWith('http') ? proj.code_link : `https://${proj.code_link}`} target="_blank" rel="noopener noreferrer" className="text-xs text-gray-700 hover:underline flex items-center gap-0.5 font-medium">
-                                                <Github className="size-3" /> Code
-                                            </a>
-                                        )}
+                                        {proj.type && <span className="text-black text-xs font-medium uppercase tracking-wider">- {proj.type}</span>}
                                     </div>
                                     {proj.date && (
                                         <span className="text-black font-normal text-right shrink-0" style={{ fontSize: "10pt" }}>
@@ -191,6 +181,20 @@ const ClassicTemplate = ({ data, accentColor = "#000000" }) => {
                                         </span>
                                     )}
                                 </div>
+                                {(proj.live_link || proj.code_link) && (
+                                    <div className="flex items-center gap-3 mb-1 text-xs">
+                                        {proj.live_link && (
+                                            <a href={proj.live_link.startsWith('http') ? proj.live_link : `https://${proj.live_link}`} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline flex items-center gap-1 font-medium">
+                                                <ExternalLink className="size-3" /> Live Demo
+                                            </a>
+                                        )}
+                                        {proj.code_link && (
+                                            <a href={proj.code_link.startsWith('http') ? proj.code_link : `https://${proj.code_link}`} target="_blank" rel="noopener noreferrer" className="text-gray-700 hover:underline flex items-center gap-1 font-medium">
+                                                <Github className="size-3" /> Code
+                                            </a>
+                                        )}
+                                    </div>
+                                )}
                                 {proj.description && (
                                     <div 
                                         className="text-black leading-relaxed"
