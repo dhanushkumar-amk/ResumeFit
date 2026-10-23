@@ -462,8 +462,52 @@ Generate structured JSON matching this exact schema:
 };
 
 
-// Controller for comprehensive ATS Scoring & Analysis
+// Controller for comprehensive ATS Scoring & Analysis with Tavily Live Web Intelligence
 // POST: /api/ai/ats-score
+
+// Helper: Query Tavily Search API for real-time market recruiting keywords and ATS requirements
+const searchTavilyJobMarketData = async (targetRole) => {
+    const apiKey = process.env.TAVILY_API_KEY || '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';
+    if (!apiKey) return null;
+
+    try {
+        const query = `${targetRole.trim()} job description skills keywords ATS requirements`;
+        console.log(`[Tavily Search] Querying live web for: "${query}"`);
+
+        const res = await fetch('https://api.tavily.com/search', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                api_key: apiKey,
+                query: query,
+                search_depth: 'basic',
+                include_answer: true,
+                max_results: 4
+            })
+        });
+
+        if (!res.ok) {
+            console.warn(`[Tavily Search] API returned status: ${res.status}`);
+            return null;
+        }
+
+        const data = await res.json();
+        console.log(`[Tavily Search] Found ${data.results?.length || 0} live market results`);
+        return {
+            query,
+            answer: data.answer || '',
+            results: (data.results || []).map(r => ({
+                title: r.title,
+                url: r.url,
+                snippet: r.content
+            }))
+        };
+    } catch (err) {
+        console.error('[Tavily Search] API error:', err.message);
+        return null;
+    }
+};
+
 export const calculateAtsScore = async (req, res) => {
     try {
         const { resumeText, jobTitle, jobDescription } = req.body;
@@ -475,22 +519,37 @@ export const calculateAtsScore = async (req, res) => {
         const targetTitle = (jobTitle && jobTitle.trim()) || "Software Professional";
         const targetJD = (jobDescription && jobDescription.trim()) || "";
 
+        // Query live web intelligence via Tavily API
+        const tavilyMarketData = await searchTavilyJobMarketData(targetTitle);
+
+        let tavilyContext = "";
+        if (tavilyMarketData && (tavilyMarketData.answer || (tavilyMarketData.results && tavilyMarketData.results.length > 0))) {
+            tavilyContext = `
+REAL-TIME MARKET RECRUITING INTELLIGENCE (FROM TAVILY LIVE SEARCH API):
+${tavilyMarketData.answer ? `Market Synthesis:\n${tavilyMarketData.answer}\n` : ''}
+Current Live Job Postings & ATS Keywords Snippets:
+${tavilyMarketData.results.map((r, i) => `[${i + 1}] ${r.title}: ${r.snippet}`).join('\n\n')}
+`;
+        }
+
         const systemPrompt = `You are a Principal Technical Recruiter and Chief Architect of enterprise Applicant Tracking Systems (ATS) used by Fortune 500 tech companies (such as Greenhouse, Workday, Lever, and Taleo).
 
-Your task is to analyze the candidate's resume text against real-world ATS filtering algorithms, keyword taxonomy engines, and technical recruiting benchmarks.
+You have access to REAL-TIME LIVE MARKET DATA retrieved via the Tavily Search API for the target role: "${targetTitle}".
 
-EVALUATION RULES (Realistic ATS Scoring Standards):
+Your task is to analyze the candidate's resume text against real-world ATS filtering algorithms, keyword taxonomy engines, and real-time live market expectations.
+
+EVALUATION RULES (Realistic Enterprise ATS Standards):
 1. Keyword Relevance & Frequency (Weight: 30%):
-   - Match specific technical hard skills, frameworks, tooling, and methodologies relevant to "${targetTitle}".
+   - Match specific technical hard skills, frameworks, tooling, and methodologies against both the live Tavily web search results and target requirements.
    - Check if keywords are naturally integrated into contextual bullet points rather than isolated keyword stuffing.
 2. Quantifiable Impact & Metrics (Weight: 25%):
    - Check for measurable outcomes (% improvements, revenue, latency reduction, user scale, efficiency metrics).
-   - ATS parsers favor statements with formula: Action Verb + Context + Measurable Result.
+   - ATS parsers favor statements with formula: Action Verb + Context + Measurable Result (Google's X-Y-Z formula).
 3. Structural ATS Parseability (Weight: 20%):
    - Standard section hierarchy (Summary, Skills, Experience, Education, Projects).
    - Clear job titles, date ranges, and institutional credentials.
 4. Content Depth & Recency (Weight: 15%):
-   - Relevance of recent experiences and technical stack depth.
+   - Relevance of recent experiences and modern technical stack depth.
 5. Tone, Conciseness & Action Verbs (Weight: 10%):
    - Strong active verbs (Engineered, Architected, Spearheaded, Optimized) vs weak passive phrasing (Helped with, Handled, Worked on).
 
@@ -499,7 +558,7 @@ Respond STRICTLY with valid JSON (no markdown formatting, no code fences):
 {
   "overallScore": 82,
   "verdict": "Interview Ready",
-  "summary": "2-3 sentences providing an executive summary of how this resume performs in enterprise ATS scanners.",
+  "summary": "2-3 sentences providing an executive summary of how this resume performs in enterprise ATS scanners using live web benchmarks.",
   "breakdown": [
     { "category": "Keyword & Skill Match", "score": 85, "max": 100, "status": "Strong", "detail": "Specific observation on technical keyword density." },
     { "category": "Quantifiable Impact & Metrics", "score": 75, "max": 100, "status": "Good", "detail": "Observation on metrics, % gains, and scale." },
@@ -509,13 +568,14 @@ Respond STRICTLY with valid JSON (no markdown formatting, no code fences):
   ],
   "topMatchingKeywords": ["React.js", "Node.js", "Docker", "REST APIs", "Git"],
   "missingKeywords": ["AWS", "Microservices", "CI/CD", "Redis", "Unit Testing"],
+  "liveMarketKeywordsRetrieved": ["Kubernetes", "TypeScript", "GraphQL", "Next.js", "PostgreSQL"],
   "strengths": [
     "Strong technical stack clearly organized with modern frontend and backend tools.",
     "Good use of action verbs at the beginning of each experience bullet point."
   ],
   "criticalImprovements": [
     "Add more quantifiable business metrics (e.g., latency reduction by X%, conversion uplift, traffic volume).",
-    "Incorporate cloud deployment and testing frameworks to pass senior screening filters."
+    "Incorporate live industry keywords highlighted by real-time recruiting trends."
   ],
   "sectionRecommendations": {
     "summary": "Brief feedback on summary section.",
@@ -526,14 +586,15 @@ Respond STRICTLY with valid JSON (no markdown formatting, no code fences):
 }`;
 
         const userPrompt = `Candidate Target Role: ${targetTitle}
-${targetJD ? `Target Job Description to Match:\n${targetJD}\n` : ''}
+${targetJD ? `Target Job Description Provided by User:\n${targetJD}\n` : ''}
+${tavilyContext ? `${tavilyContext}\n` : ''}
 
 Candidate Resume Text:
 """
 ${resumeText.substring(0, 15000)}
 """
 
-Perform a thorough, realistic ATS audit and return the structured JSON evaluation.`;
+Perform a thorough, realistic ATS audit grounded in live market intelligence from Tavily and return the structured JSON evaluation.`;
 
         const response = await ai.chat.completions.create({
             model: process.env.OPENAI_MODEL || "gemini-2.5-flash",
@@ -558,8 +619,21 @@ Perform a thorough, realistic ATS audit and return the structured JSON evaluatio
             else throw new Error("Could not parse ATS evaluation result");
         }
 
+        // Attach Tavily search intelligence metadata for frontend transparency
+        if (tavilyMarketData) {
+            parsed.tavily = {
+                enabled: true,
+                query: tavilyMarketData.query,
+                summary: tavilyMarketData.answer,
+                sources: (tavilyMarketData.results || []).map(r => ({
+                    title: r.title,
+                    url: r.url
+                }))
+            };
+        }
+
         return res.status(200).json({
-            message: "ATS score calculated successfully",
+            message: "ATS score calculated successfully with Tavily Live Search",
             data: parsed
         });
     } catch (error) {
