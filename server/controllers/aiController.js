@@ -460,3 +460,112 @@ Generate structured JSON matching this exact schema:
         });
     }
 };
+
+
+// Controller for comprehensive ATS Scoring & Analysis
+// POST: /api/ai/ats-score
+export const calculateAtsScore = async (req, res) => {
+    try {
+        const { resumeText, jobTitle, jobDescription } = req.body;
+
+        if (!resumeText || !resumeText.trim()) {
+            return res.status(400).json({ message: "Resume content is required for ATS scoring" });
+        }
+
+        const targetTitle = (jobTitle && jobTitle.trim()) || "Software Professional";
+        const targetJD = (jobDescription && jobDescription.trim()) || "";
+
+        const systemPrompt = `You are a Principal Technical Recruiter and Chief Architect of enterprise Applicant Tracking Systems (ATS) used by Fortune 500 tech companies (such as Greenhouse, Workday, Lever, and Taleo).
+
+Your task is to analyze the candidate's resume text against real-world ATS filtering algorithms, keyword taxonomy engines, and technical recruiting benchmarks.
+
+EVALUATION RULES (Realistic ATS Scoring Standards):
+1. Keyword Relevance & Frequency (Weight: 30%):
+   - Match specific technical hard skills, frameworks, tooling, and methodologies relevant to "${targetTitle}".
+   - Check if keywords are naturally integrated into contextual bullet points rather than isolated keyword stuffing.
+2. Quantifiable Impact & Metrics (Weight: 25%):
+   - Check for measurable outcomes (% improvements, revenue, latency reduction, user scale, efficiency metrics).
+   - ATS parsers favor statements with formula: Action Verb + Context + Measurable Result.
+3. Structural ATS Parseability (Weight: 20%):
+   - Standard section hierarchy (Summary, Skills, Experience, Education, Projects).
+   - Clear job titles, date ranges, and institutional credentials.
+4. Content Depth & Recency (Weight: 15%):
+   - Relevance of recent experiences and technical stack depth.
+5. Tone, Conciseness & Action Verbs (Weight: 10%):
+   - Strong active verbs (Engineered, Architected, Spearheaded, Optimized) vs weak passive phrasing (Helped with, Handled, Worked on).
+
+OUTPUT FORMAT:
+Respond STRICTLY with valid JSON (no markdown formatting, no code fences):
+{
+  "overallScore": 82,
+  "verdict": "Interview Ready",
+  "summary": "2-3 sentences providing an executive summary of how this resume performs in enterprise ATS scanners.",
+  "breakdown": [
+    { "category": "Keyword & Skill Match", "score": 85, "max": 100, "status": "Strong", "detail": "Specific observation on technical keyword density." },
+    { "category": "Quantifiable Impact & Metrics", "score": 75, "max": 100, "status": "Good", "detail": "Observation on metrics, % gains, and scale." },
+    { "category": "ATS Structural Formatting", "score": 90, "max": 100, "status": "Excellent", "detail": "Evaluation of section clarity and readability." },
+    { "category": "Experience & Tech Depth", "score": 80, "max": 100, "status": "Good", "detail": "Depth of tools, frameworks, and responsibilities." },
+    { "category": "Action Verb & Impact Formula", "score": 85, "max": 100, "status": "Strong", "detail": "Use of strong verbs and concise bullet structure." }
+  ],
+  "topMatchingKeywords": ["React.js", "Node.js", "Docker", "REST APIs", "Git"],
+  "missingKeywords": ["AWS", "Microservices", "CI/CD", "Redis", "Unit Testing"],
+  "strengths": [
+    "Strong technical stack clearly organized with modern frontend and backend tools.",
+    "Good use of action verbs at the beginning of each experience bullet point."
+  ],
+  "criticalImprovements": [
+    "Add more quantifiable business metrics (e.g., latency reduction by X%, conversion uplift, traffic volume).",
+    "Incorporate cloud deployment and testing frameworks to pass senior screening filters."
+  ],
+  "sectionRecommendations": {
+    "summary": "Brief feedback on summary section.",
+    "experience": "Actionable advice for work experience bullets.",
+    "skills": "Advice for skill categorization.",
+    "projects": "Advice on project descriptions and metrics."
+  }
+}`;
+
+        const userPrompt = `Candidate Target Role: ${targetTitle}
+${targetJD ? `Target Job Description to Match:\n${targetJD}\n` : ''}
+
+Candidate Resume Text:
+"""
+${resumeText.substring(0, 15000)}
+"""
+
+Perform a thorough, realistic ATS audit and return the structured JSON evaluation.`;
+
+        const response = await ai.chat.completions.create({
+            model: process.env.OPENAI_MODEL || "gemini-2.5-flash",
+            messages: [
+                { role: "system", content: systemPrompt },
+                { role: "user", content: userPrompt }
+            ],
+            response_format: { type: "json_object" }
+        });
+
+        const rawContent = response.choices[0]?.message?.content || "{}";
+        let parsed;
+        try {
+            let clean = rawContent.trim();
+            if (clean.startsWith('```')) {
+                clean = clean.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+            }
+            parsed = JSON.parse(clean);
+        } catch (e) {
+            const match = rawContent.match(/\{[\s\S]*\}/);
+            if (match) parsed = JSON.parse(match[0]);
+            else throw new Error("Could not parse ATS evaluation result");
+        }
+
+        return res.status(200).json({
+            message: "ATS score calculated successfully",
+            data: parsed
+        });
+    } catch (error) {
+        console.error("ATS Score calculation error:", error);
+        return res.status(500).json({
+            message: error.message || "Failed to calculate ATS score"
+        });
+    }
+};
