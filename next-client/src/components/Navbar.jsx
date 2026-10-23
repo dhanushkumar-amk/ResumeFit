@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { logout } from '../store/authSlice';
-import { Sparkles, Menu, X, Coins, User, LogOut } from 'lucide-react';
+import { Sparkles, Menu, X, Coins, User, LogOut, CheckCircle2, LayoutDashboard } from 'lucide-react';
 
 const Navbar = () => {
   const { user } = useSelector((state) => state.auth);
@@ -36,26 +36,50 @@ const Navbar = () => {
 
   const userInitial = user?.name ? user.name.charAt(0).toUpperCase() : 'U';
   const isHomePage = pathname === '/';
+  const isAtsPage = pathname === '/ats-score';
 
   // =========================================================================
   // 1. AUTHENTICATED USER NAVBAR (Matches exact Home UI dimensions & styling)
-  // Clean: Credits (icon + number), "Go to Premium", and Avatar with Dropdown
+  // Clean: Credits, ATS Checker, "Go to Premium", and Avatar with Dropdown
   // =========================================================================
   if (user) {
     return (
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 print:hidden no-print">
         <nav className="flex items-center justify-between w-full py-4 px-6 md:px-16 lg:px-24 xl:px-40 text-sm">
-          {/* Logo (Identical size & padding to Home) */}
-          <Link href="/app" className="flex items-center gap-2 shrink-0">
-            <img src="/logo.svg" alt="ResumeFit" className="h-11 w-auto" />
-          </Link>
+          {/* Logo & Navigation Links */}
+          <div className="flex items-center gap-6">
+            <Link href="/app" className="flex items-center gap-2 shrink-0">
+              <img src="/logo.svg" alt="ResumeFit" className="h-11 w-auto" />
+            </Link>
+
+            <div className="hidden md:flex items-center gap-4 text-xs font-medium text-slate-600">
+              <Link
+                href="/app"
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-colors ${
+                  pathname === '/app' ? 'bg-slate-100 text-slate-900 font-semibold' : 'hover:text-slate-900 hover:bg-slate-50'
+                }`}
+              >
+                <LayoutDashboard size={13} />
+                <span>Dashboard</span>
+              </Link>
+              <Link
+                href="/ats-score"
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-colors ${
+                  isAtsPage ? 'bg-green-50 text-green-700 font-semibold border border-green-200' : 'hover:text-green-600 hover:bg-green-50/50'
+                }`}
+              >
+                <CheckCircle2 size={13} className="text-green-600" />
+                <span>ATS Checker</span>
+              </Link>
+            </div>
+          </div>
 
           {/* Right Action Items: Credits, Go to Premium, Avatar Dropdown */}
           <div className="flex items-center gap-3 md:gap-4">
             {/* Credits Icon with Number */}
             <div
               className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800"
-              title="2 Credits remaining"
+              title="Credits remaining"
             >
               <Coins size={14} className="text-amber-500 shrink-0" />
               <span>{user.credits !== undefined ? user.credits : 2}</span>
@@ -98,6 +122,22 @@ const Navbar = () => {
                   {/* Dropdown Options */}
                   <div className="py-1">
                     <Link
+                      href="/app"
+                      onClick={() => setProfileDropdownOpen(false)}
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-green-600 transition"
+                    >
+                      <LayoutDashboard size={14} className="text-slate-400" />
+                      <span>Dashboard</span>
+                    </Link>
+                    <Link
+                      href="/ats-score"
+                      onClick={() => setProfileDropdownOpen(false)}
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-green-600 transition"
+                    >
+                      <CheckCircle2 size={14} className="text-green-600" />
+                      <span>ATS Score Checker</span>
+                    </Link>
+                    <Link
                       href="/app/profile"
                       onClick={() => setProfileDropdownOpen(false)}
                       className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-green-600 transition"
@@ -128,7 +168,7 @@ const Navbar = () => {
 
   // =========================================================================
   // 2. PUBLIC MARKETING NAVBAR (Non-logged in visitors)
-  // Exact UI from user screenshot: Home, Features, Testimonials, Pricing, Contact, Login, Get started
+  // Exact UI from user screenshot: Home, Features, ATS Checker, Testimonials, Pricing, Contact, Login, Get started
   // =========================================================================
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
@@ -139,7 +179,7 @@ const Navbar = () => {
         </Link>
 
         {/* Center Marketing Links */}
-        <div className="hidden md:flex items-center gap-8 transition duration-300 font-medium text-slate-700 text-sm">
+        <div className="hidden md:flex items-center gap-7 transition duration-300 font-medium text-slate-700 text-sm">
           <Link
             href={isHomePage ? '#' : '/'}
             className="hover:text-green-600 transition"
@@ -153,6 +193,14 @@ const Navbar = () => {
           >
             Features
           </a>
+
+          <Link
+            href="/ats-score"
+            className={'hover:text-green-600 transition flex items-center gap-1 ' + (isAtsPage ? 'text-green-600 font-semibold' : '')}
+          >
+            <span>ATS Checker</span>
+            <span className="px-1.5 py-0.5 text-[10px] uppercase font-bold tracking-wider bg-green-100 text-green-700 rounded-full">New</span>
+          </Link>
 
           <a
             href={isHomePage ? '#testimonials' : '/#testimonials'}
@@ -207,6 +255,10 @@ const Navbar = () => {
         <div className="md:hidden border-t border-slate-100 bg-white px-6 py-4 flex flex-col gap-3 text-sm font-medium">
           <Link href="/" onClick={() => setMenuOpen(false)} className="text-slate-800 hover:text-green-600">Home</Link>
           <a href="/#features" onClick={() => setMenuOpen(false)} className="text-slate-800 hover:text-green-600">Features</a>
+          <Link href="/ats-score" onClick={() => setMenuOpen(false)} className="text-slate-800 hover:text-green-600 flex items-center justify-between">
+            <span>ATS Checker</span>
+            <span className="px-1.5 py-0.5 text-[10px] uppercase font-bold tracking-wider bg-green-100 text-green-700 rounded-full">New</span>
+          </Link>
           <a href="/#testimonials" onClick={() => setMenuOpen(false)} className="text-slate-800 hover:text-green-600">Testimonials</a>
           <a href={isHomePage ? '#pricing' : '/pricing'} onClick={() => setMenuOpen(false)} className="text-slate-800 hover:text-green-600">Pricing</a>
           <Link href="/contact" onClick={() => setMenuOpen(false)} className="text-slate-800 hover:text-green-600">Contact</Link>

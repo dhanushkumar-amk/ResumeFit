@@ -20,7 +20,6 @@ import {
   ChevronRight,
   LoaderCircleIcon
 } from 'lucide-react';
-import pdfToText from 'react-pdftotext';
 import api from '../../configs/api';
 import toast from 'react-hot-toast';
 
@@ -44,10 +43,13 @@ export default function AtsScorePage() {
     }
     setFile(selectedFile);
     try {
+      const pdfToTextModule = await import('react-pdftotext');
+      const pdfToText = pdfToTextModule.default || pdfToTextModule;
       const text = await pdfToText(selectedFile);
       setResumeText(text);
       toast.success('Resume parsed successfully!');
     } catch (err) {
+      console.error('PDF extract error:', err);
       toast.error('Could not extract text from PDF. You can also paste text directly.');
     }
   };
@@ -61,7 +63,9 @@ export default function AtsScorePage() {
       return;
     }
 
-    if (!token) {
+    const authToken = token || (typeof window !== 'undefined' ? localStorage.getItem('token') : null);
+
+    if (!authToken) {
       toast.error('Please login to analyze your resume');
       router.push('/app?state=login');
       return;
@@ -78,7 +82,7 @@ export default function AtsScorePage() {
           jobTitle: jobTitle.trim(),
           jobDescription: jobDescription.trim()
         },
-        { headers: { Authorization: token } }
+        { headers: { Authorization: authToken } }
       );
 
       setAtsResult(data.data);
