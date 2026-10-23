@@ -28,8 +28,8 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
 
     const partitionData = () => {
       // Standard A4 at 96 DPI: 794px width x 1123px height
-      // With 0.6in (58px) top and bottom margins, usable height is ~960px.
-      const USABLE_PAGE_HEIGHT = 940;
+      // Inside 0.5in top/bottom margins, available printable height is ~1010px.
+      const USABLE_PAGE_HEIGHT = 1010;
 
       if (!measureRef.current) {
         setPages([data]);
@@ -39,57 +39,48 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
       const container = measureRef.current;
       const totalMeasuredHeight = container.offsetHeight || 0;
 
-      // If total content fits on 1 page with margins, no split needed
       if (totalMeasuredHeight <= USABLE_PAGE_HEIGHT) {
         setPages([data]);
         return;
       }
 
-      // Measure sections from the hidden container
       const headerEl = container.querySelector('header');
-      const headerHeight = headerEl ? (headerEl.offsetHeight + 24) : 150;
+      const headerHeight = headerEl ? (headerEl.offsetHeight + 14) : 120;
 
       const summaryEl = container.querySelector('.resume-summary');
-      const summaryHeight = summaryEl ? (summaryEl.offsetHeight + 18) : (data.professional_summary ? 90 : 0);
+      const summaryHeight = summaryEl ? summaryEl.offsetHeight : (data.professional_summary ? 65 : 0);
 
-      // Measure experience items
-      const expItems = container.querySelectorAll('.experience-item');
-      const expHeights = Array.from(expItems).map(el => (el.offsetHeight || 0) + 14);
-
-      // Measure project items
-      const projItems = container.querySelectorAll('.project-item');
-      const projHeights = Array.from(projItems).map(el => (el.offsetHeight || 0) + 14);
-
-      // Measure education items
-      const eduItems = container.querySelectorAll('.education-item');
-      const eduHeights = Array.from(eduItems).map(el => (el.offsetHeight || 0) + 12);
-
-      // Measure skills section
       const skillsEl = container.querySelector('.skill-group');
-      const skillsHeight = skillsEl ? (skillsEl.offsetHeight + 35) : (data.skills?.length ? 90 : 0);
+      const skillsHeight = skillsEl ? skillsEl.offsetHeight : (data.skills?.length ? 65 : 0);
 
-      // Measure achievements items
+      const expItems = container.querySelectorAll('.experience-item');
+      const expHeights = Array.from(expItems).map(el => el.offsetHeight || 95);
+
+      const projItems = container.querySelectorAll('.project-item');
+      const projHeights = Array.from(projItems).map(el => el.offsetHeight || 190);
+
+      const eduItems = container.querySelectorAll('.education-item');
+      const eduHeights = Array.from(eduItems).map(el => el.offsetHeight || 50);
+
       const achItems = container.querySelectorAll('.achievement-item');
-      const achHeights = Array.from(achItems).map(el => (el.offsetHeight || 0) + 8);
+      const achHeights = Array.from(achItems).map(el => el.offsetHeight || 24);
 
-      // Measure certificates items
       const certItems = container.querySelectorAll('.certificate-item');
-      const certHeights = Array.from(certItems).map(el => (el.offsetHeight || 0) + 8);
+      const certHeights = Array.from(certItems).map(el => el.offsetHeight || 22);
 
-      // Measure languages & hobbies
       const langEl = container.querySelector('.resume-languages');
-      const langHeight = langEl ? (langEl.offsetHeight + 30) : (data.languages?.length ? 45 : 0);
+      const langHeight = langEl ? langEl.offsetHeight : (data.languages?.length ? 30 : 0);
 
       const hobbyEl = container.querySelector('.resume-hobbies');
-      const hobbyHeight = hobbyEl ? (hobbyEl.offsetHeight + 30) : (data.hobbies?.length ? 45 : 0);
+      const hobbyHeight = hobbyEl ? hobbyEl.offsetHeight : (data.hobbies?.length ? 30 : 0);
 
       const createEmptyPage = (personalInfo) => ({
         personal_info: personalInfo,
         professional_summary: '',
+        skills: [],
         experience: [],
         project: [],
         education: [],
-        skills: [],
         achievements: [],
         certificates: [],
         languages: [],
@@ -111,89 +102,146 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
         currentHeight += summaryHeight;
       }
 
-      // 2. Experience
+      // 2. Technical / Core Skills (Placed high on Page 1)
+      if (data.skills && data.skills.length > 0) {
+        const extraHeading = 24;
+        if (currentHeight + skillsHeight + extraHeading > USABLE_PAGE_HEIGHT && currentHeight > 100) {
+          pagesList.push(currentPage);
+          currentPage = createEmptyPage(data.personal_info);
+          currentHeight = 0;
+        }
+        currentPage.skills = data.skills;
+        currentHeight += skillsHeight + extraHeading;
+      }
+
+      // 3. Experience & Internships
       if (data.experience && data.experience.length > 0) {
         for (let i = 0; i < data.experience.length; i++) {
-          const h = expHeights[i] || 110;
-          const extraHeading = currentPage.experience.length === 0 ? 35 : 0;
+          const h = expHeights[i] || 95;
+          const extraHeading = currentPage.experience.length === 0 ? 24 : 8;
           if (currentHeight + h + extraHeading > USABLE_PAGE_HEIGHT && currentHeight > 100) {
             pagesList.push(currentPage);
             currentPage = createEmptyPage(data.personal_info);
             currentHeight = 0;
           }
           currentPage.experience.push(data.experience[i]);
-          currentHeight += h + (currentPage.experience.length === 1 ? 35 : 0);
+          currentHeight += h + extraHeading;
         }
       }
 
-      // 3. Projects
+      // 4. Projects
       if (data.project && data.project.length > 0) {
         for (let i = 0; i < data.project.length; i++) {
-          const h = projHeights[i] || 140;
-          const extraHeading = currentPage.project.length === 0 ? 35 : 0;
-          if (currentHeight + h + extraHeading > USABLE_PAGE_HEIGHT && currentHeight > 100) {
+          const proj = data.project[i];
+          const rawLines = proj.description ? proj.description.split('\n') : [];
+          const lines = rawLines.filter(l => l.trim() !== '');
+
+          const headerH = (proj.live_link || proj.code_link) ? 44 : 28;
+          const lineHeights = lines.map(line => Math.max(18, Math.ceil(line.length / 80) * 15));
+          const totalBulletsH = lineHeights.reduce((a, b) => a + b, 0);
+          const measuredH = projHeights[i] || (headerH + totalBulletsH + 8);
+          const totalProjH = Math.max(measuredH, headerH + totalBulletsH + 8);
+
+          const extraHeading = currentPage.project.length === 0 ? 24 : 8;
+          const spaceAvailable = USABLE_PAGE_HEIGHT - currentHeight - extraHeading;
+
+          if (totalProjH <= spaceAvailable) {
+            currentPage.project.push(proj);
+            currentHeight += totalProjH + extraHeading;
+            continue;
+          }
+
+          const minRequiredSpace = headerH + (lineHeights[0] || 18);
+          if (spaceAvailable >= minRequiredSpace && lines.length > 1) {
+            let usedSpace = headerH;
+            let page1Lines = [];
+            let page2Lines = [];
+
+            for (let j = 0; j < lines.length; j++) {
+              const lh = lineHeights[j];
+              if (usedSpace + lh <= spaceAvailable) {
+                page1Lines.push(lines[j]);
+                usedSpace += lh;
+              } else {
+                page2Lines.push(lines[j]);
+              }
+            }
+
+            if (page1Lines.length > 0 && page2Lines.length > 0) {
+              currentPage.project.push({
+                ...proj,
+                description: page1Lines.join('\n')
+              });
+              currentHeight += usedSpace + extraHeading;
+
+              pagesList.push(currentPage);
+              currentPage = createEmptyPage(data.personal_info);
+              currentHeight = 0;
+
+              const part2Height = page2Lines.reduce((acc, l) => acc + Math.max(18, Math.ceil(l.length / 80) * 15), 0) + 8;
+              currentPage.project.push({
+                ...proj,
+                isContinued: true,
+                description: page2Lines.join('\n')
+              });
+              currentHeight += part2Height;
+              continue;
+            }
+          }
+
+          if (currentHeight > 100) {
             pagesList.push(currentPage);
             currentPage = createEmptyPage(data.personal_info);
             currentHeight = 0;
           }
-          currentPage.project.push(data.project[i]);
-          currentHeight += h + (currentPage.project.length === 1 ? 35 : 0);
+
+          currentPage.project.push(proj);
+          currentHeight += totalProjH + 24;
         }
       }
 
-      // 4. Education
+      // 5. Education
       if (data.education && data.education.length > 0) {
         for (let i = 0; i < data.education.length; i++) {
-          const h = eduHeights[i] || 75;
-          const extraHeading = currentPage.education.length === 0 ? 35 : 0;
+          const h = eduHeights[i] || 50;
+          const extraHeading = currentPage.education.length === 0 ? 24 : 8;
           if (currentHeight + h + extraHeading > USABLE_PAGE_HEIGHT && currentHeight > 100) {
             pagesList.push(currentPage);
             currentPage = createEmptyPage(data.personal_info);
             currentHeight = 0;
           }
           currentPage.education.push(data.education[i]);
-          currentHeight += h + (currentPage.education.length === 1 ? 35 : 0);
+          currentHeight += h + extraHeading;
         }
-      }
-
-      // 5. Skills
-      if (data.skills && data.skills.length > 0) {
-        if (currentHeight + skillsHeight > USABLE_PAGE_HEIGHT && currentHeight > 100) {
-          pagesList.push(currentPage);
-          currentPage = createEmptyPage(data.personal_info);
-          currentHeight = 0;
-        }
-        currentPage.skills = data.skills;
-        currentHeight += skillsHeight;
       }
 
       // 6. Achievements
       if (data.achievements && data.achievements.length > 0) {
         for (let i = 0; i < data.achievements.length; i++) {
-          const h = achHeights[i] || 40;
-          const extraHeading = currentPage.achievements.length === 0 ? 35 : 0;
+          const h = achHeights[i] || 24;
+          const extraHeading = currentPage.achievements.length === 0 ? 24 : 6;
           if (currentHeight + h + extraHeading > USABLE_PAGE_HEIGHT && currentHeight > 100) {
             pagesList.push(currentPage);
             currentPage = createEmptyPage(data.personal_info);
             currentHeight = 0;
           }
           currentPage.achievements.push(data.achievements[i]);
-          currentHeight += h + (currentPage.achievements.length === 1 ? 35 : 0);
+          currentHeight += h + extraHeading;
         }
       }
 
       // 7. Certificates
       if (data.certificates && data.certificates.length > 0) {
         for (let i = 0; i < data.certificates.length; i++) {
-          const h = certHeights[i] || 40;
-          const extraHeading = currentPage.certificates.length === 0 ? 35 : 0;
+          const h = certHeights[i] || 22;
+          const extraHeading = currentPage.certificates.length === 0 ? 24 : 6;
           if (currentHeight + h + extraHeading > USABLE_PAGE_HEIGHT && currentHeight > 100) {
             pagesList.push(currentPage);
             currentPage = createEmptyPage(data.personal_info);
             currentHeight = 0;
           }
           currentPage.certificates.push(data.certificates[i]);
-          currentHeight += h + (currentPage.certificates.length === 1 ? 35 : 0);
+          currentHeight += h + extraHeading;
         }
       }
 
@@ -220,9 +268,24 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
       }
 
       pagesList.push(currentPage);
+
+      // STRICT 2-PAGE CAP: Never spill onto Page 3
+      if (pagesList.length > 2) {
+        const p2 = pagesList[1];
+        for (let k = 2; k < pagesList.length; k++) {
+          const pOverflow = pagesList[k];
+          p2.education = [...p2.education, ...pOverflow.education];
+          p2.skills = p2.skills.length ? p2.skills : pOverflow.skills;
+          p2.achievements = [...p2.achievements, ...pOverflow.achievements];
+          p2.certificates = [...p2.certificates, ...pOverflow.certificates];
+          p2.languages = p2.languages.length ? p2.languages : pOverflow.languages;
+          p2.hobbies = p2.hobbies.length ? p2.hobbies : pOverflow.hobbies;
+        }
+        pagesList.length = 2;
+      }
+
       setPages(pagesList);
     };
-
     // Run after render to allow measuring
     const timer = setTimeout(partitionData, 50);
     return () => clearTimeout(timer);

@@ -305,7 +305,9 @@ CRITICAL ATS & QUALITY GUIDELINES:
    - Combine any provided work experience and internships into the experience list chronologically.
    - If the user supplied notes for work experience or internships, expand and elevate them into high-impact bullet points.
 6. Projects:
-   - Incorporate the user's provided projects and enrich descriptions with modern tech stacks, live links, and github links.
+   - If the user supplied specific projects (e.g. 'Spotify Clone' or custom project notes), you MUST feature those exact projects as the primary projects in the resume. Enrich their descriptions with modern tech stacks, quantifiable bullet points, live links, and github links. Do NOT replace user projects with generic projects.
+7. Education, Certifications & Achievements:
+   - If the user provided education, certifications, or achievements, incorporate them accurately and format them cleanly with dates, credentials, and institutions.
 7. Target Job Description ATS Match:
    - If a target job description is provided, seamlessly weave high-value keywords and phrases into the professional summary, skills, and experience bullets to maximize ATS parsing score.
 8. Output Format:

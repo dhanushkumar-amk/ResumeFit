@@ -28,9 +28,6 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
       // Inside 0.5in top/bottom margins, available printable height is ~1010px.
       const USABLE_PAGE_HEIGHT = 1010;
 
-      
-
-
       if (!measureRef.current) {
         setPages([data]);
         return;
@@ -50,6 +47,9 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
       const summaryEl = container.querySelector('.resume-summary');
       const summaryHeight = summaryEl ? summaryEl.offsetHeight : (data.professional_summary ? 65 : 0);
 
+      const skillsEl = container.querySelector('.skill-group');
+      const skillsHeight = skillsEl ? skillsEl.offsetHeight : (data.skills?.length ? 65 : 0);
+
       const expItems = container.querySelectorAll('.experience-item');
       const expHeights = Array.from(expItems).map(el => el.offsetHeight || 95);
 
@@ -59,9 +59,6 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
       const eduItems = container.querySelectorAll('.education-item');
       const eduHeights = Array.from(eduItems).map(el => el.offsetHeight || 50);
 
-      const skillsEl = container.querySelector('.skill-group');
-      const skillsHeight = skillsEl ? skillsEl.offsetHeight : (data.skills?.length ? 65 : 0);
-
       const achItems = container.querySelectorAll('.achievement-item');
       const achHeights = Array.from(achItems).map(el => el.offsetHeight || 24);
 
@@ -69,18 +66,18 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
       const certHeights = Array.from(certItems).map(el => el.offsetHeight || 22);
 
       const langEl = container.querySelector('.resume-languages');
-      const langHeight = langEl ? langEl.offsetHeight : (data.languages?.length ? 35 : 0);
+      const langHeight = langEl ? langEl.offsetHeight : (data.languages?.length ? 30 : 0);
 
       const hobbyEl = container.querySelector('.resume-hobbies');
-      const hobbyHeight = hobbyEl ? hobbyEl.offsetHeight : (data.hobbies?.length ? 35 : 0);
+      const hobbyHeight = hobbyEl ? hobbyEl.offsetHeight : (data.hobbies?.length ? 30 : 0);
 
       const createEmptyPage = (personalInfo) => ({
         personal_info: personalInfo,
         professional_summary: '',
+        skills: [],
         experience: [],
         project: [],
         education: [],
-        skills: [],
         achievements: [],
         certificates: [],
         languages: [],
@@ -102,7 +99,19 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
         currentHeight += summaryHeight;
       }
 
-      // 2. Experience
+      // 2. Technical / Core Skills (Placed high on Page 1)
+      if (data.skills && data.skills.length > 0) {
+        const extraHeading = 24;
+        if (currentHeight + skillsHeight + extraHeading > USABLE_PAGE_HEIGHT && currentHeight > 100) {
+          pagesList.push(currentPage);
+          currentPage = createEmptyPage(data.personal_info);
+          currentHeight = 0;
+        }
+        currentPage.skills = data.skills;
+        currentHeight += skillsHeight + extraHeading;
+      }
+
+      // 3. Experience & Internships
       if (data.experience && data.experience.length > 0) {
         for (let i = 0; i < data.experience.length; i++) {
           const h = expHeights[i] || 95;
@@ -117,7 +126,7 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
         }
       }
 
-      // 3. Projects
+      // 4. Projects
       if (data.project && data.project.length > 0) {
         for (let i = 0; i < data.project.length; i++) {
           const proj = data.project[i];
@@ -188,11 +197,11 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
         }
       }
 
-      // 4. Education
+      // 5. Education
       if (data.education && data.education.length > 0) {
         for (let i = 0; i < data.education.length; i++) {
           const h = eduHeights[i] || 50;
-          const extraHeading = currentPage.education.length === 0 ? 24 : 6;
+          const extraHeading = currentPage.education.length === 0 ? 24 : 8;
           if (currentHeight + h + extraHeading > USABLE_PAGE_HEIGHT && currentHeight > 100) {
             pagesList.push(currentPage);
             currentPage = createEmptyPage(data.personal_info);
@@ -201,18 +210,6 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
           currentPage.education.push(data.education[i]);
           currentHeight += h + extraHeading;
         }
-      }
-
-      // 5. Skills
-      if (data.skills && data.skills.length > 0) {
-        const extraHeading = 24;
-        if (currentHeight + skillsHeight + extraHeading > USABLE_PAGE_HEIGHT && currentHeight > 100) {
-          pagesList.push(currentPage);
-          currentPage = createEmptyPage(data.personal_info);
-          currentHeight = 0;
-        }
-        currentPage.skills = data.skills;
-        currentHeight += skillsHeight + extraHeading;
       }
 
       // 6. Achievements
