@@ -142,7 +142,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
                     <div className="space-y-3.5">
                         {data.experience.map((exp, index) => (
-                            <div key={index} className="border-l-2 pl-3.5 project-item" style={{ borderColor: activeColor }}>
+                            <div key={index} className="border-l-2 pl-3.5 experience-item" style={{ borderColor: activeColor }}>
                                 <div className="flex justify-between items-baseline mb-1">
                                     <div>
                                         <h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>{exp.position}</h3>
@@ -230,7 +230,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
 
                     <div className="space-y-2.5">
                         {data.education.map((edu, index) => (
-                            <div key={index} className="flex justify-between items-baseline">
+                            <div key={index} className="flex justify-between items-baseline education-item">
                                 <div>
                                     <h3 className="font-bold text-black" style={{ fontSize: "11.5pt" }}>
                                         {edu.degree} {edu.field && `in ${edu.field}`}
@@ -302,7 +302,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
                             const linkText = (typeof item === 'object' && item?.link_text) ? item.link_text : (link ? 'Credential' : '');
                             if (!title && !link) return null;
                             return (
-                                <div key={index} className="flex items-start gap-2">
+                                <div key={index} className="flex items-start gap-2 achievement-item">
                                     <span className="shrink-0">•</span>
                                     <div className="flex-1 leading-relaxed">
                                         <FormattedText text={title} />
@@ -342,7 +342,7 @@ const ClassicTemplate = ({ data, accentColor = "#000000", isFirstPage = true, pa
                             const link = typeof item === 'object' ? item?.link : '';
                             if (!name) return null;
                             return (
-                                <div key={index} className="flex items-start gap-2">
+                                <div key={index} className="flex items-start gap-2 certificate-item">
                                     <span className="shrink-0">•</span>
                                     <div className="flex-1 leading-relaxed">
                                         <span className="font-medium">{name}</span>
