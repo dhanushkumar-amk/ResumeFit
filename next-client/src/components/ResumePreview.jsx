@@ -305,7 +305,7 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
           <span>Margins: 0.6 in all sides</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="px-2.5 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold border border-blue-100">
+          <span className="font-mono-tabular px-2.5 py-0.5 rounded bg-zinc-100 text-zinc-700 font-medium border border-zinc-200">
             {pages.length} {pages.length === 1 ? 'Page' : 'Pages'}
           </span>
         </div>
@@ -354,7 +354,7 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
                   whiteSpace: 'nowrap'
                 }}
               >
-                <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+                <span className="w-2 h-2 rounded-full bg-[#15803D]"></span>
                 Page {index + 1} of {pages.length}
               </div>
 

@@ -1,17 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
 
 @import "tailwindcss";
 
 :root {
-  --bg-page: #faf9f6;
+  --bg-page: #fafafa;
   --bg-card: #ffffff;
-  --bg-raised: #f2f0eb;
-  --text-primary: #171614;
-  --text-secondary: #57534e;
-  --text-muted: #78716c;
-  --border-hairline: rgba(23, 22, 20, 0.09);
-  --accent: #15803d;
-  --accent-hover: #166534;
+  --bg-raised: #f4f4f5;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --border-hairline: #e4e4e7;
+  --accent: #16a34a;
+  --accent-hover: #15803d;
 }
 
 html {
@@ -27,7 +27,9 @@ body {
 }
 
 .font-display {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 .font-mono-tabular {
@@ -39,14 +41,17 @@ body {
   button {
     @apply cursor-pointer;
   }
+
   input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
-    @apply outline-none border border-stone-200 bg-[#FAF9F6] text-stone-900 placeholder:text-stone-400 rounded-lg transition-colors focus:bg-white focus:border-[#15803D] focus:ring-2 focus:ring-emerald-700/15;
+    @apply outline-none border border-zinc-200 bg-white text-zinc-900 placeholder:text-zinc-400 rounded-lg transition-colors focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15;
   }
+
   select {
-    @apply outline-none border border-stone-200 bg-[#FAF9F6] text-stone-900 rounded-lg transition-colors focus:bg-white focus:border-[#15803D] focus:ring-2 focus:ring-emerald-700/15;
+    @apply outline-none border border-zinc-200 bg-white text-zinc-900 rounded-lg transition-colors focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15;
   }
+
   textarea {
-    @apply outline-none border border-stone-200 bg-[#FAF9F6] text-stone-900 placeholder:text-stone-400 rounded-lg resize-y transition-colors focus:bg-white focus:border-[#15803D] focus:ring-2 focus:ring-emerald-700/15;
+    @apply outline-none border border-zinc-200 bg-white text-zinc-900 placeholder:text-zinc-400 rounded-lg resize-y transition-colors focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15;
   }
 }
 

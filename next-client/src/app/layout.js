@@ -12,7 +12,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-[#FAF9F6] text-[#171614]">
+      <body className="min-h-screen bg-[#FAFAFA] text-[#09090B]">
         <Providers>{children}</Providers>
       </body>
     </html>

@@ -43,6 +43,8 @@ function DashboardContent() {
   const isPricingInline = searchParams?.get('pricing') === 'true';
 
   const [allResumes, setAllResumes] = useState([]);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [templateFilter, setTemplateFilter] = useState('all');
   const [showCreateResume, setShowCreateResume] = useState(false);
   const [showUploadResume, setShowUploadResume] = useState(false);
   const [title, setTitle] = useState('');
@@ -254,197 +256,193 @@ function DashboardContent() {
     <div className="min-h-[calc(100vh-80px)] pb-20">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-10">
         
-        {/* Header Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        {/* Compact Workspace Header & Action Bar */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-8 mb-8 border-b border-zinc-200/80">
           <div>
-            <p className="font-mono-tabular text-xs text-stone-500 mb-2">
-              Workspace · Resumes &amp; cover letters
-            </p>
-            <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#171614] tracking-tight">
-              Create a resume
+            <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#09090B] tracking-tight">
+              Workspace
             </h1>
-            <p className="text-sm text-stone-600 mt-1.5 max-w-xl">
-              Start from a blank A4 sheet, import an existing PDF, or generate a tailored draft for a target role.
+            <p className="text-sm text-zinc-600 mt-1">
+              Manage your A4 resumes, export LaTeX source, or tailor a new draft for a role.
             </p>
           </div>
-          <Link
-            href="/app/cover-letters"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-stone-200/90 hover:bg-stone-50 text-xs font-medium text-stone-800 transition-colors self-start md:self-auto"
-          >
-            <FileText size={15} strokeWidth={1.5} className="text-stone-500" />
-            <span>My Cover Letters</span>
-            <ArrowRight size={14} strokeWidth={1.5} className="text-stone-400" />
-          </Link>
-        </div>
 
-        {/* Top 3 Creation Options */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch mb-14">
-          
-          {/* Card 1: Create Resume */}
-          <div
-            onClick={() => setShowCreateResume(true)}
-            className="group bg-white rounded-xl border border-stone-200/90 hover:border-stone-300 p-6 flex flex-col justify-between transition-colors cursor-pointer"
-          >
-            <div>
-              <div className="size-10 rounded-lg bg-[#F2F0EB] border border-stone-200/80 text-stone-700 flex items-center justify-center mb-4">
-                <PlusIcon size={18} strokeWidth={1.5} />
-              </div>
-              <h3 className="text-base font-medium text-[#171614]">
-                Create from scratch
-              </h3>
-              <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
-                Step-by-step editor with A4 page partitioning, live preview, and LaTeX export.
-              </p>
-            </div>
-
-            <div className="pt-4 mt-5 border-t border-stone-100 flex items-center justify-between text-xs font-medium text-stone-700 group-hover:text-stone-900">
-              <span>Start blank resume</span>
-              <ArrowRight size={15} strokeWidth={1.5} className="text-stone-400" />
-            </div>
-          </div>
-
-          {/* Card 2: Upload Existing */}
-          <div
-            onClick={() => setShowUploadResume(true)}
-            className="group bg-white rounded-xl border border-stone-200/90 hover:border-stone-300 p-6 flex flex-col justify-between transition-colors cursor-pointer"
-          >
-            <div>
-              <div className="size-10 rounded-lg bg-[#F2F0EB] border border-stone-200/80 text-stone-700 flex items-center justify-center mb-4">
-                <UploadCloudIcon size={18} strokeWidth={1.5} />
-              </div>
-              <h3 className="text-base font-medium text-[#171614]">
-                Upload existing PDF
-              </h3>
-              <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
-                Import your current PDF resume to extract experience, projects, education, and skills automatically.
-              </p>
-            </div>
-
-            <div className="pt-4 mt-5 border-t border-stone-100 flex items-center justify-between text-xs font-medium text-stone-700 group-hover:text-stone-900">
-              <span>Import and auto-fill</span>
-              <ArrowRight size={15} strokeWidth={1.5} className="text-stone-400" />
-            </div>
-          </div>
-
-          {/* Card 3: Generate with AI */}
-          <div
-            onClick={() => setShowAiModal(true)}
-            className="group relative bg-white rounded-xl border border-[#15803D] p-6 flex flex-col justify-between transition-colors cursor-pointer"
-          >
-            <div className="flex items-start justify-between mb-4">
-              <div className="size-10 rounded-lg bg-emerald-50 border border-emerald-200/80 text-[#15803D] flex items-center justify-center">
-                <Sparkles size={18} strokeWidth={1.5} />
-              </div>
-              <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-emerald-50 text-[#15803D] border border-emerald-200/80">
-                Tailored draft
-              </span>
-            </div>
-
-            <div>
-              <h3 className="text-base font-medium text-[#171614]">
-                Generate for a role
-              </h3>
-              <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
-                Enter your target role, background, and job description to draft structured bullet points and ATS keywords.
-              </p>
-            </div>
-
-            <div className="pt-4 mt-5 border-t border-stone-100 flex items-center justify-between text-xs font-medium text-[#15803D]">
-              <span>Generate draft</span>
-              <ArrowRight size={15} strokeWidth={1.5} />
-            </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setShowCreateResume(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-zinc-200 hover:bg-zinc-50 text-xs font-medium text-zinc-800 transition-colors"
+            >
+              <PlusIcon size={15} strokeWidth={1.5} className="text-zinc-500" />
+              <span>Blank resume</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowUploadResume(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-zinc-200 hover:bg-zinc-50 text-xs font-medium text-zinc-800 transition-colors"
+            >
+              <UploadCloudIcon size={15} strokeWidth={1.5} className="text-zinc-500" />
+              <span>Import PDF</span>
+            </button>
+            <Link
+              href="/app/cover-letters"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-zinc-200 hover:bg-zinc-50 text-xs font-medium text-zinc-800 transition-colors"
+            >
+              <FileText size={15} strokeWidth={1.5} className="text-zinc-500" />
+              <span>Cover letters</span>
+            </Link>
+            <button
+              type="button"
+              onClick={() => setShowAiModal(true)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#15803D] hover:bg-[#166534] text-xs font-medium text-white transition-colors"
+            >
+              <Sparkles size={15} strokeWidth={1.5} />
+              <span>Tailor for a role</span>
+            </button>
           </div>
         </div>
 
-        {/* Section 2: Your Resumes Heading */}
-        <div className="mb-7 pb-4 border-b border-stone-200/80 flex items-center justify-between">
-          <div>
-            <h2 className="font-display text-2xl font-normal text-[#171614] tracking-tight">
-              Your resumes
+        {/* Filter & Search Toolbar */}
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <h2 className="text-base font-medium text-[#09090B]">
+              Resumes
             </h2>
-            <p className="text-xs text-stone-500 mt-0.5">
-              Edit, customize templates, export .tex, or print as A4 PDF.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200/80">
-              {allResumes.length} {allResumes.length === 1 ? 'Resume' : 'Resumes'}
+            <span className="font-mono-tabular text-xs text-zinc-500">
+              {allResumes.length} {allResumes.length === 1 ? 'file' : 'files'}
             </span>
           </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search"
+              className="px-3 py-1.5 text-xs w-48"
+            />
+            <div className="flex items-center gap-1 bg-[#F4F4F5] p-1 rounded-lg border border-zinc-200/80">
+              {[
+                { id: 'all', label: 'All' },
+                { id: 'classic', label: 'Classic' },
+                { id: 'modern', label: 'Modern' },
+                { id: 'minimal', label: 'Minimal' },
+                { id: 'minimal-image', label: 'Photo' },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setTemplateFilter(t.id)}
+                  className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
+                    templateFilter === t.id
+                      ? 'bg-white text-zinc-900 shadow-[0_1px_2px_rgba(0,0,0,0.05)]'
+                      : 'text-zinc-600 hover:text-zinc-900'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Section 2: Your Resumes Grid */}
-        {allResumes.length === 0 ? (
-          <div className="text-center py-20 px-4 bg-white rounded-2xl border border-dashed border-slate-200">
-            <div className="size-14 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center mb-3">
-              <FilePenLineIcon size={24} />
-            </div>
-            <p className="text-slate-700 text-sm font-semibold">No resumes found</p>
-            <p className="text-slate-400 text-xs mt-1 max-w-sm mx-auto">
-              Choose one of the 3 options above to start building your professional ATS resume.
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 items-stretch">
-            {allResumes.map((item, index) => (
-              <div
-                key={item._id || index}
-                onClick={() => router.push(`/app/builder/${item._id}`)}
-                className="group relative h-[340px] rounded-xl border border-stone-200/90 hover:border-stone-400 bg-white p-3 flex flex-col justify-between transition-colors cursor-pointer"
-              >
-                {/* Scaled Real Document Preview */}
-                <div className="w-full h-[255px] overflow-hidden rounded-lg bg-[#FAF9F6] border border-stone-200/80 relative">
-                  <ResumeCardPreview resume={item} />
+        {/* Resumes Grid */}
+        {(() => {
+          const filteredResumes = allResumes.filter((item) => {
+            const matchesSearch = (item.title || '')
+              .toLowerCase()
+              .includes(searchQuery.trim().toLowerCase());
+            const matchesTemplate =
+              templateFilter === 'all' || (item.template || 'classic') === templateFilter;
+            return matchesSearch && matchesTemplate;
+          });
 
-                  {/* Smooth Hover Overlay */}
-                  <div className="absolute inset-0 bg-stone-900/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <span className="px-3.5 py-1.5 bg-[#171614] text-white text-xs font-medium rounded-lg flex items-center gap-1.5">
-                      <FilePenLineIcon size={13} />
-                      <span>Open builder</span>
-                    </span>
-                  </div>
+          if (filteredResumes.length === 0) {
+            return (
+              <div className="text-center py-20 px-4 bg-white rounded-xl border border-dashed border-zinc-300">
+                <div className="size-11 rounded-lg bg-[#F4F4F5] border border-zinc-200 text-zinc-500 mx-auto flex items-center justify-center mb-3">
+                  <FilePenLineIcon size={20} strokeWidth={1.5} />
                 </div>
-
-                {/* Card Footer: Title & Actions */}
-                <div className="flex items-center justify-between px-1 pt-2">
-                  <div className="max-w-[160px]">
-                    <h3 className="font-bold text-slate-900 text-sm group-hover:text-green-600 transition truncate">
-                      {item.title}
-                    </h3>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
-                      Updated {new Date(item.updatedAt).toLocaleDateString()}
-                    </p>
-                  </div>
-
-                  {/* Rename & Delete Buttons */}
-                  <div
-                    onClick={(e) => e.stopPropagation()}
-                    className="flex items-center gap-0.5"
-                  >
-                    <button
-                      onClick={() => {
-                        setEditResumeId(item._id);
-                        setTitle(item.title);
-                      }}
-                      className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-800 transition cursor-pointer"
-                      title="Rename Resume"
-                    >
-                      <PencilIcon size={15} />
-                    </button>
-                    <button
-                      onClick={() => deleteResume(item._id)}
-                      className="p-1.5 rounded-lg hover:bg-red-50 text-slate-400 hover:text-red-600 transition cursor-pointer"
-                      title="Delete Resume"
-                    >
-                      <TrashIcon size={15} />
-                    </button>
-                  </div>
-                </div>
+                <p className="text-zinc-800 text-sm font-medium">
+                  {allResumes.length === 0 ? 'No resumes yet' : 'No matching resumes'}
+                </p>
+                <p className="text-zinc-500 text-xs mt-1 max-w-sm mx-auto">
+                  {allResumes.length === 0
+                    ? 'Create a blank resume, import an existing PDF, or tailor a draft for a role.'
+                    : 'Try clearing your search or switching the template filter.'}
+                </p>
               </div>
-            ))}
-          </div>
-        )}
+            );
+          }
+
+          return (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-stretch">
+              {filteredResumes.map((item, index) => {
+                const templateLabel =
+                  item.template === 'minimal-image'
+                    ? 'Photo'
+                    : (item.template || 'classic').charAt(0).toUpperCase() +
+                      (item.template || 'classic').slice(1);
+                return (
+                  <div
+                    key={item._id || index}
+                    onClick={() => router.push(`/app/builder/${item._id}`)}
+                    className="group relative rounded-xl border border-zinc-200/90 hover:border-zinc-400 bg-white p-3 flex flex-col justify-between transition-colors cursor-pointer"
+                  >
+                    {/* Scaled Real Document Preview */}
+                    <div className="w-full h-[260px] overflow-hidden rounded-lg bg-[#FAFAFA] border border-zinc-200/80 relative">
+                      <ResumeCardPreview resume={item} />
+
+                      <div className="absolute inset-0 bg-zinc-900/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span className="px-3.5 py-1.5 bg-[#09090B] text-white text-xs font-medium rounded-lg flex items-center gap-1.5">
+                          <FilePenLineIcon size={13} />
+                          <span>Open builder</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Card Footer: Title & Actions */}
+                    <div className="flex items-start justify-between gap-2 px-1 pt-3 pb-0.5">
+                      <div className="min-w-0 flex-1">
+                        <h3 className="font-medium text-zinc-900 text-sm group-hover:text-[#15803D] transition-colors truncate">
+                          {item.title}
+                        </h3>
+                        <p className="font-mono-tabular text-[11px] text-zinc-500 mt-0.5">
+                          {templateLabel} · {new Date(item.updatedAt).toLocaleDateString()}
+                        </p>
+                      </div>
+
+                      <div
+                        onClick={(e) => e.stopPropagation()}
+                        className="flex items-center gap-0.5 shrink-0"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditResumeId(item._id);
+                            setTitle(item.title);
+                          }}
+                          className="p-1.5 rounded-lg hover:bg-zinc-100 text-zinc-400 hover:text-zinc-800 transition-colors"
+                          title="Rename resume"
+                        >
+                          <PencilIcon size={14} strokeWidth={1.5} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => deleteResume(item._id)}
+                          className="p-1.5 rounded-lg hover:bg-red-50 text-zinc-400 hover:text-red-600 transition-colors"
+                          title="Delete resume"
+                        >
+                          <TrashIcon size={14} strokeWidth={1.5} />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          );
+        })()}
       </div>
 
       {/* Modal: Generate with AI */}
@@ -456,7 +454,7 @@ function DashboardContent() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative bg-white border border-stone-200 shadow-[0_8px_24px_rgba(0,0,0,0.08)] rounded-xl w-full max-w-lg p-6 my-8 text-stone-800"
+            className="relative bg-white border border-zinc-200 shadow-[0_8px_24px_rgba(0,0,0,0.08)] rounded-xl w-full max-w-lg p-6 my-8 text-zinc-800"
           >
             {/* Header */}
             <div className="flex items-center gap-3 mb-1">

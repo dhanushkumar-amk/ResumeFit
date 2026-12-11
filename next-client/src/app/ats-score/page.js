@@ -298,7 +298,7 @@ export default function AtsScorePage() {
                   <span className={`font-mono-tabular text-3xl font-medium tracking-tight ${scoreColor(atsResult.overallScore)}`}>
                     {atsResult.overallScore}
                   </span>
-                  <span className="font-mono-tabular text-[11px] text-stone-500">
+                  <span className="font-mono-tabular text-[11px] text-zinc-500">
                     / 100
                   </span>
                 </div>
@@ -308,7 +308,7 @@ export default function AtsScorePage() {
                     <span className={`px-2 py-0.5 rounded-md text-xs font-medium border ${scoreBgColor(atsResult.overallScore)}`}>
                       {atsResult.verdict}
                     </span>
-                    <span className="text-xs font-medium text-stone-900">
+                    <span className="text-xs font-medium text-zinc-900">
                       ATS Audit Summary
                     </span>
                   </div>
@@ -458,7 +458,7 @@ export default function AtsScorePage() {
             <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
               <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
                 <Sparkles size={15} className="text-green-600" />
-                <h4 className="text-sm font-medium text-stone-900">
+                <h4 className="text-sm font-medium text-zinc-900">
                   Recommended improvements
                 </h4>
               </div>
@@ -484,7 +484,7 @@ export default function AtsScorePage() {
                 <div className="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
                   {Object.entries(atsResult.sectionRecommendations).map(([section, note], idx) => (
                     <div key={idx} className="p-3 rounded-lg bg-slate-50/40 border border-slate-100 space-y-0.5">
-                      <p className="text-xs font-medium text-stone-700 capitalize">
+                      <p className="text-xs font-medium text-zinc-700 capitalize">
                         {section}
                       </p>
                       <p className="text-xs text-slate-600 leading-relaxed">

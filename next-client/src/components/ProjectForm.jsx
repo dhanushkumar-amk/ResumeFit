@@ -36,7 +36,7 @@ const ProjectForm = ({ data, onChange }) => {
           <h3 className='flex items-center gap-2 text-lg font-semibold text-gray-900'> Projects </h3>
           <p className='text-sm text-gray-500'>Add your projects</p>
         </div>
-        <button onClick={addProject} className='flex items-center gap-2 px-3 py-1 text-sm bg-[#FAF9F6] border border-stone-200 text-stone-800 rounded-lg hover:bg-stone-100 transition-colors cursor-pointer'>
+        <button onClick={addProject} className='flex items-center gap-2 px-3 py-1 text-sm bg-[#FAFAFA] border border-zinc-200 text-zinc-800 rounded-lg hover:bg-zinc-100 transition-colors cursor-pointer'>
           <Plus className="size-4" />
           Add Project
         </button>
@@ -44,7 +44,7 @@ const ProjectForm = ({ data, onChange }) => {
 
       <div className='space-y-4 mt-6'>
         {data.map((project, index) => (
-          <div key={index} className="p-4 border border-stone-200 rounded-lg space-y-3 bg-white">
+          <div key={index} className="p-4 border border-zinc-200 rounded-lg space-y-3 bg-white">
             <div className='flex justify-between items-start'>
               <h4 className="font-semibold text-gray-800 text-sm">Project #{index + 1}</h4>
               <button onClick={() => removeProject(index)} className='text-red-500 hover:text-red-700 transition-colors cursor-pointer'>
@@ -59,7 +59,7 @@ const ProjectForm = ({ data, onChange }) => {
                 onChange={(e) => updateProject(index, "name", e.target.value)} 
                 type="text" 
                 placeholder="Project Name (e.g. ResearchMind)" 
-                className="px-3 py-2 text-sm rounded-lg border border-stone-200 focus:ring focus:ring-emerald-700/15 focus:border-[#15803D] outline-none transition-colors"
+                className="px-3 py-2 text-sm rounded-lg border border-zinc-200 focus:ring focus:ring-emerald-700/15 focus:border-[#15803D] outline-none transition-colors"
               />
 
               {/* Project Type & Date */}
@@ -69,7 +69,7 @@ const ProjectForm = ({ data, onChange }) => {
                   onChange={(e) => updateProject(index, "type", e.target.value)} 
                   type="text" 
                   placeholder="Project Type (e.g. AI Research Tool, Full Stack App)" 
-                  className="px-3 py-2 text-sm rounded-lg border border-stone-200 focus:ring focus:ring-emerald-700/15 focus:border-[#15803D] outline-none transition-colors"
+                  className="px-3 py-2 text-sm rounded-lg border border-zinc-200 focus:ring focus:ring-emerald-700/15 focus:border-[#15803D] outline-none transition-colors"
                 />
 
                 <div className="relative flex items-center">
@@ -78,7 +78,7 @@ const ProjectForm = ({ data, onChange }) => {
                     onChange={(e) => updateProject(index, "date", e.target.value)} 
                     type="month" 
                     placeholder="Project Date" 
-                    className="w-full px-3 py-2 text-sm rounded-lg border border-stone-200 focus:ring focus:ring-emerald-700/15 focus:border-[#15803D] outline-none transition-colors"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 focus:ring focus:ring-emerald-700/15 focus:border-[#15803D] outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -91,7 +91,7 @@ const ProjectForm = ({ data, onChange }) => {
                     onChange={(e) => updateProject(index, "live_link", e.target.value)} 
                     type="url" 
                     placeholder="Live Link (e.g. https://researchmind.ai)" 
-                    className="w-full px-3 py-2 text-sm rounded-lg border border-stone-200 focus:ring focus:ring-emerald-700/15 focus:border-[#15803D] outline-none transition-colors"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 focus:ring focus:ring-emerald-700/15 focus:border-[#15803D] outline-none transition-colors"
                   />
                 </div>
 
@@ -101,7 +101,7 @@ const ProjectForm = ({ data, onChange }) => {
                     onChange={(e) => updateProject(index, "code_link", e.target.value)} 
                     type="url" 
                     placeholder="Code Link (e.g. https://github.com/username/repo)" 
-                    className="w-full px-3 py-2 text-sm rounded-lg border border-stone-200 focus:ring focus:ring-emerald-700/15 focus:border-[#15803D] outline-none transition-colors"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-zinc-200 focus:ring focus:ring-emerald-700/15 focus:border-[#15803D] outline-none transition-colors"
                   />
                 </div>
               </div>

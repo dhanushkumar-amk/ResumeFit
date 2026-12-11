@@ -109,7 +109,7 @@ const SkillsForm = ({ data, onChange }) => {
         <button
           type="button"
           onClick={() => addCategory()}
-          className='flex items-center gap-2 px-3 py-1 text-sm bg-[#FAF9F6] border border-stone-200 text-stone-800 rounded-lg hover:bg-stone-100 transition-colors'
+          className='flex items-center gap-2 px-3 py-1 text-sm bg-[#FAFAFA] border border-zinc-200 text-zinc-800 rounded-lg hover:bg-zinc-100 transition-colors'
         >
           <Plus className="size-4" />
           Add Category
@@ -128,7 +128,7 @@ const SkillsForm = ({ data, onChange }) => {
           {categories.map((cat, index) => (
             <div
               key={index}
-              className="p-4 border border-stone-200 rounded-lg space-y-3 bg-white"
+              className="p-4 border border-zinc-200 rounded-lg space-y-3 bg-white"
             >
               {/* Category Card Header */}
               <div className='flex justify-between items-center'>

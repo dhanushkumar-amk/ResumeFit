@@ -36,7 +36,7 @@ const Features = () => {
   return (
     <section
       id="features"
-      className="w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-20 border-t border-stone-200/80 scroll-mt-12"
+      className="w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-20 border-t border-zinc-200/80 scroll-mt-12"
     >
       <ScrollReveal>
         <Title
@@ -50,14 +50,14 @@ const Features = () => {
           const Icon = feature.icon;
           return (
             <ScrollReveal key={feature.title} delay={idx * 60}>
-              <div className="h-full bg-white border border-stone-200/90 rounded-xl p-6 flex flex-col gap-3">
-                <div className="size-9 rounded-lg bg-[#F2F0EB] border border-stone-200/80 flex items-center justify-center text-stone-700">
+              <div className="h-full bg-white border border-zinc-200/90 rounded-xl p-6 flex flex-col gap-3">
+                <div className="size-9 rounded-lg bg-[#F4F4F5] border border-zinc-200/80 flex items-center justify-center text-zinc-700">
                   <Icon size={18} strokeWidth={1.5} />
                 </div>
-                <h3 className="text-base font-medium text-[#171614] mt-1">
+                <h3 className="text-base font-medium text-[#09090B] mt-1">
                   {feature.title}
                 </h3>
-                <p className="text-sm text-stone-600 leading-relaxed">
+                <p className="text-sm text-zinc-600 leading-relaxed">
                   {feature.description}
                 </p>
               </div>

@@ -34,7 +34,7 @@ const updateEducation = (index, field, value)=>{
             <h3 className='flex items-center gap-2 text-lg font-semibold text-gray-900'> Education </h3>
             <p className='text-sm text-gray-500'>Add your education details</p>
         </div>
-        <button onClick={addEducation} className='flex items-center gap-2 px-3 py-1 text-sm bg-[#FAF9F6] border border-stone-200 text-stone-800 rounded-lg hover:bg-stone-100 transition-colors'>
+        <button onClick={addEducation} className='flex items-center gap-2 px-3 py-1 text-sm bg-[#FAFAFA] border border-zinc-200 text-zinc-800 rounded-lg hover:bg-zinc-100 transition-colors'>
             <Plus className="size-4"/>
             Add Education
         </button>
@@ -49,7 +49,7 @@ const updateEducation = (index, field, value)=>{
       ): (
         <div className='space-y-4'>
             {data.map((education, index)=>(
-                <div key={index} className="p-4 border border-stone-200 rounded-lg space-y-3">
+                <div key={index} className="p-4 border border-zinc-200 rounded-lg space-y-3">
                     <div className='flex justify-between items-start'>
                         <h4>Education #{index + 1}</h4>
                         <button onClick={()=> removeEducation(index)} className='text-red-500 hover:text-red-700 transition-colors'>

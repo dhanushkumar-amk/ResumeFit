@@ -18,7 +18,7 @@ export default function AppLayout({ children }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] print:bg-white print:min-h-0">
+    <div className="min-h-screen bg-[#FAFAFA] print:bg-white print:min-h-0">
       <Navbar />
       {children}
     </div>

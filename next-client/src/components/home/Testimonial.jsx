@@ -29,7 +29,7 @@ const Testimonial = () => {
   return (
     <section
       id="testimonials"
-      className="w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-20 border-t border-stone-200/80 scroll-mt-12"
+      className="w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-20 border-t border-zinc-200/80 scroll-mt-12"
     >
       <ScrollReveal>
         <Title
@@ -41,13 +41,13 @@ const Testimonial = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
         {quotes.map((item, idx) => (
           <ScrollReveal key={item.name} delay={idx * 60}>
-            <figure className="h-full bg-white border border-stone-200/90 rounded-xl p-6 flex flex-col justify-between gap-4">
-              <blockquote className="text-sm sm:text-[15px] text-stone-700 leading-relaxed">
+            <figure className="h-full bg-white border border-zinc-200/90 rounded-xl p-6 flex flex-col justify-between gap-4">
+              <blockquote className="text-sm sm:text-[15px] text-zinc-700 leading-relaxed">
                 &ldquo;{item.text}&rdquo;
               </blockquote>
-              <figcaption className="pt-3 border-t border-stone-100 flex items-center justify-between text-xs">
-                <span className="font-medium text-stone-900">{item.name}</span>
-                <span className="text-stone-500">{item.role}</span>
+              <figcaption className="pt-3 border-t border-zinc-100 flex items-center justify-between text-xs">
+                <span className="font-medium text-zinc-900">{item.name}</span>
+                <span className="text-zinc-500">{item.role}</span>
               </figcaption>
             </figure>
           </ScrollReveal>

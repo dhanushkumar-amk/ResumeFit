@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 const Banner = () => {
   return (
-    <div className="w-full py-2 px-4 text-xs text-stone-600 text-center bg-[#F2F0EB] border-b border-stone-200/80">
+    <div className="w-full py-2 px-4 text-xs text-zinc-600 text-center bg-[#F4F4F5] border-b border-zinc-200/80">
       <p>
         ATS scoring, tailored cover letters, and LaTeX export included in every workspace{' '}
         <Link href="/ats-score" className="text-[#15803D] font-medium hover:underline ml-1">

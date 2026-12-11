@@ -35,16 +35,16 @@ const ProfessionalSummaryForm = ({ data, onChange, setResumeData }) => {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="flex items-center gap-2 text-base font-medium text-stone-900">
+          <h3 className="flex items-center gap-2 text-base font-medium text-zinc-900">
             Professional summary
           </h3>
-          <p className="text-xs text-stone-500">Add a concise summary for your resume</p>
+          <p className="text-xs text-zinc-500">Add a concise summary for your resume</p>
         </div>
         <button
           type="button"
           disabled={isGenerating}
           onClick={generateSummary}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#FAF9F6] border border-stone-200 text-stone-700 rounded-lg hover:bg-stone-100 hover:text-[#15803D] transition-colors disabled:opacity-50"
+          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#FAFAFA] border border-zinc-200 text-zinc-700 rounded-lg hover:bg-zinc-100 hover:text-[#15803D] transition-colors disabled:opacity-50"
         >
           {isGenerating ? (
             <Loader2 className="size-3.5 animate-spin" />

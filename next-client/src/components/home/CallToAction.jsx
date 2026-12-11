@@ -8,13 +8,13 @@ const CallToAction = () => {
     <ScrollReveal className="w-full px-6 md:px-12 lg:px-20 max-w-7xl mx-auto mt-24">
       <div
         id="cta"
-        className="border border-stone-200/90 rounded-2xl bg-white px-8 py-12 sm:px-12 sm:py-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-8"
+        className="border border-zinc-200/90 rounded-2xl bg-white px-8 py-12 sm:px-12 sm:py-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-8"
       >
         <div className="max-w-lg">
-          <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#171614] leading-tight">
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#09090B] leading-tight">
             Build an ATS-ready resume and matching cover letter today
           </h2>
-          <p className="text-sm text-stone-600 mt-2">
+          <p className="text-sm text-zinc-600 mt-2">
             Start with two free tailored runs. Export clean A4 PDFs or LaTeX source anytime.
           </p>
         </div>

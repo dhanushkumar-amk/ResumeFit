@@ -152,7 +152,7 @@ const AchievementsForm = ({ data = [], onChange }) => {
           type="button"
           onClick={addAchievement}
           disabled={achievements.length >= MAX_ACHIEVEMENTS}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-200 bg-white hover:bg-gray-50 text-gray-700 shadow-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-200 bg-white hover:bg-gray-50 text-gray-700 shadow-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
         >
           <Plus className="size-3.5" />
           <span>Add Achievement</span>
@@ -161,7 +161,7 @@ const AchievementsForm = ({ data = [], onChange }) => {
 
       {/* List of achievements matching the sketch with large textarea */}
       {achievements.length === 0 ? (
-        <div className="text-center py-7 border border-dashed border-stone-200 rounded-xl bg-gray-50/50">
+        <div className="text-center py-7 border border-dashed border-zinc-200 rounded-xl bg-gray-50/50">
           <p className="text-sm font-medium text-gray-600">No achievements added yet</p>
           <p className="text-xs text-gray-400 mt-1">
             Click &quot;+ Add Achievement&quot; above to add your first achievement
@@ -180,7 +180,7 @@ const AchievementsForm = ({ data = [], onChange }) => {
                 </div>
 
                 {/* Right Textarea Container with integrated controls */}
-                <div className="flex-1 border border-stone-200 rounded-lg p-2.5 bg-white shadow-sm transition-all space-y-2">
+                <div className="flex-1 border border-zinc-200 rounded-lg p-2.5 bg-white shadow-sm transition-all space-y-2">
                   {/* Large Textarea so user can see full text */}
                   <textarea
                     ref={(el) => (textareaRefs.current[index] = el)}

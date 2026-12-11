@@ -278,7 +278,7 @@ function CoverLetterBuilderContent() {
               {/* Top Controls: Template & Color */}
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-200">
                 <div className="flex items-center gap-1.5">
-                  <Layout className="size-4 text-stone-500 mr-1" />
+                  <Layout className="size-4 text-zinc-500 mr-1" />
                   {templates.map((t) => (
                     <button
                       key={t.id}
@@ -286,8 +286,8 @@ function CoverLetterBuilderContent() {
                       onClick={() => setCoverLetter((prev) => ({ ...prev, template: t.id }))}
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                         coverLetter.template === t.id
-                          ? 'bg-[#171614] text-white'
-                          : 'bg-[#FAF9F6] border border-stone-200 text-stone-700 hover:bg-stone-100'
+                          ? 'bg-[#09090B] text-white'
+                          : 'bg-[#FAFAFA] border border-zinc-200 text-zinc-700 hover:bg-zinc-100'
                       }`}
                     >
                       {t.name}
@@ -337,9 +337,9 @@ function CoverLetterBuilderContent() {
               {activeTab === 'content' && (
                 <div className="space-y-4">
                   {/* AI Tailor Box */}
-                  <div className="bg-[#FAF9F6] border border-stone-200 rounded-xl p-4 space-y-3">
+                  <div className="bg-[#FAFAFA] border border-zinc-200 rounded-xl p-4 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-stone-900 flex items-center gap-1.5">
+                      <span className="text-xs font-medium text-zinc-900 flex items-center gap-1.5">
                         <Sparkles className="size-4 text-[#15803D]" />
                         Tailor from resume and job description
                       </span>
@@ -348,7 +348,7 @@ function CoverLetterBuilderContent() {
                         onChange={(e) =>
                           setCoverLetter((prev) => ({ ...prev, tone: e.target.value }))
                         }
-                        className="text-xs px-2 py-1 rounded-md border border-stone-200 bg-white text-stone-700"
+                        className="text-xs px-2 py-1 rounded-md border border-zinc-200 bg-white text-zinc-700"
                       >
                         <option value="professional">Professional</option>
                         <option value="enthusiastic">Enthusiastic</option>
@@ -363,7 +363,7 @@ function CoverLetterBuilderContent() {
                         onChange={(e) =>
                           setCoverLetter((prev) => ({ ...prev, resumeId: e.target.value }))
                         }
-                        className="w-full text-xs px-2.5 py-2 rounded-lg border border-stone-200 bg-white"
+                        className="w-full text-xs px-2.5 py-2 rounded-lg border border-zinc-200 bg-white"
                       >
                         <option value="">-- Optional: Link a Resume --</option>
                         {resumes.map((r) => (
@@ -381,14 +381,14 @@ function CoverLetterBuilderContent() {
                         setCoverLetter((prev) => ({ ...prev, job_description: e.target.value }))
                       }
                       placeholder="Paste target Job Description here for tailored keywords & achievements..."
-                      className="w-full px-3 py-2 text-xs bg-white border-stone-200"
+                      className="w-full px-3 py-2 text-xs bg-white border-zinc-200"
                     />
 
                     <button
                       type="button"
                       onClick={handleAiGenerate}
                       disabled={isGenerating}
-                      className="w-full flex items-center justify-center gap-2 py-2 bg-[#171614] hover:bg-stone-800 text-white text-xs font-medium rounded-lg transition-colors disabled:opacity-50"
+                      className="w-full flex items-center justify-center gap-2 py-2 bg-[#09090B] hover:bg-zinc-800 text-white text-xs font-medium rounded-lg transition-colors disabled:opacity-50"
                     >
                       {isGenerating ? (
                         <Loader2 className="size-3.5 animate-spin" />
@@ -400,7 +400,7 @@ function CoverLetterBuilderContent() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-stone-700 mb-1.5">
+                    <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                       Salutation
                     </label>
                     <input
@@ -415,7 +415,7 @@ function CoverLetterBuilderContent() {
 
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label className="text-xs font-medium text-stone-700">
+                      <label className="text-xs font-medium text-zinc-700">
                         Opening paragraph
                       </label>
                       <button
@@ -424,7 +424,7 @@ function CoverLetterBuilderContent() {
                           handleEnhanceSection('opening_paragraph', coverLetter.opening_paragraph)
                         }
                         disabled={enhancingSection === 'opening_paragraph'}
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-stone-600 hover:text-[#15803D] bg-[#FAF9F6] border border-stone-200 px-2 py-0.5 rounded-md transition-colors"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-600 hover:text-[#15803D] bg-[#FAFAFA] border border-zinc-200 px-2 py-0.5 rounded-md transition-colors"
                       >
                         {enhancingSection === 'opening_paragraph' ? (
                           <Loader2 className="size-3 animate-spin" />
@@ -447,7 +447,7 @@ function CoverLetterBuilderContent() {
 
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-medium text-stone-700">
+                      <label className="text-xs font-medium text-zinc-700">
                         Body paragraphs
                       </label>
                       <button
@@ -467,13 +467,13 @@ function CoverLetterBuilderContent() {
                     {(coverLetter.body_paragraphs || []).map((para, idx) => (
                       <div key={idx} className="space-y-1.5">
                         <div className="flex items-center justify-between">
-                          <span className="font-mono-tabular text-[11px] text-stone-500">Paragraph {idx + 1}</span>
+                          <span className="font-mono-tabular text-[11px] text-zinc-500">Paragraph {idx + 1}</span>
                           <div className="flex items-center gap-2">
                             <button
                               type="button"
                               onClick={() => handleEnhanceSection('body paragraph', para, idx)}
                               disabled={enhancingSection === `body_${idx}`}
-                              className="inline-flex items-center gap-1 text-[11px] font-medium text-stone-600 hover:text-[#15803D] bg-[#FAF9F6] border border-stone-200 px-2 py-0.5 rounded-md transition-colors"
+                              className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-600 hover:text-[#15803D] bg-[#FAFAFA] border border-zinc-200 px-2 py-0.5 rounded-md transition-colors"
                             >
                               {enhancingSection === `body_${idx}` ? (
                                 <Loader2 className="size-3 animate-spin" />
@@ -491,7 +491,7 @@ function CoverLetterBuilderContent() {
                                     body_paragraphs: prev.body_paragraphs.filter((_, i) => i !== idx),
                                   }))
                                 }
-                                className="text-stone-400 hover:text-red-600 transition-colors"
+                                className="text-zinc-400 hover:text-red-600 transition-colors"
                               >
                                 <Trash2 className="size-3.5" />
                               </button>
@@ -518,7 +518,7 @@ function CoverLetterBuilderContent() {
 
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label className="text-xs font-medium text-stone-700">
+                      <label className="text-xs font-medium text-zinc-700">
                         Closing paragraph
                       </label>
                       <button
@@ -527,7 +527,7 @@ function CoverLetterBuilderContent() {
                           handleEnhanceSection('closing_paragraph', coverLetter.closing_paragraph)
                         }
                         disabled={enhancingSection === 'closing_paragraph'}
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-stone-600 hover:text-[#15803D] bg-[#FAF9F6] border border-stone-200 px-2 py-0.5 rounded-md transition-colors"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-600 hover:text-[#15803D] bg-[#FAFAFA] border border-zinc-200 px-2 py-0.5 rounded-md transition-colors"
                       >
                         {enhancingSection === 'closing_paragraph' ? (
                           <Loader2 className="size-3 animate-spin" />
@@ -549,7 +549,7 @@ function CoverLetterBuilderContent() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-stone-700 mb-1.5">
+                    <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                       Sign-off
                     </label>
                     <input
@@ -743,7 +743,7 @@ function CoverLetterBuilderContent() {
       {/* PDF Download Helper Modal */}
       {showDownloadTip && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 no-print">
-          <div className="bg-white rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.08)] max-w-md w-full p-6 border border-stone-200">
+          <div className="bg-white rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.08)] max-w-md w-full p-6 border border-zinc-200">
             <h3 className="font-bold text-gray-900 text-base mb-1">
               Save Cover Letter as Printable A4 PDF
             </h3>
@@ -761,7 +761,7 @@ function CoverLetterBuilderContent() {
               <button
                 type="button"
                 onClick={confirmPrint}
-                className="px-5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg flex items-center gap-1.5"
+                className="px-5 py-2 text-xs font-medium text-white bg-[#15803D] hover:bg-[#166534] rounded-lg flex items-center gap-1.5 transition-colors"
               >
                 <DownloadIcon className="size-3.5" /> Continue to Print
               </button>

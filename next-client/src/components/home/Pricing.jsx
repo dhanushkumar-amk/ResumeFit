@@ -16,7 +16,7 @@ const Pricing = () => {
       badge: null,
       isPopular: false,
       btnText: 'Get started free',
-      btnClass: 'border border-stone-300 text-stone-900 hover:bg-stone-100',
+      btnClass: 'border border-zinc-300 text-zinc-900 hover:bg-zinc-100',
       features: [
         '2 tailored resumes total',
         'Paste job text or link',
@@ -58,7 +58,7 @@ const Pricing = () => {
       badge: 'Founder offer',
       isPopular: false,
       btnText: 'Claim founder offer',
-      btnClass: 'bg-[#171614] hover:bg-stone-800 text-white',
+      btnClass: 'bg-[#09090B] hover:bg-zinc-800 text-white',
       features: [
         '20 tailored resumes per month',
         '20 company web searches per month',
@@ -77,7 +77,7 @@ const Pricing = () => {
   return (
     <section
       id="pricing"
-      className="w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-20 border-t border-stone-200/80 scroll-mt-12"
+      className="w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-20 border-t border-zinc-200/80 scroll-mt-12"
     >
       <ScrollReveal>
         <Title
@@ -91,17 +91,17 @@ const Pricing = () => {
           <ScrollReveal key={plan.name} delay={index * 60} className="flex flex-col h-full">
             <div
               className={`flex flex-col h-full rounded-xl p-6 bg-white border ${
-                plan.isPopular ? 'border-[#15803D]' : 'border-stone-200/90'
+                plan.isPopular ? 'border-[#15803D]' : 'border-zinc-200/90'
               }`}
             >
               <div className="flex items-center justify-between min-h-[28px]">
-                <h3 className="text-lg font-medium text-[#171614]">{plan.name}</h3>
+                <h3 className="text-lg font-medium text-[#09090B]">{plan.name}</h3>
                 {plan.badge && (
                   <span
                     className={`text-xs font-medium px-2.5 py-0.5 rounded-md ${
                       plan.isPopular
                         ? 'bg-emerald-50 text-[#15803D] border border-emerald-200/80'
-                        : 'bg-stone-100 text-stone-700 border border-stone-200'
+                        : 'bg-zinc-100 text-zinc-700 border border-zinc-200'
                     }`}
                   >
                     {plan.badge}
@@ -109,28 +109,28 @@ const Pricing = () => {
                 )}
               </div>
 
-              <p className="text-xs text-stone-500 mt-2 min-h-[32px]">{plan.description}</p>
+              <p className="text-xs text-zinc-500 mt-2 min-h-[32px]">{plan.description}</p>
 
               <div className="mt-4 flex items-baseline gap-1.5">
-                <span className="font-mono-tabular text-3xl font-medium text-[#171614] tracking-tight">
+                <span className="font-mono-tabular text-3xl font-medium text-[#09090B] tracking-tight">
                   {plan.price}
                 </span>
-                <span className="text-stone-500 text-xs">/ {plan.period}</span>
+                <span className="text-zinc-500 text-xs">/ {plan.period}</span>
               </div>
 
-              <hr className="border-t border-stone-200/80 w-full my-5" />
+              <hr className="border-t border-zinc-200/80 w-full my-5" />
 
               <ul className="flex flex-col gap-2.5 grow">
                 {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5 text-sm text-stone-700 leading-snug">
+                  <li key={feature} className="flex items-start gap-2.5 text-sm text-zinc-700 leading-snug">
                     <Check size={16} strokeWidth={1.5} className="text-[#15803D] shrink-0 mt-0.5" />
                     <span>{feature}</span>
                   </li>
                 ))}
 
                 {plan.notIncluded.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5 text-sm text-stone-400 leading-snug">
-                    <X size={16} strokeWidth={1.5} className="text-stone-400 shrink-0 mt-0.5" />
+                  <li key={feature} className="flex items-start gap-2.5 text-sm text-zinc-400 leading-snug">
+                    <X size={16} strokeWidth={1.5} className="text-zinc-400 shrink-0 mt-0.5" />
                     <span className="line-through">{feature}</span>
                   </li>
                 ))}

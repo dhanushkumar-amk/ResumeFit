@@ -74,7 +74,7 @@ const CoverLetterPreview = ({ data }) => {
           <span className="text-gray-300">•</span>
           <span>Margins: 0.6 in all sides</span>
         </div>
-        <span className="px-2.5 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold border border-blue-100">
+        <span className="font-mono-tabular px-2.5 py-0.5 rounded bg-zinc-100 text-zinc-700 font-medium border border-zinc-200">
           1 Page
         </span>
       </div>

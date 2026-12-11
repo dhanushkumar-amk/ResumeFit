@@ -120,11 +120,6 @@ export default function ResumeCardPreview({ resume }) {
       >
         {renderTemplate()}
       </div>
-
-      {/* Subtle template watermark badge */}
-      <div className="absolute bottom-2 right-2 z-10 bg-white/95 backdrop-blur-xs px-2 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider text-slate-600 border border-slate-200 shadow-xs">
-        {template}
-      </div>
     </div>
   );
 }

@@ -59,7 +59,7 @@ const LanguagesForm = ({ data = [], onChange }) => {
           type="button"
           onClick={addLanguage}
           disabled={languages.length >= MAX_LANGUAGES}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-200 bg-white hover:bg-gray-50 text-gray-700 shadow-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-200 bg-white hover:bg-gray-50 text-gray-700 shadow-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
         >
           <Plus className="size-3.5" />
           <span>Add Language</span>
@@ -68,7 +68,7 @@ const LanguagesForm = ({ data = [], onChange }) => {
 
       {/* List of languages */}
       {languages.length === 0 ? (
-        <div className="text-center py-7 border border-dashed border-stone-200 rounded-xl bg-gray-50/50">
+        <div className="text-center py-7 border border-dashed border-zinc-200 rounded-xl bg-gray-50/50">
           <p className="text-sm font-medium text-gray-600">No languages added yet</p>
           <p className="text-xs text-gray-400 mt-1">
             Click &quot;+ Add Language&quot; above to add languages you know
@@ -87,7 +87,7 @@ const LanguagesForm = ({ data = [], onChange }) => {
                 </div>
 
                 {/* Right Input Box with integrated delete control */}
-                <div className="flex-1 flex items-center border border-stone-200 rounded-lg px-2.5 py-2 bg-white shadow-sm transition-all">
+                <div className="flex-1 flex items-center border border-zinc-200 rounded-lg px-2.5 py-2 bg-white shadow-sm transition-all">
                   <input
                     ref={(el) => (inputRefs.current[index] = el)}
                     type="text"
