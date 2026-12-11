@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { logout } from '../store/authSlice';
-import { Sparkles, Menu, X, Coins, User, LogOut, CheckCircle2, LayoutDashboard } from 'lucide-react';
+import { Sparkles, Menu, X, Coins, User, LogOut, CheckCircle2, LayoutDashboard, MailCheck } from 'lucide-react';
 
 const Navbar = () => {
   const { user } = useSelector((state) => state.auth);
@@ -61,6 +61,15 @@ const Navbar = () => {
               >
                 <LayoutDashboard size={13} />
                 <span>Dashboard</span>
+              </Link>
+              <Link
+                href="/app/cover-letters"
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-colors ${
+                  pathname?.startsWith('/app/cover-letter') ? 'bg-slate-100 text-slate-900 font-semibold' : 'hover:text-slate-900 hover:bg-slate-50'
+                }`}
+              >
+                <MailCheck size={13} className="text-blue-600" />
+                <span>Cover Letters</span>
               </Link>
               <Link
                 href="/ats-score"

@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import {
   ArrowLeftIcon,
   Award,
@@ -10,6 +10,7 @@ import {
   Briefcase,
   ChevronLeft,
   ChevronRight,
+  Code2,
   DownloadIcon,
   EyeIcon,
   EyeOffIcon,
@@ -19,6 +20,7 @@ import {
   Heart,
   Languages,
   Loader2,
+  MailCheck,
   Share2Icon,
   Sparkles,
   User,
@@ -40,9 +42,11 @@ import Loader from '../../../../components/Loader';
 import { useSelector } from 'react-redux';
 import api from '../../../../configs/api';
 import toast from 'react-hot-toast';
+import { downloadLatexFile } from '../../../../utils/latexExport';
 
 function ResumeBuilderContent() {
   const params = useParams();
+  const router = useRouter();
   const resumeId = params?.resumeId;
   const { token } = useSelector((state) => state.auth);
 
@@ -132,15 +136,45 @@ function ResumeBuilderContent() {
     }
   };
 
-  const handleShare = () => {
+  const handleShare = async () => {
     if (typeof window === 'undefined') return;
     const frontendUrl = window.location.href.split('/app/')[0];
     const resumeUrl = frontendUrl + '/view/' + resumeId;
 
-    if (navigator.share) {
-      navigator.share({ url: resumeUrl, text: 'My Resume' });
-    } else {
-      alert('Share not supported on this browser.');
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(resumeUrl);
+        toast.success('Public resume link copied to clipboard!');
+      } else if (navigator.share) {
+        await navigator.share({ url: resumeUrl, text: 'My Resume' });
+      } else {
+        toast.error('Copy not supported on this browser.');
+      }
+    } catch {
+      toast.error('Failed to share link.');
+    }
+  };
+
+  const [isCreatingCoverLetter, setIsCreatingCoverLetter] = useState(false);
+  const handleCreateCoverLetter = async () => {
+    if (!resumeId) return;
+    setIsCreatingCoverLetter(true);
+    try {
+      const { data } = await api.post(
+        '/api/cover-letters/create',
+        {
+          resumeId,
+          title: `${resumeData.title || resumeData.personal_info?.full_name || 'Resume'} - Cover Letter`,
+        },
+        { headers: { Authorization: token } }
+      );
+      if (data?.coverLetter?._id) {
+        router.push(`/app/cover-letter/${data.coverLetter._id}`);
+      }
+    } catch (error) {
+      toast.error(error?.response?.data?.message || 'Failed to create cover letter');
+    } finally {
+      setIsCreatingCoverLetter(false);
     }
   };
 
@@ -455,32 +489,59 @@ function ResumeBuilderContent() {
 
           {/* Right Panel - Preview */}
           <div className="lg:col-span-7 max-lg:mt-6 print:m-0 print:p-0 print:w-full">
-            <div className="relative w-full print:hidden">
-              <div className="absolute bottom-3 left-0 right-0 flex items-center justify-end gap-2">
+            <div className="w-full mb-3 print:hidden">
+              <div className="flex flex-wrap items-center justify-end gap-2">
                 {resumeData.public && (
                   <button
+                    type="button"
                     onClick={handleShare}
-                    className="flex items-center p-2 px-4 gap-2 text-xs bg-gradient-to-br from-blue-100 to-blue-200 text-blue-600 rounded-lg ring-blue-300 hover:ring transition-colors"
+                    className="flex items-center p-2 px-3.5 gap-1.5 text-xs font-medium bg-gradient-to-br from-blue-100 to-blue-200 text-blue-700 rounded-lg ring-blue-300 hover:ring transition-colors"
                   >
-                    <Share2Icon className="size-4" /> Share
+                    <Share2Icon className="size-3.5" /> Share Link
                   </button>
                 )}
                 <button
+                  type="button"
                   onClick={changeResumeVisibility}
-                  className="flex items-center p-2 px-4 gap-2 text-xs bg-gradient-to-br from-purple-100 to-purple-200 text-purple-600 ring-purple-300 rounded-lg hover:ring transition-colors"
+                  className="flex items-center p-2 px-3.5 gap-1.5 text-xs font-medium bg-gradient-to-br from-purple-100 to-purple-200 text-purple-700 ring-purple-300 rounded-lg hover:ring transition-colors"
                 >
                   {resumeData.public ? (
-                    <EyeIcon className="size-4" />
+                    <EyeIcon className="size-3.5" />
                   ) : (
-                    <EyeOffIcon className="size-4" />
+                    <EyeOffIcon className="size-3.5" />
                   )}
                   {resumeData.public ? 'Public' : 'Private'}
                 </button>
                 <button
-                  onClick={downloadResume}
-                  className="flex items-center gap-2 px-6 py-2 text-xs bg-gradient-to-br from-green-100 to-green-200 text-green-600 rounded-lg ring-green-300 hover:ring transition-colors"
+                  type="button"
+                  onClick={() => {
+                    downloadLatexFile(resumeData);
+                    toast.success('LaTeX (.tex) file downloaded!');
+                  }}
+                  className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+                  title="Export LaTeX .tex source"
                 >
-                  <DownloadIcon className="size-4" /> Download
+                  <Code2 className="size-3.5" /> .tex
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCreateCoverLetter}
+                  disabled={isCreatingCoverLetter}
+                  className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-gradient-to-br from-indigo-100 to-indigo-200 text-indigo-700 ring-indigo-300 rounded-lg hover:ring transition-colors disabled:opacity-50"
+                >
+                  {isCreatingCoverLetter ? (
+                    <Loader2 className="size-3.5 animate-spin" />
+                  ) : (
+                    <MailCheck className="size-3.5" />
+                  )}
+                  Cover Letter
+                </button>
+                <button
+                  type="button"
+                  onClick={downloadResume}
+                  className="flex items-center gap-1.5 px-5 py-2 text-xs font-semibold bg-gradient-to-br from-green-500 to-green-600 text-white rounded-lg shadow-xs hover:from-green-600 hover:to-green-700 transition-colors"
+                >
+                  <DownloadIcon className="size-3.5" /> Download PDF
                 </button>
               </div>
             </div>

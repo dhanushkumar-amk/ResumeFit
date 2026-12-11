@@ -643,3 +643,146 @@ Perform a thorough, realistic ATS audit grounded in live market intelligence fro
         });
     }
 };
+
+// controller for generating a tailored cover letter from resume + job description
+// POST: /api/ai/generate-cover-letter
+export const generateCoverLetter = async (req, res) => {
+    try {
+        const userId = req.userId;
+        const {
+            resumeId,
+            senderInfo,
+            jobTitle,
+            companyName,
+            hiringManager,
+            jobDescription,
+            tone = "professional",
+        } = req.body;
+
+        let resumeContext = "";
+        if (resumeId) {
+            const resume = await Resume.findOne({ _id: resumeId, userId });
+            if (resume) {
+                resumeContext = JSON.stringify({
+                    name: resume.personal_info?.full_name,
+                    profession: resume.personal_info?.profession,
+                    summary: resume.professional_summary,
+                    skills: resume.skills,
+                    experience: resume.experience,
+                    projects: resume.project,
+                    education: resume.education,
+                    achievements: resume.achievements,
+                });
+            }
+        } else if (senderInfo) {
+            resumeContext = JSON.stringify(senderInfo);
+        }
+
+        if (!jobTitle && !companyName && !jobDescription && !resumeContext) {
+            return res.status(400).json({
+                message: "Please provide at least a target job title, job description, or linked resume.",
+            });
+        }
+
+        const systemPrompt = `You are an expert executive career coach and cover letter writer.
+Write a compelling, tailored, 1-page cover letter in a ${tone} tone.
+Return ONLY valid JSON matching this exact schema (no markdown fences, no extra commentary):
+{
+  "salutation": "Dear [Hiring Manager Name or Hiring Manager],",
+  "opening_paragraph": "Engaging opening hook mentioning the specific role, company, and strongest value proposition (2-3 sentences).",
+  "body_paragraphs": [
+    "First body paragraph connecting relevant experience, quantifiable achievements, and projects from the candidate's background to the job requirements (3-4 sentences).",
+    "Second body paragraph highlighting technical/domain skills, cultural fit, and why this company/role is an ideal match (2-3 sentences)."
+  ],
+  "closing_paragraph": "Confident call to action thanking the reader and expressing enthusiasm for an interview (1-2 sentences).",
+  "sign_off": "Sincerely,"
+}`;
+
+        const userPrompt = `Target Role: ${jobTitle || "Not specified"}
+Company Name: ${companyName || "Not specified"}
+Hiring Manager: ${hiringManager || "Hiring Manager"}
+Tone: ${tone}
+Job Description:
+${jobDescription || "Not provided - write a strong general tailored letter for the role."}
+
+Candidate Resume / Background:
+${resumeContext || "Not provided - write a strong adaptable template."}`;
+
+        const response = await ai.chat.completions.create({
+            model: process.env.OPENAI_MODEL || "gemini-2.5-flash",
+            messages: [
+                { role: "system", content: systemPrompt },
+                { role: "user", content: userPrompt },
+            ],
+            response_format: { type: "json_object" },
+        });
+
+        const rawContent = response.choices[0]?.message?.content || "{}";
+        let parsed;
+        try {
+            let clean = rawContent.trim();
+            if (clean.startsWith("```")) {
+                clean = clean.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+            }
+            parsed = JSON.parse(clean);
+        } catch (e) {
+            const match = rawContent.match(/\{[\s\S]*\}/);
+            if (match) parsed = JSON.parse(match[0]);
+            else throw new Error("Failed to parse generated cover letter");
+        }
+
+        return res.status(200).json({
+            message: "Cover letter generated successfully",
+            coverLetterContent: {
+                salutation: parsed.salutation || `Dear ${hiringManager || "Hiring Manager"},`,
+                opening_paragraph: parsed.opening_paragraph || "",
+                body_paragraphs: Array.isArray(parsed.body_paragraphs)
+                    ? parsed.body_paragraphs
+                    : [parsed.body_paragraphs || ""],
+                closing_paragraph: parsed.closing_paragraph || "",
+                sign_off: parsed.sign_off || "Sincerely,",
+            },
+        });
+    } catch (error) {
+        console.error("Generate cover letter error:", error);
+        return res.status(500).json({
+            message: error.message || "Failed to generate cover letter",
+        });
+    }
+};
+
+// controller for enhancing a specific cover letter paragraph
+// POST: /api/ai/enhance-cover-letter
+export const enhanceCoverLetter = async (req, res) => {
+    try {
+        const { text, section = "paragraph", tone = "professional", jobTitle = "", companyName = "" } = req.body;
+
+        if (!text || !text.trim()) {
+            return res.status(400).json({ message: "Missing text to enhance" });
+        }
+
+        const response = await ai.chat.completions.create({
+            model: process.env.OPENAI_MODEL || "gemini-2.5-flash",
+            messages: [
+                {
+                    role: "system",
+                    content: `You are an expert cover letter editor. Improve the following cover letter ${section} to be more impactful, concise, and persuasive in a ${tone} tone${jobTitle ? ` for a ${jobTitle} role` : ""}${companyName ? ` at ${companyName}` : ""}. Return ONLY the improved text with no quotes or commentary.`,
+                },
+                {
+                    role: "user",
+                    content: text.trim(),
+                },
+            ],
+        });
+
+        let enhancedContent = response.choices[0]?.message?.content || "";
+        enhancedContent = enhancedContent.trim().replace(/^["']|["']$/g, "");
+
+        return res.status(200).json({ enhancedContent });
+    } catch (error) {
+        console.error("Enhance cover letter error:", error);
+        return res.status(500).json({
+            message: error.message || "Failed to enhance cover letter",
+        });
+    }
+};

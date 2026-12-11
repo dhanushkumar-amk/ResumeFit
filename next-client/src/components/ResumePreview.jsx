@@ -12,6 +12,10 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
 
   const renderTemplate = (pageData, isFirstPage, pageNumber) => {
     switch (template) {
+      case 'modern':
+        return <ModernTemplate data={pageData} accentColor={accentColor} isFirstPage={isFirstPage} pageNumber={pageNumber} />;
+      case 'minimal-image':
+        return <MinimalImageTemplate data={pageData} accentColor={accentColor} isFirstPage={isFirstPage} pageNumber={pageNumber} />;
       case 'minimal':
         return <MinimalTemplate data={pageData} accentColor={accentColor} isFirstPage={isFirstPage} pageNumber={pageNumber} />;
       case 'classic':

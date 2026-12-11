@@ -268,6 +268,14 @@ function DashboardContent() {
               Choose your preferred creation method to craft an interview-ready, ATS-optimized resume.
             </p>
           </div>
+          <Link
+            href="/app/cover-letters"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-green-400 text-xs font-semibold text-slate-700 hover:text-green-700 shadow-xs transition-all self-start md:self-auto"
+          >
+            <FileText size={15} className="text-green-600" />
+            <span>My Cover Letters</span>
+            <ArrowRight size={14} />
+          </Link>
         </div>
 
         {/* Top 3 Creation Options - Human-Crafted Aesthetic Cards */}

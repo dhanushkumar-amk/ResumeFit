@@ -13,9 +13,19 @@ const TemplateSelector = ({ selectedTemplate, onChange }) => {
             preview: "A clean, traditional resume format with clear sections and professional typography"
         },
         {
+            id: "modern",
+            name: "Modern",
+            preview: "Bold accent header banner with structured sections and contemporary layout"
+        },
+        {
             id: "minimal",
             name: "Minimal",
             preview: "Ultra-clean design that puts your content front and center"
+        },
+        {
+            id: "minimal-image",
+            name: "Minimal with Photo",
+            preview: "Clean editorial layout featuring a circular profile photo in the header"
         },
     ]
   return (
