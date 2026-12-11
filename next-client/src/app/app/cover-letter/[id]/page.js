@@ -337,18 +337,18 @@ function CoverLetterBuilderContent() {
               {activeTab === 'content' && (
                 <div className="space-y-4">
                   {/* AI Tailor Box */}
-                  <div className="bg-gradient-to-br from-purple-50 to-indigo-50 border border-purple-200/80 rounded-xl p-4 space-y-3">
+                  <div className="bg-[#FAF9F6] border border-stone-200 rounded-xl p-4 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-purple-900 flex items-center gap-1.5">
-                        <Sparkles className="size-4 text-purple-600" />
-                        AI Cover Letter Generator
+                      <span className="text-xs font-medium text-stone-900 flex items-center gap-1.5">
+                        <Sparkles className="size-4 text-[#15803D]" />
+                        Tailor from resume and job description
                       </span>
                       <select
                         value={coverLetter.tone}
                         onChange={(e) =>
                           setCoverLetter((prev) => ({ ...prev, tone: e.target.value }))
                         }
-                        className="text-xs px-2 py-1 rounded-md border border-purple-200 bg-white text-slate-700"
+                        className="text-xs px-2 py-1 rounded-md border border-stone-200 bg-white text-stone-700"
                       >
                         <option value="professional">Professional</option>
                         <option value="enthusiastic">Enthusiastic</option>
@@ -363,7 +363,7 @@ function CoverLetterBuilderContent() {
                         onChange={(e) =>
                           setCoverLetter((prev) => ({ ...prev, resumeId: e.target.value }))
                         }
-                        className="w-full text-xs px-2.5 py-2 rounded-lg border border-purple-200 bg-white"
+                        className="w-full text-xs px-2.5 py-2 rounded-lg border border-stone-200 bg-white"
                       >
                         <option value="">-- Optional: Link a Resume --</option>
                         {resumes.map((r) => (
@@ -381,14 +381,14 @@ function CoverLetterBuilderContent() {
                         setCoverLetter((prev) => ({ ...prev, job_description: e.target.value }))
                       }
                       placeholder="Paste target Job Description here for tailored keywords & achievements..."
-                      className="w-full px-3 py-2 text-xs bg-white border-purple-200"
+                      className="w-full px-3 py-2 text-xs bg-white border-stone-200"
                     />
 
                     <button
                       type="button"
                       onClick={handleAiGenerate}
                       disabled={isGenerating}
-                      className="w-full flex items-center justify-center gap-2 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold rounded-lg transition-all disabled:opacity-50"
+                      className="w-full flex items-center justify-center gap-2 py-2 bg-[#171614] hover:bg-stone-800 text-white text-xs font-medium rounded-lg transition-colors disabled:opacity-50"
                     >
                       {isGenerating ? (
                         <Loader2 className="size-3.5 animate-spin" />
@@ -703,7 +703,7 @@ function CoverLetterBuilderContent() {
                   type="button"
                   onClick={handleSave}
                   disabled={isSaving}
-                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-br from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold rounded-lg py-2.5 text-sm shadow-xs transition-all disabled:opacity-50"
+                  className="w-full flex items-center justify-center gap-2 bg-[#15803D] hover:bg-[#166534] text-white font-medium rounded-lg py-2.5 text-sm transition-colors disabled:opacity-50"
                 >
                   {isSaving ? (
                     <Loader2 className="size-4 animate-spin" />
@@ -743,7 +743,7 @@ function CoverLetterBuilderContent() {
       {/* PDF Download Helper Modal */}
       {showDownloadTip && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 no-print">
-          <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 border border-gray-100">
+          <div className="bg-white rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.08)] max-w-md w-full p-6 border border-stone-200">
             <h3 className="font-bold text-gray-900 text-base mb-1">
               Save Cover Letter as Printable A4 PDF
             </h3>

@@ -252,119 +252,118 @@ function DashboardContent() {
   // =========================================================================
   return (
     <div className="min-h-[calc(100vh-80px)] pb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-10">
         
-        {/* Header Section with Badge */}
+        {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-500/10 text-green-700 text-xs font-semibold mb-2.5">
-              <Zap size={13} className="fill-green-600 text-green-600" />
-              <span>ATS Resume Studio</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Create a Resume
+            <p className="font-mono-tabular text-xs text-stone-500 mb-2">
+              Workspace · Resumes &amp; cover letters
+            </p>
+            <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#171614] tracking-tight">
+              Create a resume
             </h1>
-            <p className="text-sm text-slate-500 mt-1.5 max-w-xl">
-              Choose your preferred creation method to craft an interview-ready, ATS-optimized resume.
+            <p className="text-sm text-stone-600 mt-1.5 max-w-xl">
+              Start from a blank A4 sheet, import an existing PDF, or generate a tailored draft for a target role.
             </p>
           </div>
           <Link
             href="/app/cover-letters"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-green-400 text-xs font-semibold text-slate-700 hover:text-green-700 shadow-xs transition-all self-start md:self-auto"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-stone-200/90 hover:bg-stone-50 text-xs font-medium text-stone-800 transition-colors self-start md:self-auto"
           >
-            <FileText size={15} className="text-green-600" />
+            <FileText size={15} strokeWidth={1.5} className="text-stone-500" />
             <span>My Cover Letters</span>
-            <ArrowRight size={14} />
+            <ArrowRight size={14} strokeWidth={1.5} className="text-stone-400" />
           </Link>
         </div>
 
-        {/* Top 3 Creation Options - Human-Crafted Aesthetic Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch mb-14">
+        {/* Top 3 Creation Options */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch mb-14">
           
           {/* Card 1: Create Resume */}
           <div
             onClick={() => setShowCreateResume(true)}
-            className="group relative bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-400 p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:shadow-indigo-500/5 hover:-translate-y-1 cursor-pointer"
+            className="group bg-white rounded-xl border border-stone-200/90 hover:border-stone-300 p-6 flex flex-col justify-between transition-colors cursor-pointer"
           >
             <div>
-              <div className="size-13 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 text-white flex items-center justify-center mb-5 shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
-                <PlusIcon size={24} strokeWidth={2.5} />
+              <div className="size-10 rounded-lg bg-[#F2F0EB] border border-stone-200/80 text-stone-700 flex items-center justify-center mb-4">
+                <PlusIcon size={18} strokeWidth={1.5} />
               </div>
-              <h3 className="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                Create from Scratch
+              <h3 className="text-base font-medium text-[#171614]">
+                Create from scratch
               </h3>
-              <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-                Step-by-step editor with pre-formatted ATS layouts, live real-time preview, and instant keyword suggestions.
+              <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                Step-by-step editor with A4 page partitioning, live preview, and LaTeX export.
               </p>
             </div>
 
-            <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600 group-hover:text-indigo-700">
+            <div className="pt-4 mt-5 border-t border-stone-100 flex items-center justify-between text-xs font-medium text-stone-700 group-hover:text-stone-900">
               <span>Start blank resume</span>
-              <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+              <ArrowRight size={15} strokeWidth={1.5} className="text-stone-400" />
             </div>
           </div>
 
           {/* Card 2: Upload Existing */}
           <div
             onClick={() => setShowUploadResume(true)}
-            className="group relative bg-white rounded-2xl border border-slate-200/90 hover:border-purple-400 p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:shadow-purple-500/5 hover:-translate-y-1 cursor-pointer"
+            className="group bg-white rounded-xl border border-stone-200/90 hover:border-stone-300 p-6 flex flex-col justify-between transition-colors cursor-pointer"
           >
             <div>
-              <div className="size-13 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 text-white flex items-center justify-center mb-5 shadow-lg shadow-purple-500/25 group-hover:scale-105 transition-transform">
-                <UploadCloudIcon size={24} strokeWidth={2.5} />
+              <div className="size-10 rounded-lg bg-[#F2F0EB] border border-stone-200/80 text-stone-700 flex items-center justify-center mb-4">
+                <UploadCloudIcon size={18} strokeWidth={1.5} />
               </div>
-              <h3 className="text-lg font-bold text-slate-900 group-hover:text-purple-600 transition-colors">
-                Upload Existing PDF
+              <h3 className="text-base font-medium text-[#171614]">
+                Upload existing PDF
               </h3>
-              <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-                Already have a resume? Upload your PDF to auto-extract credentials, experience, projects, and skills in seconds.
+              <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                Import your current PDF resume to extract experience, projects, education, and skills automatically.
               </p>
             </div>
 
-            <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-purple-600 group-hover:text-purple-700">
-              <span>Import & auto-fill</span>
-              <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+            <div className="pt-4 mt-5 border-t border-stone-100 flex items-center justify-between text-xs font-medium text-stone-700 group-hover:text-stone-900">
+              <span>Import and auto-fill</span>
+              <ArrowRight size={15} strokeWidth={1.5} className="text-stone-400" />
             </div>
           </div>
 
-          {/* Card 3: Generate with AI (Featured / Recommended) */}
+          {/* Card 3: Generate with AI */}
           <div
             onClick={() => setShowAiModal(true)}
-            className="group relative bg-gradient-to-b from-white to-emerald-50/30 rounded-2xl border-2 border-emerald-500/80 hover:border-emerald-500 p-7 flex flex-col justify-between transition-all duration-300 shadow-lg shadow-emerald-500/10 hover:shadow-2xl hover:shadow-emerald-500/15 hover:-translate-y-1 cursor-pointer overflow-hidden"
+            className="group relative bg-white rounded-xl border border-[#15803D] p-6 flex flex-col justify-between transition-colors cursor-pointer"
           >
-            {/* Top Badge */}
-            <div className="absolute top-4 right-4 inline-flex items-center gap-1 bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-sm">
-              <Sparkles size={11} />
-              <span>AI Powered</span>
+            <div className="flex items-start justify-between mb-4">
+              <div className="size-10 rounded-lg bg-emerald-50 border border-emerald-200/80 text-[#15803D] flex items-center justify-center">
+                <Sparkles size={18} strokeWidth={1.5} />
+              </div>
+              <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-emerald-50 text-[#15803D] border border-emerald-200/80">
+                Tailored draft
+              </span>
             </div>
 
             <div>
-              <div className="size-13 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center mb-5 shadow-lg shadow-emerald-500/30 group-hover:scale-105 transition-transform">
-                <Sparkles size={24} strokeWidth={2.2} />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
-                Generate with AI
+              <h3 className="text-base font-medium text-[#171614]">
+                Generate for a role
               </h3>
-              <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-                Enter your target role & tech stack. Our AI crafts high-impact bullet points, quantifiable metrics, and full ATS content.
+              <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                Enter your target role, background, and job description to draft structured bullet points and ATS keywords.
               </p>
             </div>
 
-            <div className="pt-6 mt-6 border-t border-emerald-100 flex items-center justify-between text-xs font-semibold text-emerald-700 group-hover:text-emerald-800">
-              <span>Generate in 1-click</span>
-              <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+            <div className="pt-4 mt-5 border-t border-stone-100 flex items-center justify-between text-xs font-medium text-[#15803D]">
+              <span>Generate draft</span>
+              <ArrowRight size={15} strokeWidth={1.5} />
             </div>
           </div>
         </div>
 
         {/* Section 2: Your Resumes Heading */}
-        <div className="mb-7 pb-4 border-b border-slate-200/80 flex items-center justify-between">
+        <div className="mb-7 pb-4 border-b border-stone-200/80 flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <span>Your Resumes</span>
+            <h2 className="font-display text-2xl font-normal text-[#171614] tracking-tight">
+              Your resumes
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Manage, edit, customize and download your saved ATS resumes.
+            <p className="text-xs text-stone-500 mt-0.5">
+              Edit, customize templates, export .tex, or print as A4 PDF.
             </p>
           </div>
 
@@ -392,17 +391,17 @@ function DashboardContent() {
               <div
                 key={item._id || index}
                 onClick={() => router.push(`/app/builder/${item._id}`)}
-                className="group relative h-[340px] rounded-2xl border border-slate-200 hover:border-green-500 bg-white p-3 flex flex-col justify-between transition-all duration-300 shadow-xs hover:shadow-xl cursor-pointer hover:-translate-y-1"
+                className="group relative h-[340px] rounded-xl border border-stone-200/90 hover:border-stone-400 bg-white p-3 flex flex-col justify-between transition-colors cursor-pointer"
               >
                 {/* Scaled Real Document Preview */}
-                <div className="w-full h-[255px] overflow-hidden rounded-xl bg-slate-50 border border-slate-200/80 relative">
+                <div className="w-full h-[255px] overflow-hidden rounded-lg bg-[#FAF9F6] border border-stone-200/80 relative">
                   <ResumeCardPreview resume={item} />
 
                   {/* Smooth Hover Overlay */}
-                  <div className="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[1px]">
-                    <span className="px-4 py-2 bg-slate-900/90 text-white text-xs font-semibold rounded-full shadow-lg backdrop-blur-xs flex items-center gap-1.5">
+                  <div className="absolute inset-0 bg-stone-900/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span className="px-3.5 py-1.5 bg-[#171614] text-white text-xs font-medium rounded-lg flex items-center gap-1.5">
                       <FilePenLineIcon size={13} />
-                      <span>Open Builder</span>
+                      <span>Open builder</span>
                     </span>
                   </div>
                 </div>
@@ -457,7 +456,7 @@ function DashboardContent() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative bg-white border border-slate-100 shadow-2xl rounded-2xl w-full max-w-lg p-6 my-8 text-slate-800"
+            className="relative bg-white border border-stone-200 shadow-[0_8px_24px_rgba(0,0,0,0.08)] rounded-xl w-full max-w-lg p-6 my-8 text-stone-800"
           >
             {/* Header */}
             <div className="flex items-center gap-3 mb-1">

@@ -313,9 +313,9 @@ function ResumeBuilderContent() {
           <div className="relative lg:col-span-5 rounded-lg overflow-hidden print:hidden">
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 pt-1">
               {/* progress bar */}
-              <hr className="absolute top-0 left-0 right-0 border-2 border-gray-200" />
+              <hr className="absolute top-0 left-0 right-0 border-2 border-stone-200" />
               <hr
-                className="absolute top-0 left-0 h-1 bg-gradient-to-r from-green-500 to-green-600 border-none transition-all duration-2000"
+                className="absolute top-0 left-0 h-1 bg-[#15803D] border-none transition-all duration-300"
                 style={{
                   width: `${(activeSectionIndex * 100) / (sections.length - 1)}%`,
                 }}
@@ -457,15 +457,15 @@ function ResumeBuilderContent() {
                   />
                 )}
               </div>
-              <div className="flex items-center justify-between gap-3 mt-6">
+              <div className="flex items-center justify-between gap-3 mt-6 pt-4 border-t border-stone-100">
                 <button
                   type="button"
                   onClick={() => {
                     toast.promise(saveResume, { loading: 'Saving...' });
                   }}
-                  className="bg-gradient-to-br from-green-100 to-green-200 ring-green-300 text-green-600 ring hover:ring-green-400 transition-all rounded-md px-6 py-2 text-sm"
+                  className="bg-[#15803D] hover:bg-[#166534] text-white font-medium transition-colors rounded-lg px-5 py-2 text-xs"
                 >
-                  Save Changes
+                  Save changes
                 </button>
 
                 {activeSection.id === 'skills' && (
@@ -473,14 +473,14 @@ function ResumeBuilderContent() {
                     type="button"
                     onClick={suggestSkillsWithAI}
                     disabled={isGeneratingSkills}
-                    className="flex items-center gap-2 bg-gradient-to-br from-purple-100 to-purple-200 ring-purple-300 text-purple-700 ring hover:ring-purple-400 transition-all rounded-md px-4 py-2 text-sm disabled:opacity-50 cursor-pointer"
+                    className="flex items-center gap-1.5 bg-white border border-stone-200 hover:bg-stone-50 text-stone-800 font-medium transition-colors rounded-lg px-3.5 py-2 text-xs disabled:opacity-50"
                   >
                     {isGeneratingSkills ? (
-                      <Loader2 className="w-4 h-4 animate-spin text-purple-600" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-stone-500" />
                     ) : (
-                      <Sparkles className="w-4 h-4 text-purple-600" />
+                      <Sparkles className="w-3.5 h-3.5 text-stone-500" />
                     )}
-                    AI Suggest Skills
+                    Suggest skills
                   </button>
                 )}
               </div>
@@ -495,20 +495,20 @@ function ResumeBuilderContent() {
                   <button
                     type="button"
                     onClick={handleShare}
-                    className="flex items-center p-2 px-3.5 gap-1.5 text-xs font-medium bg-gradient-to-br from-blue-100 to-blue-200 text-blue-700 rounded-lg ring-blue-300 hover:ring transition-colors"
+                    className="flex items-center px-3 py-2 gap-1.5 text-xs font-medium bg-white border border-stone-200 text-stone-700 rounded-lg hover:bg-stone-50 transition-colors"
                   >
-                    <Share2Icon className="size-3.5" /> Share Link
+                    <Share2Icon className="size-3.5 text-stone-500" /> Share link
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={changeResumeVisibility}
-                  className="flex items-center p-2 px-3.5 gap-1.5 text-xs font-medium bg-gradient-to-br from-purple-100 to-purple-200 text-purple-700 ring-purple-300 rounded-lg hover:ring transition-colors"
+                  className="flex items-center px-3 py-2 gap-1.5 text-xs font-medium bg-white border border-stone-200 text-stone-700 rounded-lg hover:bg-stone-50 transition-colors"
                 >
                   {resumeData.public ? (
-                    <EyeIcon className="size-3.5" />
+                    <EyeIcon className="size-3.5 text-[#15803D]" />
                   ) : (
-                    <EyeOffIcon className="size-3.5" />
+                    <EyeOffIcon className="size-3.5 text-stone-500" />
                   )}
                   {resumeData.public ? 'Public' : 'Private'}
                 </button>
@@ -516,30 +516,30 @@ function ResumeBuilderContent() {
                   type="button"
                   onClick={() => {
                     downloadLatexFile(resumeData);
-                    toast.success('LaTeX (.tex) file downloaded!');
+                    toast.success('LaTeX (.tex) file downloaded');
                   }}
-                  className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-white border border-stone-200 text-stone-700 rounded-lg hover:bg-stone-50 transition-colors"
                   title="Export LaTeX .tex source"
                 >
-                  <Code2 className="size-3.5" /> .tex
+                  <Code2 className="size-3.5 text-stone-500" /> .tex
                 </button>
                 <button
                   type="button"
                   onClick={handleCreateCoverLetter}
                   disabled={isCreatingCoverLetter}
-                  className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-gradient-to-br from-indigo-100 to-indigo-200 text-indigo-700 ring-indigo-300 rounded-lg hover:ring transition-colors disabled:opacity-50"
+                  className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-white border border-stone-200 text-stone-700 rounded-lg hover:bg-stone-50 transition-colors disabled:opacity-50"
                 >
                   {isCreatingCoverLetter ? (
-                    <Loader2 className="size-3.5 animate-spin" />
+                    <Loader2 className="size-3.5 animate-spin text-stone-500" />
                   ) : (
-                    <MailCheck className="size-3.5" />
+                    <MailCheck className="size-3.5 text-stone-500" />
                   )}
-                  Cover Letter
+                  Cover letter
                 </button>
                 <button
                   type="button"
                   onClick={downloadResume}
-                  className="flex items-center gap-1.5 px-5 py-2 text-xs font-semibold bg-gradient-to-br from-green-500 to-green-600 text-white rounded-lg shadow-xs hover:from-green-600 hover:to-green-700 transition-colors"
+                  className="flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-[#15803D] hover:bg-[#166534] text-white rounded-lg transition-colors"
                 >
                   <DownloadIcon className="size-3.5" /> Download PDF
                 </button>
@@ -557,44 +557,44 @@ function ResumeBuilderContent() {
 
       {/* PDF Download Helper Modal to Ensure Clickable Links */}
       {showDownloadTip && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 no-print">
-          <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 border border-gray-100 animate-in fade-in zoom-in duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 no-print">
+          <div className="bg-white rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.08)] max-w-md w-full p-6 border border-stone-200">
             <div className="flex items-center gap-3 mb-4">
-              <div className="size-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xl shrink-0">
-                📄
+              <div className="size-9 rounded-lg bg-[#F2F0EB] border border-stone-200 text-stone-700 flex items-center justify-center shrink-0">
+                <FileText className="size-4" />
               </div>
               <div>
-                <h3 className="font-bold text-gray-900 text-base">Save as PDF with Active Links</h3>
-                <p className="text-xs text-gray-500">Ensure all hyperlinks stay clickable in your downloaded resume</p>
+                <h3 className="font-medium text-stone-900 text-base">Save as PDF with active links</h3>
+                <p className="text-xs text-stone-500">Keep all hyperlinks clickable in your downloaded resume</p>
               </div>
             </div>
 
-            <div className="bg-blue-50/70 border border-blue-200 rounded-lg p-3.5 mb-5 text-xs text-blue-900 leading-relaxed">
-              <p className="font-semibold mb-1 flex items-center gap-1.5 text-blue-800">
-                <span>💡</span> Crucial Step in Print Window:
+            <div className="bg-[#FAF9F6] border border-stone-200 rounded-lg p-3.5 mb-5 text-xs text-stone-700 leading-relaxed">
+              <p className="font-medium mb-1 text-stone-900">
+                Print destination setting
               </p>
               <p>
-                In the Print destination dropdown, select <strong className="underline text-blue-950 font-bold">"Save as PDF"</strong> (built-in browser option).
+                In the Print destination dropdown, select <strong className="text-stone-900 font-medium">&quot;Save as PDF&quot;</strong> (built-in browser option).
               </p>
-              <p className="mt-1 text-slate-600 text-[11px]">
-                Do not choose <em>"Microsoft Print to PDF"</em> as Windows driver strips clickable hyperlinks.
+              <p className="mt-1 text-stone-500 text-[11px]">
+                Avoid &quot;Microsoft Print to PDF&quot;, which strips clickable hyperlinks.
               </p>
             </div>
 
-            <div className="flex items-center justify-end gap-2.5">
+            <div className="flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowDownloadTip(false)}
-                className="px-4 py-2 text-xs font-medium text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+                className="px-4 py-2 text-xs font-medium text-stone-600 hover:bg-stone-100 rounded-lg transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={confirmPrint}
-                className="px-5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-colors flex items-center gap-1.5"
+                className="px-4 py-2 text-xs font-medium text-white bg-[#15803D] hover:bg-[#166534] rounded-lg transition-colors flex items-center gap-1.5"
               >
-                <DownloadIcon className="size-3.5" /> Continue to Download
+                <DownloadIcon className="size-3.5" /> Continue to print
               </button>
             </div>
           </div>

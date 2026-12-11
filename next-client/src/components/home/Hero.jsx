@@ -2,139 +2,122 @@
 
 import React from 'react';
 import ScrollReveal from './ScrollReveal';
-import { useSelector } from 'react-redux';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import Navbar from '../Navbar';
 
 const Hero = () => {
-  const { user } = useSelector((state) => state.auth);
-
-  const logos = [
-    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 28' height='24'><text y='20' font-family='sans-serif' font-weight='700' font-size='20' fill='%2364748b'>Google</text></svg>",
-    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 115 28' height='24'><rect y='4' width='8' height='8' fill='%23f25022'/><rect x='10' y='4' width='8' height='8' fill='%237fba00'/><rect y='14' width='8' height='8' fill='%2300a4ef'/><rect x='10' y='14' width='8' height='8' fill='%23ffb900'/><text x='24' y='19' font-family='sans-serif' font-weight='600' font-size='17' fill='%2364748b'>Microsoft</text></svg>",
-    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 28' height='24'><text y='20' font-family='sans-serif' font-weight='700' font-size='20' fill='%2364748b'>amazon</text></svg>",
-    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 85 28' height='24'><text y='20' font-family='sans-serif' font-weight='700' font-size='20' fill='%2364748b'>Meta</text></svg>",
-    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 85 28' height='24'><text y='20' font-family='sans-serif' font-weight='700' font-size='20' fill='%2364748b'>Apple</text></svg>",
-  ];
-
   return (
     <>
-      {/* Universal Global Navbar */}
       <Navbar />
 
-      <div className="min-h-screen pb-20">
-        {/* Hero Section */}
-        <div className="relative flex flex-col items-center justify-center text-sm px-4 md:px-16 lg:px-24 xl:px-40 text-black">
-          <div className="absolute top-28 xl:top-10 -z-10 left-1/4 size-72 sm:size-96 xl:size-120 2xl:size-132 bg-green-300 blur-[100px] opacity-30"></div>
+      <section className="w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-20 pt-16 pb-20 md:pt-24 md:pb-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Column: Editorial Headline & Actions */}
+          <div className="lg:col-span-6 space-y-6">
+            <ScrollReveal>
+              <p className="font-mono-tabular text-xs text-stone-500 tracking-wide">
+                Resume builder · ATS audit · Cover letters · LaTeX export
+              </p>
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[60px] font-normal text-[#171614] leading-[1.06] tracking-[-0.02em] mt-4">
+                Tailor your resume to any role in 60 seconds
+              </h1>
+              <p className="text-base sm:text-lg text-stone-600 leading-relaxed max-w-xl mt-5">
+                Compare your resume against any job description, surface missing keywords, generate a matching cover letter, and export a printable A4 PDF or LaTeX source.
+              </p>
 
-          {/* Avatars + Stars */}
-          <ScrollReveal animation="fade-down" delay={100}>
-            <div className="flex items-center mt-24">
-              <div className="flex -space-x-3 pr-3">
-                <img
-                  src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200"
-                  alt="user3"
-                  className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[1]"
-                />
-                <img
-                  src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200"
-                  alt="user1"
-                  className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[2]"
-                />
-                <img
-                  src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200"
-                  alt="user2"
-                  className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[3]"
-                />
-                <img
-                  src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?q=80&w=200"
-                  alt="user4"
-                  className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[4]"
-                />
-                <img
-                  src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=200"
-                  alt="user5"
-                  className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[5]"
-                />
+              <div className="flex flex-wrap items-center gap-3 mt-8">
+                <Link
+                  href="/app"
+                  className="inline-flex items-center gap-2 bg-[#15803D] hover:bg-[#166534] text-white rounded-lg px-6 h-11 text-sm font-medium transition-colors"
+                >
+                  <span>Tailor your resume</span>
+                  <ArrowRight size={16} strokeWidth={1.5} />
+                </Link>
+                <Link
+                  href="/ats-score"
+                  className="inline-flex items-center gap-2 bg-white hover:bg-stone-100 border border-stone-300/90 text-stone-800 rounded-lg px-5 h-11 text-sm font-medium transition-colors"
+                >
+                  <span>Check ATS score</span>
+                </Link>
               </div>
+            </ScrollReveal>
+          </div>
 
-              <div>
-                <div className="flex">
-                  {[...Array(5)].map((_, i) => (
-                    <svg
-                      key={i}
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="#16a34a"
-                      stroke="#16a34a"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="lucide lucide-star"
-                    >
-                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                    </svg>
-                  ))}
+          {/* Right Column: Real Product Moment (A4 Resume + ATS Score Preview) */}
+          <div className="lg:col-span-6">
+            <ScrollReveal delay={120}>
+              <div className="bg-white border border-stone-200/90 rounded-2xl p-6 shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
+                {/* Top Meta Bar */}
+                <div className="flex items-center justify-between pb-4 border-b border-stone-200/80">
+                  <div>
+                    <p className="text-xs text-stone-500">Target role</p>
+                    <p className="text-sm font-medium text-stone-900">Backend Engineer · Stripe</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-xs text-stone-500">ATS match</p>
+                    <p className="font-mono-tabular text-2xl font-medium text-[#15803D] leading-none mt-0.5">
+                      88%
+                    </p>
+                  </div>
                 </div>
-                <p className="text-sm text-gray-700">Used by freshers &amp; developers across India</p>
+
+                {/* Progress Bar */}
+                <div className="w-full h-1.5 bg-stone-100 rounded-full overflow-hidden mt-4">
+                  <div className="h-full bg-[#15803D] rounded-full" style={{ width: '88%' }} />
+                </div>
+
+                {/* Mini A4 Resume Sheet Preview */}
+                <div className="mt-5 bg-[#FAF9F6] border border-stone-200/80 rounded-xl p-5 space-y-4">
+                  <div className="flex items-start justify-between border-b border-stone-200 pb-3">
+                    <div>
+                      <p className="text-sm font-semibold text-stone-900">Ananya Iyer</p>
+                      <p className="text-xs text-stone-600 mt-0.5">
+                        Backend Engineer · Bengaluru · ananya@iyer.dev
+                      </p>
+                    </div>
+                    <span className="font-mono-tabular text-[11px] text-stone-500 bg-white border border-stone-200 px-2 py-0.5 rounded">
+                      A4 · 1 page
+                    </span>
+                  </div>
+
+                  <div className="space-y-2">
+                    <p className="text-xs font-medium text-stone-800">Experience</p>
+                    <div className="text-xs text-stone-600 leading-relaxed space-y-1">
+                      <p className="font-medium text-stone-800">
+                        Software Engineer, Razorpay{' '}
+                        <span className="font-mono-tabular text-stone-500 font-normal">
+                          2023 – Present
+                        </span>
+                      </p>
+                      <p>
+                        Reduced webhook processing latency by 42% using Go workers, Redis streams, and idempotent PostgreSQL transactions.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap gap-1.5">
+                      {['PostgreSQL', 'Distributed Systems', 'Go', 'REST APIs'].map((kw) => (
+                        <span
+                          key={kw}
+                          className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded bg-white border border-stone-200 text-stone-700"
+                        >
+                          <Check size={11} strokeWidth={1.75} className="text-[#15803D]" />
+                          {kw}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="font-mono-tabular text-[11px] text-stone-500">
+                      +cover_letter.pdf
+                    </span>
+                  </div>
+                </div>
               </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Headline */}
-          <ScrollReveal animation="fade-up" delay={200} className="w-full flex justify-center">
-            <h1 className="text-5xl md:text-6xl font-semibold max-w-5xl text-center mt-4 md:leading-[70px]">
-              Tailor your resume to any job in{' '}
-              <span className="bg-gradient-to-r from-green-700 to-green-600 bg-clip-text text-transparent text-nowrap">
-                60 seconds.
-              </span>
-            </h1>
-          </ScrollReveal>
-
-          {/* Subtitle */}
-          <ScrollReveal animation="fade-up" delay={300}>
-            <p className="max-w-xl text-center text-base my-7 text-slate-600">
-              Get an instant ATS match score with missing keyword chips, a tailored resume, and a matching cover letter delivered as a clean LaTeX-built PDF. No signup trap.
-            </p>
-          </ScrollReveal>
-
-          {/* CTA Buttons */}
-          <ScrollReveal animation="fade-up" delay={400}>
-            <div className="flex items-center gap-4">
-              <Link
-                href="/app"
-                className="bg-green-500 hover:bg-green-600 text-white rounded-full px-9 h-12 m-1 ring-offset-2 ring-1 ring-green-400 flex items-center transition-colors font-medium active:scale-95"
-              >
-                <span>Tailor your resume</span>
-                <ArrowRight className="ml-1.5 size-4" />
-              </Link>
-              <Link
-                href="/pricing"
-                className="flex items-center gap-2 border border-slate-400 hover:bg-green-50 transition rounded-full px-7 h-12 text-slate-700 active:scale-95 font-medium"
-              >
-                <span>View pricing</span>
-              </Link>
-            </div>
-          </ScrollReveal>
-
-          {/* Trusted Companies Logos (No clipboard image) */}
-          <ScrollReveal animation="fade-up" delay={500} className="w-full flex flex-col items-center">
-            <p className="py-6 text-slate-600 mt-14">Trusted by job seekers placed at leading tech companies</p>
-
-            <div
-              className="flex flex-wrap justify-between max-sm:justify-center items-center gap-6 max-w-3xl w-full mx-auto py-4 opacity-80"
-              id="logo-container"
-            >
-              {logos.map((logo, index) => (
-                <img key={index} src={logo} alt="company logo" className="h-6 w-auto max-w-xs" />
-              ))}
-            </div>
-          </ScrollReveal>
+            </ScrollReveal>
+          </div>
         </div>
-      </div>
+      </section>
     </>
   );
 };

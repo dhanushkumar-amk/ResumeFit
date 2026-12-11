@@ -241,39 +241,36 @@ function LoginForm() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-slate-50/60 px-4 py-12">
-      <div className="w-full max-w-[400px] border border-slate-200/90 rounded-2xl p-7 sm:p-9 bg-white shadow-xl shadow-slate-200/50 relative transition-all">
+    <div className="flex items-center justify-center min-h-screen bg-[#FAF9F6] px-4 py-12">
+      <div className="w-full max-w-[400px] border border-stone-200/90 rounded-xl p-7 sm:p-9 bg-white shadow-[0_8px_24px_rgba(0,0,0,0.05)] relative">
         {/* Brand Logo Header */}
         <div className="flex flex-col items-center mb-6">
           <div className="flex items-center gap-2 mb-2">
-            <div className="size-10 rounded-xl bg-gradient-to-tr from-green-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-green-500/20">
-              <GraduationCap className="size-6 text-white" />
-            </div>
-            <span className="font-bold text-2xl tracking-tight text-zinc-900">ResumeFit</span>
+            <img src="/logo.svg" alt="ResumeFit" className="h-9 w-auto" />
           </div>
-          <span className="text-xs text-zinc-500 font-medium">Tailor in 60s • Beat the ATS</span>
+          <span className="text-xs text-stone-500">Tailor in 60s · Beat the ATS</span>
         </div>
 
         {/* ===================== VIEW 1: LOGIN / REGISTER ===================== */}
         {(state === 'login' || state === 'register') && (
           <form onSubmit={handleAuthSubmit} className="text-center">
-            <h1 className="text-gray-900 text-2xl font-bold tracking-tight">
-              {state === 'login' ? 'Welcome Back' : 'Create an Account'}
+            <h1 className="font-display text-3xl font-normal text-[#171614] tracking-tight">
+              {state === 'login' ? 'Sign in to ResumeFit' : 'Create your account'}
             </h1>
-            <p className="text-gray-500 text-xs sm:text-sm mt-1.5">
+            <p className="text-stone-500 text-xs sm:text-sm mt-1.5">
               {state === 'login'
-                ? 'Enter your credentials to access your dashboard'
-                : 'Get started with instant ATS scoring and LaTeX resumes'}
+                ? 'Access your saved resumes, cover letters, and ATS audits'
+                : 'Start with two free tailored resumes and ATS keyword checks'}
             </p>
 
             {state === 'register' && (
-              <div className="flex items-center mt-6 w-full bg-slate-50/80 border border-slate-300/80 focus-within:border-green-600 focus-within:bg-white h-12 rounded-xl overflow-hidden px-4 gap-3 transition">
-                <User2Icon size={18} className="text-slate-400 shrink-0" />
+              <div className="flex items-center mt-6 w-full bg-[#FAF9F6] border border-stone-200 focus-within:border-[#15803D] focus-within:bg-white h-11 rounded-lg overflow-hidden px-3.5 gap-3 transition-colors">
+                <User2Icon size={16} strokeWidth={1.5} className="text-stone-400 shrink-0" />
                 <input
                   type="text"
                   name="name"
                   placeholder="Full name"
-                  className="border-none outline-none ring-0 w-full bg-transparent text-sm text-slate-800 placeholder-slate-400"
+                  className="border-none outline-none ring-0 w-full bg-transparent text-sm text-stone-800 placeholder-stone-400"
                   value={formData.name}
                   onChange={handleChange}
                   required
@@ -281,26 +278,26 @@ function LoginForm() {
               </div>
             )}
 
-            <div className="flex items-center w-full mt-4 bg-slate-50/80 border border-slate-300/80 focus-within:border-green-600 focus-within:bg-white h-12 rounded-xl overflow-hidden px-4 gap-3 transition">
-              <Mail size={17} className="text-slate-400 shrink-0" />
+            <div className="flex items-center w-full mt-4 bg-[#FAF9F6] border border-stone-200 focus-within:border-[#15803D] focus-within:bg-white h-11 rounded-lg overflow-hidden px-3.5 gap-3 transition-colors">
+              <Mail size={16} strokeWidth={1.5} className="text-stone-400 shrink-0" />
               <input
                 type="email"
                 name="email"
                 placeholder="Email address"
-                className="border-none outline-none ring-0 w-full bg-transparent text-sm text-slate-800 placeholder-slate-400"
+                className="border-none outline-none ring-0 w-full bg-transparent text-sm text-stone-800 placeholder-stone-400"
                 value={formData.email}
                 onChange={handleChange}
                 required
               />
             </div>
 
-            <div className="flex items-center mt-4 w-full bg-slate-50/80 border border-slate-300/80 focus-within:border-green-600 focus-within:bg-white h-12 rounded-xl overflow-hidden px-4 gap-3 transition">
-              <Lock size={17} className="text-slate-400 shrink-0" />
+            <div className="flex items-center mt-3.5 w-full bg-[#FAF9F6] border border-stone-200 focus-within:border-[#15803D] focus-within:bg-white h-11 rounded-lg overflow-hidden px-3.5 gap-3 transition-colors">
+              <Lock size={16} strokeWidth={1.5} className="text-stone-400 shrink-0" />
               <input
                 type={showPassword ? 'text' : 'password'}
                 name="password"
                 placeholder="Password"
-                className="border-none outline-none ring-0 w-full bg-transparent text-sm text-slate-800 placeholder-slate-400"
+                className="border-none outline-none ring-0 w-full bg-transparent text-sm text-stone-800 placeholder-stone-400"
                 value={formData.password}
                 onChange={handleChange}
                 required
@@ -308,10 +305,10 @@ function LoginForm() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="text-slate-400 hover:text-slate-600 focus:outline-none p-1 cursor-pointer"
+                className="text-stone-400 hover:text-stone-600 focus:outline-none p-1"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
-                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                {showPassword ? <EyeOff size={16} strokeWidth={1.5} /> : <Eye size={16} strokeWidth={1.5} />}
               </button>
             </div>
 
@@ -322,7 +319,7 @@ function LoginForm() {
                     setResetEmail(formData.email);
                     setState('forgot');
                   }}
-                  className="text-xs font-medium text-green-600 hover:text-green-700 hover:underline transition cursor-pointer"
+                  className="text-xs font-medium text-[#15803D] hover:underline"
                   type="button"
                 >
                   Forgot password?
@@ -333,18 +330,18 @@ function LoginForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className="mt-6 w-full h-11 rounded-xl text-white font-medium text-sm bg-green-600 hover:bg-green-700 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-md shadow-green-600/20 disabled:opacity-70 cursor-pointer"
+              className="mt-6 w-full h-11 rounded-lg text-white font-medium text-sm bg-[#15803D] hover:bg-[#166534] transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {isLoading && <LoaderCircle className="size-4 animate-spin" />}
-              <span>{state === 'login' ? 'Sign In' : 'Create Account'}</span>
+              <span>{state === 'login' ? 'Sign in' : 'Create account'}</span>
             </button>
 
             <p
               onClick={() => setState((prev) => (prev === 'login' ? 'register' : 'login'))}
-              className="text-slate-500 text-xs sm:text-sm mt-5 cursor-pointer select-none"
+              className="text-stone-500 text-xs sm:text-sm mt-5 cursor-pointer select-none"
             >
               {state === 'login' ? "Don't have an account?" : 'Already have an account?'}{' '}
-              <span className="text-green-600 font-semibold hover:underline">
+              <span className="text-[#15803D] font-medium hover:underline">
                 {state === 'login' ? 'Sign up' : 'Log in'}
               </span>
             </p>
@@ -362,26 +359,26 @@ function LoginForm() {
               <ArrowLeft size={14} /> Back to Login
             </button>
 
-            <div className="flex items-center gap-2 mb-2">
-              <div className="size-8 rounded-lg bg-green-100 flex items-center justify-center text-green-600">
-                <KeyRound size={18} />
+            <div className="flex items-center gap-2.5 mb-2">
+              <div className="size-8 rounded-lg bg-[#F2F0EB] border border-stone-200 flex items-center justify-center text-stone-700">
+                <KeyRound size={16} strokeWidth={1.5} />
               </div>
-              <h2 className="text-slate-900 text-xl font-bold">Reset Password</h2>
+              <h2 className="text-stone-900 text-lg font-medium">Reset password</h2>
             </div>
 
-            <p className="text-slate-500 text-xs leading-relaxed mb-6">
-              Enter your registered account email and we'll send a 6-digit OTP code to verify your identity.
+            <p className="text-stone-500 text-xs leading-relaxed mb-6">
+              Enter your registered email and we&apos;ll send a 6-digit OTP code to verify your identity.
             </p>
 
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-              Email Address
+            <label className="block text-xs font-medium text-stone-700 mb-1.5">
+              Email address
             </label>
-            <div className="flex items-center w-full bg-slate-50/80 border border-slate-300/80 focus-within:border-green-600 focus-within:bg-white h-12 rounded-xl overflow-hidden px-4 gap-3 transition">
-              <Mail size={17} className="text-slate-400 shrink-0" />
+            <div className="flex items-center w-full bg-[#FAF9F6] border border-stone-200 focus-within:border-[#15803D] focus-within:bg-white h-11 rounded-lg overflow-hidden px-3.5 gap-3 transition-colors">
+              <Mail size={16} strokeWidth={1.5} className="text-stone-400 shrink-0" />
               <input
                 type="email"
                 placeholder="name@company.com"
-                className="border-none outline-none ring-0 w-full bg-transparent text-sm text-slate-800 placeholder-slate-400"
+                className="border-none outline-none ring-0 w-full bg-transparent text-sm text-stone-800 placeholder-stone-400"
                 value={resetEmail}
                 onChange={(e) => setResetEmail(e.target.value)}
                 required
@@ -392,10 +389,10 @@ function LoginForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className="mt-6 w-full h-11 rounded-xl text-white font-medium text-sm bg-green-600 hover:bg-green-700 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-md shadow-green-600/20 disabled:opacity-70 cursor-pointer"
+              className="mt-6 w-full h-11 rounded-lg text-white font-medium text-sm bg-[#15803D] hover:bg-[#166534] transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {isLoading && <LoaderCircle className="size-4 animate-spin" />}
-              <span>Send 6-Digit OTP</span>
+              <span>Send 6-digit OTP</span>
             </button>
           </form>
         )}
@@ -411,15 +408,15 @@ function LoginForm() {
               <ArrowLeft size={14} /> Change Email
             </button>
 
-            <div className="flex items-center gap-2 mb-2">
-              <div className="size-8 rounded-lg bg-green-100 flex items-center justify-center text-green-600">
-                <ShieldCheck size={18} />
+            <div className="flex items-center gap-2.5 mb-2">
+              <div className="size-8 rounded-lg bg-[#F2F0EB] border border-stone-200 flex items-center justify-center text-stone-700">
+                <ShieldCheck size={16} strokeWidth={1.5} />
               </div>
-              <h2 className="text-slate-900 text-xl font-bold">Enter OTP Code</h2>
+              <h2 className="text-stone-900 text-lg font-medium">Enter OTP code</h2>
             </div>
 
-            <p className="text-slate-500 text-xs leading-relaxed mb-6">
-              We sent a 6-digit verification code via email to <strong className="text-slate-700">{resetEmail}</strong>.
+            <p className="text-stone-500 text-xs leading-relaxed mb-6">
+              We sent a 6-digit verification code via email to <strong className="text-stone-800 font-medium">{resetEmail}</strong>.
             </p>
 
             {/* 6 Segmented OTP Inputs */}
@@ -434,7 +431,7 @@ function LoginForm() {
                   value={digit}
                   onChange={(e) => handleOtpChange(index, e.target.value)}
                   onKeyDown={(e) => handleOtpKeyDown(index, e)}
-                  className="size-11 sm:size-12 text-center text-lg font-bold rounded-xl border border-slate-300 focus:border-green-600 focus:ring-2 focus:ring-green-500/20 outline-none transition bg-slate-50 focus:bg-white text-slate-900"
+                  className="font-mono-tabular size-11 sm:size-12 text-center text-lg font-medium rounded-lg border border-stone-300 focus:border-[#15803D] focus:ring-1 focus:ring-[#15803D]/30 outline-none transition-colors bg-[#FAF9F6] focus:bg-white text-stone-900"
                 />
               ))}
             </div>
@@ -442,10 +439,10 @@ function LoginForm() {
             <button
               type="submit"
               disabled={isLoading || otpValues.join('').length !== 6}
-              className="w-full h-11 rounded-xl text-white font-medium text-sm bg-green-600 hover:bg-green-700 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-md shadow-green-600/20 disabled:opacity-50 cursor-pointer"
+              className="w-full h-11 rounded-lg text-white font-medium text-sm bg-[#15803D] hover:bg-[#166534] transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {isLoading && <LoaderCircle className="size-4 animate-spin" />}
-              <span>Verify Code</span>
+              <span>Verify code</span>
             </button>
 
             {/* Resend Link + Countdown */}
@@ -472,26 +469,26 @@ function LoginForm() {
         {/* ===================== VIEW 4: RESET PASSWORD ===================== */}
         {state === 'reset' && (
           <form onSubmit={handleResetPassword} className="text-left">
-            <div className="flex items-center gap-2 mb-2">
-              <div className="size-8 rounded-lg bg-green-100 flex items-center justify-center text-green-600">
-                <CheckCircle2 size={18} />
+            <div className="flex items-center gap-2.5 mb-2">
+              <div className="size-8 rounded-lg bg-[#F2F0EB] border border-stone-200 flex items-center justify-center text-stone-700">
+                <CheckCircle2 size={16} strokeWidth={1.5} />
               </div>
-              <h2 className="text-slate-900 text-xl font-bold">New Password</h2>
+              <h2 className="text-stone-900 text-lg font-medium">New password</h2>
             </div>
 
-            <p className="text-slate-500 text-xs leading-relaxed mb-6">
-              Create a new secure password for <strong className="text-slate-700">{resetEmail}</strong>.
+            <p className="text-stone-500 text-xs leading-relaxed mb-6">
+              Create a new password for <strong className="text-stone-800 font-medium">{resetEmail}</strong>.
             </p>
 
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-              New Password
+            <label className="block text-xs font-medium text-stone-700 mb-1.5">
+              New password
             </label>
-            <div className="flex items-center w-full bg-slate-50/80 border border-slate-300/80 focus-within:border-green-600 focus-within:bg-white h-12 rounded-xl overflow-hidden px-4 gap-3 transition mb-4">
-              <Lock size={17} className="text-slate-400 shrink-0" />
+            <div className="flex items-center w-full bg-[#FAF9F6] border border-stone-200 focus-within:border-[#15803D] focus-within:bg-white h-11 rounded-lg overflow-hidden px-3.5 gap-3 transition-colors mb-4">
+              <Lock size={16} strokeWidth={1.5} className="text-stone-400 shrink-0" />
               <input
                 type={showPassword ? 'text' : 'password'}
                 placeholder="At least 6 characters"
-                className="border-none outline-none ring-0 w-full bg-transparent text-sm text-slate-800 placeholder-slate-400"
+                className="border-none outline-none ring-0 w-full bg-transparent text-sm text-stone-800 placeholder-stone-400"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 required
@@ -500,21 +497,21 @@ function LoginForm() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
+                className="text-stone-400 hover:text-stone-600 p-1"
               >
-                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                {showPassword ? <EyeOff size={16} strokeWidth={1.5} /> : <Eye size={16} strokeWidth={1.5} />}
               </button>
             </div>
 
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-              Confirm New Password
+            <label className="block text-xs font-medium text-stone-700 mb-1.5">
+              Confirm new password
             </label>
-            <div className="flex items-center w-full bg-slate-50/80 border border-slate-300/80 focus-within:border-green-600 focus-within:bg-white h-12 rounded-xl overflow-hidden px-4 gap-3 transition">
-              <Lock size={17} className="text-slate-400 shrink-0" />
+            <div className="flex items-center w-full bg-[#FAF9F6] border border-stone-200 focus-within:border-[#15803D] focus-within:bg-white h-11 rounded-lg overflow-hidden px-3.5 gap-3 transition-colors">
+              <Lock size={16} strokeWidth={1.5} className="text-stone-400 shrink-0" />
               <input
                 type={showConfirmPassword ? 'text' : 'password'}
                 placeholder="Re-enter your password"
-                className="border-none outline-none ring-0 w-full bg-transparent text-sm text-slate-800 placeholder-slate-400"
+                className="border-none outline-none ring-0 w-full bg-transparent text-sm text-stone-800 placeholder-stone-400"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
@@ -523,19 +520,19 @@ function LoginForm() {
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
+                className="text-stone-400 hover:text-stone-600 p-1"
               >
-                {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                {showConfirmPassword ? <EyeOff size={16} strokeWidth={1.5} /> : <Eye size={16} strokeWidth={1.5} />}
               </button>
             </div>
 
             <button
               type="submit"
               disabled={isLoading}
-              className="mt-6 w-full h-11 rounded-xl text-white font-medium text-sm bg-green-600 hover:bg-green-700 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-md shadow-green-600/20 disabled:opacity-70 cursor-pointer"
+              className="mt-6 w-full h-11 rounded-lg text-white font-medium text-sm bg-[#15803D] hover:bg-[#166534] transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {isLoading && <LoaderCircle className="size-4 animate-spin" />}
-              <span>Save & Sign In</span>
+              <span>Save and sign in</span>
             </button>
           </form>
         )}

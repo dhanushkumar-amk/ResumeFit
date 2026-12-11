@@ -4,16 +4,14 @@ import React, { useEffect, useRef, useState } from 'react';
 
 export default function ScrollReveal({
   children,
-  animation = 'fade-up',
   delay = 0,
-  duration = 700,
+  duration = 420,
   className = '',
 }) {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Check if user prefers reduced motion
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (mediaQuery.matches) {
       setIsVisible(true);
@@ -27,10 +25,7 @@ export default function ScrollReveal({
           if (ref.current) observer.unobserve(ref.current);
         }
       },
-      {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px',
-      }
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
 
     if (ref.current) {
@@ -40,33 +35,14 @@ export default function ScrollReveal({
     return () => observer.disconnect();
   }, []);
 
-  const getTransform = () => {
-    if (isVisible) return 'none';
-    switch (animation) {
-      case 'fade-up':
-        return 'translate3d(0, 32px, 0)';
-      case 'fade-down':
-        return 'translate3d(0, -32px, 0)';
-      case 'fade-left':
-        return 'translate3d(36px, 0, 0)';
-      case 'fade-right':
-        return 'translate3d(-36px, 0, 0)';
-      case 'zoom-in':
-        return 'scale3d(0.94, 0.94, 1)';
-      default:
-        return 'translate3d(0, 32px, 0)';
-    }
-  };
-
   return (
     <div
       ref={ref}
       className={className}
       style={{
         opacity: isVisible ? 1 : 0,
-        transform: getTransform(),
-        transition: `opacity ${duration}ms cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms, transform ${duration}ms cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms`,
-        willChange: 'opacity, transform',
+        transform: isVisible ? 'none' : 'translate3d(0, 12px, 0)',
+        transition: `opacity ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`,
       }}
     >
       {children}

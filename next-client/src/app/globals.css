@@ -1,20 +1,49 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @import "tailwindcss";
 
-*{
-  font-family: "Outfit", sans-serif;
+:root {
+  --bg-page: #faf9f6;
+  --bg-card: #ffffff;
+  --bg-raised: #f2f0eb;
+  --text-primary: #171614;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --border-hairline: rgba(23, 22, 20, 0.09);
+  --accent: #15803d;
+  --accent-hover: #166534;
+}
+
+html {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 @layer base {
   button {
     @apply cursor-pointer;
   }
-  input:not([type="checkbox"]){
-    @apply outline-none focus:ring border border-gray-300 focus:ring-blue-500 focus:border-blue-500 rounded-lg;
+  input:not([type="checkbox"]) {
+    @apply outline-none focus:ring-1 border border-stone-200 focus:ring-emerald-700/30 focus:border-emerald-700 rounded-lg bg-white;
   }
   textarea {
-    @apply outline-none focus:ring border border-gray-300 focus:ring-blue-500 focus:border-blue-500 rounded-lg resize-none;
+    @apply outline-none focus:ring-1 border border-stone-200 focus:ring-emerald-700/30 focus:border-emerald-700 rounded-lg resize-none bg-white;
   }
 }
 

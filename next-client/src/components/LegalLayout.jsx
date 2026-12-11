@@ -13,18 +13,18 @@ export default function LegalLayout({
   children
 }) {
   return (
-    <div className="min-h-screen bg-white text-slate-800 flex flex-col justify-between selection:bg-green-100 selection:text-green-900">
+    <div className="min-h-screen bg-[#FAF9F6] text-stone-800 flex flex-col justify-between selection:bg-emerald-100 selection:text-emerald-900">
       {/* Universal Global Navbar */}
       <Navbar />
 
       {/* Spacious, Clean Document Body */}
       <main className="max-w-3xl mx-auto w-full px-6 py-14 sm:py-20 flex-1">
         {/* Title & Metadata */}
-        <div className="mb-14 pb-8 border-b border-slate-100">
-          <span className="text-xs font-semibold uppercase tracking-wider text-green-600 bg-green-50 px-2.5 py-1 rounded-full border border-green-200/50">
+        <div className="mb-12 pb-8 border-b border-stone-200/80">
+          <span className="text-xs font-medium text-[#15803D] bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200/80">
             {badge}
           </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-4 mb-3">
+          <h1 className="font-display text-3xl sm:text-4xl font-normal text-[#171614] tracking-tight mt-4 mb-3">
             {title}
           </h1>
           {subtitle && (

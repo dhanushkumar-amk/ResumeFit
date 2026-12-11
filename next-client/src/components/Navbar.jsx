@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { logout } from '../store/authSlice';
-import { Sparkles, Menu, X, Coins, User, LogOut, CheckCircle2, LayoutDashboard, MailCheck } from 'lucide-react';
+import { Menu, X, Coins, User, LogOut, CheckCircle2, LayoutDashboard, MailCheck } from 'lucide-react';
 
 const Navbar = () => {
   const { user } = useSelector((state) => state.auth);
@@ -23,7 +23,6 @@ const Navbar = () => {
     dispatch(logout());
   };
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -38,132 +37,134 @@ const Navbar = () => {
   const isHomePage = pathname === '/';
   const isAtsPage = pathname === '/ats-score';
 
-  // =========================================================================
-  // 1. AUTHENTICATED USER NAVBAR (Matches exact Home UI dimensions & styling)
-  // Clean: Credits, ATS Checker, "Go to Premium", and Avatar with Dropdown
-  // =========================================================================
   if (user) {
     return (
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 print:hidden no-print">
-        <nav className="flex items-center justify-between w-full py-4 px-6 md:px-16 lg:px-24 xl:px-40 text-sm">
-          {/* Logo & Navigation Links */}
-          <div className="flex items-center gap-6">
+      <header className="sticky top-0 z-50 bg-[#FAF9F6]/95 backdrop-blur-sm border-b border-stone-200/80 print:hidden no-print">
+        <nav className="flex items-center justify-between w-full h-16 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto text-sm">
+          <div className="flex items-center gap-8">
             <Link href="/app" className="flex items-center gap-2 shrink-0">
-              <img src="/logo.svg" alt="ResumeFit" className="h-11 w-auto" />
+              <img src="/logo.svg" alt="ResumeFit" className="h-9 w-auto" />
             </Link>
 
-            <div className="hidden md:flex items-center gap-4 text-xs font-medium text-slate-600">
+            <div className="hidden md:flex items-center gap-1 text-[13px] font-medium text-stone-600">
               <Link
                 href="/app"
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-colors ${
-                  pathname === '/app' ? 'bg-slate-100 text-slate-900 font-semibold' : 'hover:text-slate-900 hover:bg-slate-50'
+                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg transition-colors ${
+                  pathname === '/app'
+                    ? 'bg-stone-200/70 text-stone-900'
+                    : 'hover:text-stone-900 hover:bg-stone-100'
                 }`}
               >
-                <LayoutDashboard size={13} />
+                <LayoutDashboard size={16} strokeWidth={1.5} className="text-stone-500" />
                 <span>Dashboard</span>
               </Link>
               <Link
                 href="/app/cover-letters"
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-colors ${
-                  pathname?.startsWith('/app/cover-letter') ? 'bg-slate-100 text-slate-900 font-semibold' : 'hover:text-slate-900 hover:bg-slate-50'
+                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg transition-colors ${
+                  pathname?.startsWith('/app/cover-letter')
+                    ? 'bg-stone-200/70 text-stone-900'
+                    : 'hover:text-stone-900 hover:bg-stone-100'
                 }`}
               >
-                <MailCheck size={13} className="text-blue-600" />
+                <MailCheck size={16} strokeWidth={1.5} className="text-stone-500" />
                 <span>Cover Letters</span>
               </Link>
               <Link
                 href="/ats-score"
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-colors ${
-                  isAtsPage ? 'bg-green-50 text-green-700 font-semibold border border-green-200' : 'hover:text-green-600 hover:bg-green-50/50'
+                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg transition-colors ${
+                  isAtsPage
+                    ? 'bg-stone-200/70 text-stone-900'
+                    : 'hover:text-stone-900 hover:bg-stone-100'
                 }`}
               >
-                <CheckCircle2 size={13} className="text-green-600" />
+                <CheckCircle2 size={16} strokeWidth={1.5} className="text-stone-500" />
                 <span>ATS Checker</span>
               </Link>
             </div>
           </div>
 
-          {/* Right Action Items: Credits, Go to Premium, Avatar Dropdown */}
-          <div className="flex items-center gap-3 md:gap-4">
-            {/* Credits Icon with Number */}
+          <div className="flex items-center gap-3">
             <div
-              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-stone-200/90 text-xs font-medium text-stone-700"
               title="Credits remaining"
             >
-              <Coins size={14} className="text-amber-500 shrink-0" />
-              <span>{user.credits !== undefined ? user.credits : 2}</span>
-              <span className="text-slate-500 font-normal text-[11px] hidden sm:inline">Credits</span>
+              <Coins size={15} strokeWidth={1.5} className="text-stone-500 shrink-0" />
+              <span className="font-mono-tabular font-medium text-stone-900">
+                {user.credits !== undefined ? user.credits : 2}
+              </span>
+              <span className="text-stone-500 hidden sm:inline">credits</span>
             </div>
 
-            {/* Go to Premium Button */}
             <Link
               href="/app?pricing=true"
-              className="px-6 py-2 bg-green-500 hover:bg-green-600 active:scale-95 transition-all rounded-full text-white text-xs font-semibold shadow-sm shadow-green-500/20 flex items-center gap-1.5 shrink-0 cursor-pointer"
+              className="px-4 py-2 bg-[#171614] hover:bg-stone-800 transition-colors rounded-lg text-white text-xs font-medium shrink-0"
             >
-              <Sparkles size={13} className="text-white" />
-              <span>Go to Premium</span>
+              Upgrade plan
             </Link>
 
-            {/* Profile Avatar with Dropdown */}
             <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
-                className="size-9 rounded-full bg-green-500 hover:bg-green-600 active:scale-95 text-white font-bold text-xs flex items-center justify-center transition-all shadow-sm shadow-green-500/25 ring-2 ring-white hover:ring-green-300 cursor-pointer select-none"
+                className="size-9 rounded-lg bg-stone-200/80 hover:bg-stone-200 text-stone-800 font-medium text-xs flex items-center justify-center transition-colors border border-stone-300/70 select-none"
                 aria-label="User profile menu"
                 aria-expanded={profileDropdownOpen}
               >
                 {userInitial}
               </button>
 
-              {/* Profile Dropdown Menu */}
               {profileDropdownOpen && (
-                <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-100 py-1.5 z-50 transition-all">
-                  {/* User Info Header */}
-                  <div className="px-4 py-2.5 border-b border-slate-100">
-                    <p className="text-xs font-bold text-slate-900 truncate">
-                      {user?.name || 'User Account'}
+                <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.06)] border border-stone-200/90 py-1.5 z-50">
+                  <div className="px-4 py-2.5 border-b border-stone-100">
+                    <p className="text-xs font-medium text-stone-900 truncate">
+                      {user?.name || 'Account'}
                     </p>
-                    <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                    <p className="text-[11px] text-stone-500 truncate mt-0.5">
                       {user?.email}
                     </p>
                   </div>
 
-                  {/* Dropdown Options */}
                   <div className="py-1">
                     <Link
                       href="/app"
                       onClick={() => setProfileDropdownOpen(false)}
-                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-green-600 transition"
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs text-stone-700 hover:bg-stone-50 transition-colors"
                     >
-                      <LayoutDashboard size={14} className="text-slate-400" />
+                      <LayoutDashboard size={15} strokeWidth={1.5} className="text-stone-400" />
                       <span>Dashboard</span>
+                    </Link>
+                    <Link
+                      href="/app/cover-letters"
+                      onClick={() => setProfileDropdownOpen(false)}
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs text-stone-700 hover:bg-stone-50 transition-colors"
+                    >
+                      <MailCheck size={15} strokeWidth={1.5} className="text-stone-400" />
+                      <span>Cover Letters</span>
                     </Link>
                     <Link
                       href="/ats-score"
                       onClick={() => setProfileDropdownOpen(false)}
-                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-green-600 transition"
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs text-stone-700 hover:bg-stone-50 transition-colors"
                     >
-                      <CheckCircle2 size={14} className="text-green-600" />
+                      <CheckCircle2 size={15} strokeWidth={1.5} className="text-stone-400" />
                       <span>ATS Score Checker</span>
                     </Link>
                     <Link
                       href="/app/profile"
                       onClick={() => setProfileDropdownOpen(false)}
-                      className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-green-600 transition"
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs text-stone-700 hover:bg-stone-50 transition-colors"
                     >
-                      <User size={14} className="text-slate-400" />
-                      <span>View Profile</span>
+                      <User size={15} strokeWidth={1.5} className="text-stone-400" />
+                      <span>Profile & Settings</span>
                     </Link>
                   </div>
 
-                  {/* Logout Item */}
-                  <div className="pt-1 border-t border-slate-100">
+                  <div className="pt-1 border-t border-stone-100">
                     <button
                       onClick={logoutUser}
-                      className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-red-600 hover:bg-red-50 transition cursor-pointer"
+                      className="w-full flex items-center gap-2.5 px-4 py-2 text-xs text-red-600 hover:bg-red-50/70 transition-colors"
                     >
-                      <LogOut size={14} />
-                      <span>Logout</span>
+                      <LogOut size={15} strokeWidth={1.5} />
+                      <span>Log out</span>
                     </button>
                   </div>
                 </div>
@@ -175,116 +176,89 @@ const Navbar = () => {
     );
   }
 
-  // =========================================================================
-  // 2. PUBLIC MARKETING NAVBAR (Non-logged in visitors)
-  // Exact UI from user screenshot: Home, Features, ATS Checker, Testimonials, Pricing, Contact, Login, Get started
-  // =========================================================================
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
-      <nav className="flex items-center justify-between w-full py-4 px-6 md:px-16 lg:px-24 xl:px-40 text-sm">
-        {/* Brand Logo */}
+    <header className="sticky top-0 z-50 bg-[#FAF9F6]/95 backdrop-blur-sm border-b border-stone-200/80">
+      <nav className="flex items-center justify-between w-full h-16 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto text-sm">
         <Link href="/" className="flex items-center gap-2 shrink-0">
-          <img src="/logo.svg" alt="ResumeFit" className="h-11 w-auto" />
+          <img src="/logo.svg" alt="ResumeFit" className="h-9 w-auto" />
         </Link>
 
-        {/* Center Marketing Links */}
-        <div className="hidden md:flex items-center gap-7 transition duration-300 font-medium text-slate-700 text-sm">
-          <Link
-            href={isHomePage ? '#' : '/'}
-            className="hover:text-green-600 transition"
-          >
+        <div className="hidden md:flex items-center gap-7 font-medium text-stone-600 text-[13px]">
+          <Link href={isHomePage ? '#' : '/'} className="hover:text-stone-900 transition-colors">
             Home
           </Link>
-
-          <a
-            href={isHomePage ? '#features' : '/#features'}
-            className="hover:text-green-600 transition"
-          >
+          <a href={isHomePage ? '#features' : '/#features'} className="hover:text-stone-900 transition-colors">
             Features
           </a>
-
           <Link
             href="/ats-score"
-            className={'hover:text-green-600 transition flex items-center gap-1 ' + (isAtsPage ? 'text-green-600 font-semibold' : '')}
+            className={`hover:text-stone-900 transition-colors ${isAtsPage ? 'text-stone-900' : ''}`}
           >
-            <span>ATS Checker</span>
-            <span className="px-1.5 py-0.5 text-[10px] uppercase font-bold tracking-wider bg-green-100 text-green-700 rounded-full">New</span>
+            ATS Checker
           </Link>
-
-          <a
-            href={isHomePage ? '#testimonials' : '/#testimonials'}
-            className="hover:text-green-600 transition"
-          >
-            Testimonials
+          <a href={isHomePage ? '#testimonials' : '/#testimonials'} className="hover:text-stone-900 transition-colors">
+            Reviews
           </a>
-
           <a
             href={isHomePage ? '#pricing' : '/pricing'}
-            className={'transition hover:text-green-600 ' + (pathname === '/pricing' ? 'text-green-600 font-semibold' : '')}
+            className={`hover:text-stone-900 transition-colors ${pathname === '/pricing' ? 'text-stone-900' : ''}`}
           >
             Pricing
           </a>
-
           <Link
             href="/contact"
-            className={'hover:text-green-600 transition ' + (pathname === '/contact' ? 'text-green-600 font-semibold' : '')}
+            className={`hover:text-stone-900 transition-colors ${pathname === '/contact' ? 'text-stone-900' : ''}`}
           >
             Contact
           </Link>
         </div>
 
-        {/* Right Action: Login / Register */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-4">
           <Link
             href="/app?state=login"
-            className="hidden md:block px-6 py-2 border border-slate-300 active:scale-95 hover:bg-slate-50 transition-all rounded-full text-slate-700 hover:text-slate-900 text-xs font-semibold"
+            className="hidden md:block text-[13px] font-medium text-stone-600 hover:text-stone-900 transition-colors"
           >
-            Login
+            Log in
           </Link>
           <Link
             href="/app?state=register"
-            className="hidden md:block px-6 py-2 bg-green-500 hover:bg-green-600 active:scale-95 transition-all rounded-full text-white text-xs font-semibold shadow-sm shadow-green-500/20"
+            className="hidden md:block px-4 py-2 bg-[#15803D] hover:bg-[#166534] transition-colors rounded-lg text-white text-[13px] font-medium"
           >
-            Get started
+            Start free
           </Link>
 
-          {/* Mobile Menu Button */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden p-1 text-slate-700 hover:text-slate-900"
+            className="md:hidden p-1.5 text-stone-700 hover:text-stone-900 rounded-lg"
             aria-label="Toggle navigation"
           >
-            {menuOpen ? <X size={24} /> : <Menu size={24} />}
+            {menuOpen ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Slide-down Menu */}
       {menuOpen && (
-        <div className="md:hidden border-t border-slate-100 bg-white px-6 py-4 flex flex-col gap-3 text-sm font-medium">
-          <Link href="/" onClick={() => setMenuOpen(false)} className="text-slate-800 hover:text-green-600">Home</Link>
-          <a href="/#features" onClick={() => setMenuOpen(false)} className="text-slate-800 hover:text-green-600">Features</a>
-          <Link href="/ats-score" onClick={() => setMenuOpen(false)} className="text-slate-800 hover:text-green-600 flex items-center justify-between">
-            <span>ATS Checker</span>
-            <span className="px-1.5 py-0.5 text-[10px] uppercase font-bold tracking-wider bg-green-100 text-green-700 rounded-full">New</span>
-          </Link>
-          <a href="/#testimonials" onClick={() => setMenuOpen(false)} className="text-slate-800 hover:text-green-600">Testimonials</a>
-          <a href={isHomePage ? '#pricing' : '/pricing'} onClick={() => setMenuOpen(false)} className="text-slate-800 hover:text-green-600">Pricing</a>
-          <Link href="/contact" onClick={() => setMenuOpen(false)} className="text-slate-800 hover:text-green-600">Contact</Link>
-          <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
+        <div className="md:hidden border-t border-stone-200/80 bg-[#FAF9F6] px-6 py-4 flex flex-col gap-3 text-sm font-medium text-stone-700">
+          <Link href="/" onClick={() => setMenuOpen(false)} className="hover:text-stone-900">Home</Link>
+          <a href="/#features" onClick={() => setMenuOpen(false)} className="hover:text-stone-900">Features</a>
+          <Link href="/ats-score" onClick={() => setMenuOpen(false)} className="hover:text-stone-900">ATS Checker</Link>
+          <a href="/#testimonials" onClick={() => setMenuOpen(false)} className="hover:text-stone-900">Reviews</a>
+          <a href={isHomePage ? '#pricing' : '/pricing'} onClick={() => setMenuOpen(false)} className="hover:text-stone-900">Pricing</a>
+          <Link href="/contact" onClick={() => setMenuOpen(false)} className="hover:text-stone-900">Contact</Link>
+          <div className="pt-3 border-t border-stone-200 flex items-center gap-3">
             <Link
               href="/app?state=login"
               onClick={() => setMenuOpen(false)}
-              className="w-full text-center py-2 rounded-full border border-slate-300 text-slate-700 text-xs font-semibold"
+              className="flex-1 text-center py-2 rounded-lg border border-stone-300 text-stone-800 text-xs font-medium"
             >
-              Login
+              Log in
             </Link>
             <Link
               href="/app?state=register"
               onClick={() => setMenuOpen(false)}
-              className="w-full text-center py-2 rounded-full bg-green-500 text-white text-xs font-semibold"
+              className="flex-1 text-center py-2 rounded-lg bg-[#15803D] text-white text-xs font-medium"
             >
-              Get started
+              Start free
             </Link>
           </div>
         </div>

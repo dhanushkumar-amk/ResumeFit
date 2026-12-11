@@ -1,94 +1,72 @@
 "use client";
 
-import { Gauge, FileCode, Palette, Zap } from 'lucide-react';
-import React, { useState } from 'react';
+import { Gauge, FileCode, Palette, MailCheck } from 'lucide-react';
+import React from 'react';
 import Title from './Title';
 import ScrollReveal from './ScrollReveal';
 
 const Features = () => {
-    const [hoveredIndex, setHoveredIndex] = useState(0);
+  const featuresList = [
+    {
+      icon: Gauge,
+      title: 'ATS Score & Keyword Gap',
+      description:
+        'Audit your resume against any job description to see your match score, matched skills, and missing keywords before you apply.',
+    },
+    {
+      icon: MailCheck,
+      title: 'Tailored Cover Letters',
+      description:
+        'Generate and edit a 1-page printable cover letter matched to your resume, target role, and preferred tone.',
+    },
+    {
+      icon: FileCode,
+      title: 'Printable A4 & LaTeX Export',
+      description:
+        'Export crisp A4 PDFs with working hyperlinks or download clean .tex source ready for Overleaf and pdflatex.',
+    },
+    {
+      icon: Palette,
+      title: 'Four Structured Templates',
+      description:
+        'Switch between Classic, Modern, Minimal, and Photo layouts with custom accent colors and automatic page partitioning.',
+    },
+  ];
 
-    const featuresList = [
-        {
-            icon: Gauge,
-            title: "ATS Score Checker",
-            description: "Get real-time ATS compatibility ratings, keyword match analysis, and smart suggestions to easily pass automated screening filters.",
-            borderHover: "group-hover:border-violet-300",
-            bgHover: "group-hover:bg-violet-100",
-            activeBorder: "border-violet-300 bg-violet-100",
-            iconColor: "stroke-violet-600",
-        },
-        {
-            icon: FileCode,
-            title: "LaTeX Code Resume",
-            description: "Generate beautifully structured LaTeX resumes with academic-grade precision, clean typographic hierarchy, and instant PDF compilation.",
-            borderHover: "group-hover:border-green-300",
-            bgHover: "group-hover:bg-green-100",
-            activeBorder: "border-green-300 bg-green-100",
-            iconColor: "stroke-green-600",
-        },
-        {
-            icon: Palette,
-            title: "Fully Customizable",
-            description: "Personalize your layout with custom accent colors, interchangeable modern templates, flexible sections, and tailored typography.",
-            borderHover: "group-hover:border-orange-300",
-            bgHover: "group-hover:bg-orange-100",
-            activeBorder: "border-orange-300 bg-orange-100",
-            iconColor: "stroke-orange-600",
-        }
-    ];
+  return (
+    <section
+      id="features"
+      className="w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-20 border-t border-stone-200/80 scroll-mt-12"
+    >
+      <ScrollReveal>
+        <Title
+          title="Everything needed for an application"
+          description="Built around real A4 documents, verifiable keyword matching, and clean export formats."
+        />
+      </ScrollReveal>
 
-    return (
-        <div id='features' className='flex flex-col items-center my-10 scroll-mt-12'>
-            <ScrollReveal animation="fade-up" className="flex flex-col items-center">
-                <div className="flex items-center gap-2 text-sm text-green-600 bg-green-400/10 rounded-full px-6 py-1.5">
-                    <Zap width={14} />
-                    <span>Smart Features</span>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+        {featuresList.map((feature, idx) => {
+          const Icon = feature.icon;
+          return (
+            <ScrollReveal key={feature.title} delay={idx * 60}>
+              <div className="h-full bg-white border border-stone-200/90 rounded-xl p-6 flex flex-col gap-3">
+                <div className="size-9 rounded-lg bg-[#F2F0EB] border border-stone-200/80 flex items-center justify-center text-stone-700">
+                  <Icon size={18} strokeWidth={1.5} />
                 </div>
-                <Title
-                    title='Everything You Need to Get Hired'
-                    description='Create, optimize, and customize job-winning resumes tailored to industry standards and hiring managers.'
-                />
+                <h3 className="text-base font-medium text-[#171614] mt-1">
+                  {feature.title}
+                </h3>
+                <p className="text-sm text-stone-600 leading-relaxed">
+                  {feature.description}
+                </p>
+              </div>
             </ScrollReveal>
-
-            <div className="flex flex-col md:flex-row items-center xl:-mt-10 overflow-hidden">
-                <ScrollReveal animation="fade-right" delay={150} className="max-w-2xl w-full xl:-ml-32">
-                    <img
-                        className="w-full"
-                        src="https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/features/group-image-1.png"
-                        alt="Resume features preview"
-                    />
-                </ScrollReveal>
-
-                <div className="px-4 md:px-0 space-y-2">
-                    {featuresList.map((feature, idx) => {
-                        const Icon = feature.icon;
-                        const isActive = hoveredIndex === idx;
-                        return (
-                            <ScrollReveal key={idx} animation="fade-left" delay={idx * 120}>
-                                <div
-                                    onMouseEnter={() => setHoveredIndex(idx)}
-                                    className="flex items-center justify-center gap-6 max-w-md group cursor-pointer"
-                                >
-                                    <div
-                                        className={`p-6 border border-transparent ${feature.borderHover} ${feature.bgHover} flex gap-4 rounded-xl transition-all duration-200 w-full ${
-                                            isActive ? feature.activeBorder : ''
-                                        }`}
-                                    >
-                                        <Icon className={`size-6 shrink-0 ${feature.iconColor}`} />
-                                        <div className="space-y-1">
-                                            <h3 className="text-base font-semibold text-slate-800">{feature.title}</h3>
-                                            <p className="text-sm text-slate-600 max-w-xs leading-relaxed">{feature.description}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </ScrollReveal>
-                        );
-                    })}
-                </div>
-            </div>
-        </div>
-    );
+          );
+        })}
+      </div>
+    </section>
+  );
 };
 
 export default Features;

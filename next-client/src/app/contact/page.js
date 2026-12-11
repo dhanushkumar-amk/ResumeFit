@@ -38,7 +38,7 @@ export default function ContactPage() {
               <MapPin size={18} />
             </div>
             <div>
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Registered & Operating Address</p>
+              <p className="text-xs font-medium text-stone-500">Registered &amp; operating address</p>
               <p className="text-sm font-medium text-slate-800 leading-snug mt-0.5">
                 ResumeFit Technologies<br />
                 Coimbatore, Tamil Nadu 641001, India<br />
@@ -52,7 +52,7 @@ export default function ContactPage() {
               <Mail size={18} />
             </div>
             <div>
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Email Support</p>
+              <p className="text-xs font-medium text-stone-500">Email support</p>
               <a href="mailto:support@resumefit.com" className="text-sm font-medium text-green-600 hover:underline">
                 support@resumefit.com
               </a>
@@ -65,7 +65,7 @@ export default function ContactPage() {
               <Phone size={18} />
             </div>
             <div>
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Direct Phone Support</p>
+              <p className="text-xs font-medium text-stone-500">Direct phone support</p>
               <p className="text-sm font-medium text-slate-800 mt-0.5">+91 98765 43210</p>
               <p className="text-xs text-slate-500">Available Monday – Saturday, 10:00 AM – 6:00 PM IST</p>
             </div>
@@ -76,7 +76,7 @@ export default function ContactPage() {
               <Clock size={18} />
             </div>
             <div>
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Typical Response Window</p>
+              <p className="text-xs font-medium text-stone-500">Typical response window</p>
               <p className="text-sm font-medium text-slate-800 mt-0.5">Within 1 to 2 business days</p>
             </div>
           </div>
@@ -87,7 +87,7 @@ export default function ContactPage() {
                 <ShieldCheck size={18} />
               </div>
               <div>
-                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Grievance Officer (DPDP Act)</p>
+                <p className="text-xs font-medium text-stone-500">Grievance officer (DPDP Act)</p>
                 <p className="text-sm font-semibold text-slate-900 mt-0.5">Dhanush Kumar</p>
                 <a href="mailto:grievance@resumefit.com" className="text-xs text-green-600 hover:underline">
                   grievance@resumefit.com

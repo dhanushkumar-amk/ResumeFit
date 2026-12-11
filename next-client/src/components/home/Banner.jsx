@@ -1,11 +1,17 @@
-import React from 'react'
+import React from 'react';
+import Link from 'next/link';
 
 const Banner = () => {
-  return ( 
-    <div className="w-full py-2.5 font-medium text-sm text-green-800 text-center bg-gradient-to-r from-[#ABFF7E] to-[#FDFEFF]">
-        <p><span className="px-3 py-1 rounded-lg text-white bg-green-600 mr-2">New</span>AI Feature Added</p>
+  return (
+    <div className="w-full py-2 px-4 text-xs text-stone-600 text-center bg-[#F2F0EB] border-b border-stone-200/80">
+      <p>
+        ATS scoring, tailored cover letters, and LaTeX export included in every workspace{' '}
+        <Link href="/ats-score" className="text-[#15803D] font-medium hover:underline ml-1">
+          Check your ATS score
+        </Link>
+      </p>
     </div>
-  )
-}
+  );
+};
 
-export default Banner
+export default Banner;

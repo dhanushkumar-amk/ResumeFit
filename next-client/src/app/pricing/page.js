@@ -42,7 +42,7 @@ export default function PricingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col justify-between selection:bg-green-100 selection:text-green-900">
+    <div className="min-h-screen bg-[#FAF9F6] text-stone-900 flex flex-col justify-between selection:bg-emerald-100 selection:text-emerald-900">
       {/* Universal Global Navbar */}
       <Navbar />
 
@@ -52,26 +52,26 @@ export default function PricingPage() {
         <Pricing />
 
         {/* Transparent Guarantee Badges */}
-        <section className="max-w-[1120px] mx-auto px-6 py-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+        <section className="max-w-5xl mx-auto px-6 py-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 rounded-xl bg-white border border-stone-200/90">
             <div className="flex items-start gap-3.5">
-              <div className="p-2.5 rounded-xl bg-green-100 text-green-700 shrink-0">
-                <RefreshCw size={18} />
+              <div className="p-2.5 rounded-lg bg-[#F2F0EB] border border-stone-200/80 text-stone-700 shrink-0">
+                <RefreshCw size={18} strokeWidth={1.5} />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-900">No Auto-Renewals</h4>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                <h4 className="text-sm font-medium text-stone-900">No auto-renewals</h4>
+                <p className="text-xs text-stone-600 mt-1 leading-relaxed">
                   Pay once for 30 days or Lifetime. We will never silently rebill your card or UPI handle.
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-3.5">
-              <div className="p-2.5 rounded-xl bg-green-100 text-green-700 shrink-0">
-                <CreditCard size={18} />
+              <div className="p-2.5 rounded-lg bg-[#F2F0EB] border border-stone-200/80 text-stone-700 shrink-0">
+                <CreditCard size={18} strokeWidth={1.5} />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-900">Transparent Pricing</h4>
+                <h4 className="text-sm font-medium text-stone-900">Transparent pricing</h4>
                 <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                   All prices in Indian Rupees (₹) with all taxes included. Zero convenience or gateway surcharges.
                 </p>

@@ -295,20 +295,20 @@ export default function AtsScorePage() {
               <div className="flex items-center gap-5">
                 {/* Score Number Display */}
                 <div className="flex flex-col items-center justify-center size-20 rounded-2xl bg-slate-50 border border-slate-200 shrink-0">
-                  <span className={`text-3xl font-extrabold tracking-tight ${scoreColor(atsResult.overallScore)}`}>
+                  <span className={`font-mono-tabular text-3xl font-medium tracking-tight ${scoreColor(atsResult.overallScore)}`}>
                     {atsResult.overallScore}
                   </span>
-                  <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">
-                    Score / 100
+                  <span className="font-mono-tabular text-[11px] text-stone-500">
+                    / 100
                   </span>
                 </div>
 
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${scoreBgColor(atsResult.overallScore)}`}>
+                    <span className={`px-2 py-0.5 rounded-md text-xs font-medium border ${scoreBgColor(atsResult.overallScore)}`}>
                       {atsResult.verdict}
                     </span>
-                    <span className="text-xs font-bold text-slate-900">
+                    <span className="text-xs font-medium text-stone-900">
                       ATS Audit Summary
                     </span>
                   </div>
@@ -458,8 +458,8 @@ export default function AtsScorePage() {
             <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
               <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
                 <Sparkles size={15} className="text-green-600" />
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                  Recommended Improvements
+                <h4 className="text-sm font-medium text-stone-900">
+                  Recommended improvements
                 </h4>
               </div>
 
@@ -484,7 +484,7 @@ export default function AtsScorePage() {
                 <div className="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
                   {Object.entries(atsResult.sectionRecommendations).map(([section, note], idx) => (
                     <div key={idx} className="p-3 rounded-lg bg-slate-50/40 border border-slate-100 space-y-0.5">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      <p className="text-xs font-medium text-stone-700 capitalize">
                         {section}
                       </p>
                       <p className="text-xs text-slate-600 leading-relaxed">
