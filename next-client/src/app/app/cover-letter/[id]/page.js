@@ -278,16 +278,16 @@ function CoverLetterBuilderContent() {
               {/* Top Controls: Template & Color */}
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-200">
                 <div className="flex items-center gap-1.5">
-                  <Layout className="size-4 text-blue-600 mr-1" />
+                  <Layout className="size-4 text-stone-500 mr-1" />
                   {templates.map((t) => (
                     <button
                       key={t.id}
                       type="button"
                       onClick={() => setCoverLetter((prev) => ({ ...prev, template: t.id }))}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                         coverLetter.template === t.id
-                          ? 'bg-blue-600 text-white shadow-xs'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                          ? 'bg-[#171614] text-white'
+                          : 'bg-[#FAF9F6] border border-stone-200 text-stone-700 hover:bg-stone-100'
                       }`}
                     >
                       {t.name}
@@ -400,7 +400,7 @@ function CoverLetterBuilderContent() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1">
+                    <label className="block text-xs font-medium text-stone-700 mb-1.5">
                       Salutation
                     </label>
                     <input
@@ -409,14 +409,14 @@ function CoverLetterBuilderContent() {
                       onChange={(e) =>
                         setCoverLetter((prev) => ({ ...prev, salutation: e.target.value }))
                       }
-                      className="w-full px-3 py-2 text-sm"
+                      className="w-full px-3.5 py-2.5 text-sm"
                     />
                   </div>
 
                   <div>
-                    <div className="flex items-center justify-between mb-1">
-                      <label className="text-xs font-semibold text-gray-700">
-                        Opening Paragraph
+                    <div className="flex items-center justify-between mb-1.5">
+                      <label className="text-xs font-medium text-stone-700">
+                        Opening paragraph
                       </label>
                       <button
                         type="button"
@@ -424,31 +424,31 @@ function CoverLetterBuilderContent() {
                           handleEnhanceSection('opening_paragraph', coverLetter.opening_paragraph)
                         }
                         disabled={enhancingSection === 'opening_paragraph'}
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-purple-600 hover:text-purple-800"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-stone-600 hover:text-[#15803D] bg-[#FAF9F6] border border-stone-200 px-2 py-0.5 rounded-md transition-colors"
                       >
                         {enhancingSection === 'opening_paragraph' ? (
                           <Loader2 className="size-3 animate-spin" />
                         ) : (
                           <Sparkles className="size-3" />
                         )}
-                        AI Polish
+                        Refine
                       </button>
                     </div>
                     <textarea
-                      rows={3}
+                      rows={4}
                       value={coverLetter.opening_paragraph || ''}
                       onChange={(e) =>
                         setCoverLetter((prev) => ({ ...prev, opening_paragraph: e.target.value }))
                       }
                       placeholder="Introduce yourself and state the role you're applying for..."
-                      className="w-full px-3 py-2 text-sm"
+                      className="w-full px-3.5 py-2.5 text-sm leading-relaxed"
                     />
                   </div>
 
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-semibold text-gray-700">
-                        Body Paragraphs
+                      <label className="text-xs font-medium text-stone-700">
+                        Body paragraphs
                       </label>
                       <button
                         type="button"
@@ -458,29 +458,29 @@ function CoverLetterBuilderContent() {
                             body_paragraphs: [...(prev.body_paragraphs || []), ''],
                           }))
                         }
-                        className="inline-flex items-center gap-1 text-xs font-medium text-green-600 hover:text-green-700"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#15803D] hover:text-[#166534]"
                       >
-                        <Plus className="size-3.5" /> Add Paragraph
+                        <Plus className="size-3.5" /> Add paragraph
                       </button>
                     </div>
 
                     {(coverLetter.body_paragraphs || []).map((para, idx) => (
-                      <div key={idx} className="space-y-1">
+                      <div key={idx} className="space-y-1.5">
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] text-gray-500">Paragraph {idx + 1}</span>
+                          <span className="font-mono-tabular text-[11px] text-stone-500">Paragraph {idx + 1}</span>
                           <div className="flex items-center gap-2">
                             <button
                               type="button"
                               onClick={() => handleEnhanceSection('body paragraph', para, idx)}
                               disabled={enhancingSection === `body_${idx}`}
-                              className="inline-flex items-center gap-1 text-[11px] font-medium text-purple-600 hover:text-purple-800"
+                              className="inline-flex items-center gap-1 text-[11px] font-medium text-stone-600 hover:text-[#15803D] bg-[#FAF9F6] border border-stone-200 px-2 py-0.5 rounded-md transition-colors"
                             >
                               {enhancingSection === `body_${idx}` ? (
                                 <Loader2 className="size-3 animate-spin" />
                               ) : (
                                 <Sparkles className="size-3" />
                               )}
-                              AI Polish
+                              Refine
                             </button>
                             {coverLetter.body_paragraphs.length > 1 && (
                               <button
@@ -491,7 +491,7 @@ function CoverLetterBuilderContent() {
                                     body_paragraphs: prev.body_paragraphs.filter((_, i) => i !== idx),
                                   }))
                                 }
-                                className="text-gray-400 hover:text-red-500"
+                                className="text-stone-400 hover:text-red-600 transition-colors"
                               >
                                 <Trash2 className="size-3.5" />
                               </button>
@@ -499,7 +499,7 @@ function CoverLetterBuilderContent() {
                           </div>
                         </div>
                         <textarea
-                          rows={4}
+                          rows={6}
                           value={para}
                           onChange={(e) => {
                             const val = e.target.value;
@@ -510,16 +510,16 @@ function CoverLetterBuilderContent() {
                             });
                           }}
                           placeholder="Highlight relevant achievements, projects, and skills..."
-                          className="w-full px-3 py-2 text-sm"
+                          className="w-full px-3.5 py-2.5 text-sm leading-relaxed"
                         />
                       </div>
                     ))}
                   </div>
 
                   <div>
-                    <div className="flex items-center justify-between mb-1">
-                      <label className="text-xs font-semibold text-gray-700">
-                        Closing Paragraph
+                    <div className="flex items-center justify-between mb-1.5">
+                      <label className="text-xs font-medium text-stone-700">
+                        Closing paragraph
                       </label>
                       <button
                         type="button"
@@ -527,29 +527,29 @@ function CoverLetterBuilderContent() {
                           handleEnhanceSection('closing_paragraph', coverLetter.closing_paragraph)
                         }
                         disabled={enhancingSection === 'closing_paragraph'}
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-purple-600 hover:text-purple-800"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-stone-600 hover:text-[#15803D] bg-[#FAF9F6] border border-stone-200 px-2 py-0.5 rounded-md transition-colors"
                       >
                         {enhancingSection === 'closing_paragraph' ? (
                           <Loader2 className="size-3 animate-spin" />
                         ) : (
                           <Sparkles className="size-3" />
                         )}
-                        AI Polish
+                        Refine
                       </button>
                     </div>
                     <textarea
-                      rows={2}
+                      rows={3}
                       value={coverLetter.closing_paragraph || ''}
                       onChange={(e) =>
                         setCoverLetter((prev) => ({ ...prev, closing_paragraph: e.target.value }))
                       }
                       placeholder="Thank the hiring manager and express enthusiasm for an interview..."
-                      className="w-full px-3 py-2 text-sm"
+                      className="w-full px-3.5 py-2.5 text-sm leading-relaxed"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1">
+                    <label className="block text-xs font-medium text-stone-700 mb-1.5">
                       Sign-off
                     </label>
                     <input
@@ -558,7 +558,7 @@ function CoverLetterBuilderContent() {
                       onChange={(e) =>
                         setCoverLetter((prev) => ({ ...prev, sign_off: e.target.value }))
                       }
-                      className="w-full px-3 py-2 text-sm"
+                      className="w-full px-3.5 py-2.5 text-sm"
                     />
                   </div>
                 </div>

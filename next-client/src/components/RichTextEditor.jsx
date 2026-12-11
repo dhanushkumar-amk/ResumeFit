@@ -189,9 +189,9 @@ export default function RichTextEditor({
   };
 
   return (
-    <div className={`border border-slate-300 rounded-lg overflow-hidden bg-white shadow-2xs focus-within:ring-2 focus-within:ring-blue-500/30 focus-within:border-blue-500 transition-all ${className}`}>
+    <div className={`border border-stone-200 rounded-lg overflow-hidden bg-[#FAF9F6] focus-within:bg-white focus-within:ring-2 focus-within:ring-emerald-700/15 focus-within:border-[#15803D] transition-colors ${className}`}>
       {/* Formatting Toolbar */}
-      <div className="flex items-center gap-1 px-2.5 py-1.5 bg-slate-50 border-b border-slate-200 text-slate-700 select-none">
+      <div className="flex items-center gap-1 px-2.5 py-1.5 bg-[#F2F0EB]/70 border-b border-stone-200 text-stone-700 select-none">
         <button
           type="button"
           onClick={() => applyFormat('bold')}
@@ -246,7 +246,7 @@ export default function RichTextEditor({
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={handleKeyDown}
         rows={rows}
-        className="w-full p-3 text-sm text-slate-800 bg-transparent border-0 outline-none resize-none leading-relaxed placeholder:text-slate-400"
+        className="w-full p-3.5 text-sm text-stone-900 bg-transparent border-0 outline-none focus:ring-0 resize-y leading-relaxed placeholder:text-stone-400"
         placeholder={placeholder}
       />
     </div>

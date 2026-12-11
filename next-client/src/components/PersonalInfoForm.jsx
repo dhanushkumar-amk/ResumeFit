@@ -131,7 +131,7 @@ const PersonalInfoForm = ({ data, onChange, removeBackground, setRemoveBackgroun
                     type={field.type} 
                     value={data[field.key] || ""} 
                     onChange={(e)=>handleChange(field.key, e.target.value)} 
-                    className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
+                    className='mt-1 w-full px-3 py-2 border border-stone-200 rounded-lg focus:ring focus:ring-emerald-700/15 focus:border-[#15803D] outline-none transition-colors text-sm' 
                     placeholder={`Enter your ${field.label.toLowerCase()}`} 
                     required={field.required}
                 />
@@ -149,7 +149,7 @@ const PersonalInfoForm = ({ data, onChange, removeBackground, setRemoveBackgroun
               type="url" 
               value={data.linkedin || ""} 
               onChange={handleLinkedinUrlChange} 
-              className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
+              className='mt-1 w-full px-3 py-2 border border-stone-200 rounded-lg focus:ring focus:ring-emerald-700/15 focus:border-[#15803D] outline-none transition-colors text-sm' 
               placeholder="Enter your linkedin profile (e.g. https://linkedin.com/in/username)"
           />
       </div>
@@ -163,7 +163,7 @@ const PersonalInfoForm = ({ data, onChange, removeBackground, setRemoveBackgroun
               type="text" 
               value={data.linkedin_username || ""} 
               onChange={handleLinkedinUsernameChange} 
-              className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
+              className='mt-1 w-full px-3 py-2 border border-stone-200 rounded-lg focus:ring focus:ring-emerald-700/15 focus:border-[#15803D] outline-none transition-colors text-sm' 
               placeholder="Enter display name (e.g. username shown on resume)"
           />
       </div>
@@ -178,7 +178,7 @@ const PersonalInfoForm = ({ data, onChange, removeBackground, setRemoveBackgroun
               type="url" 
               value={data.website || ""} 
               onChange={handleWebsiteUrlChange} 
-              className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
+              className='mt-1 w-full px-3 py-2 border border-stone-200 rounded-lg focus:ring focus:ring-emerald-700/15 focus:border-[#15803D] outline-none transition-colors text-sm' 
               placeholder="Enter your personal website (e.g. https://www.dhanushkumar.in)"
           />
       </div>
@@ -192,7 +192,7 @@ const PersonalInfoForm = ({ data, onChange, removeBackground, setRemoveBackgroun
               type="text" 
               value={data.website_name || ""} 
               onChange={handleWebsiteNameChange} 
-              className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
+              className='mt-1 w-full px-3 py-2 border border-stone-200 rounded-lg focus:ring focus:ring-emerald-700/15 focus:border-[#15803D] outline-none transition-colors text-sm' 
               placeholder="Enter display text (e.g. dhanushkumar.in or Portfolio)"
           />
       </div>
@@ -207,7 +207,7 @@ const PersonalInfoForm = ({ data, onChange, removeBackground, setRemoveBackgroun
               type="url" 
               value={data.github || ""} 
               onChange={handleGithubUrlChange} 
-              className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
+              className='mt-1 w-full px-3 py-2 border border-stone-200 rounded-lg focus:ring focus:ring-emerald-700/15 focus:border-[#15803D] outline-none transition-colors text-sm' 
               placeholder="Enter your github profile (e.g. https://github.com/username)"
           />
       </div>
@@ -221,7 +221,7 @@ const PersonalInfoForm = ({ data, onChange, removeBackground, setRemoveBackgroun
               type="text" 
               value={data.github_username || ""} 
               onChange={handleGithubUsernameChange} 
-              className='mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm' 
+              className='mt-1 w-full px-3 py-2 border border-stone-200 rounded-lg focus:ring focus:ring-emerald-700/15 focus:border-[#15803D] outline-none transition-colors text-sm' 
               placeholder="Enter github username to display (e.g. dhanushkumar-amk)"
           />
       </div>

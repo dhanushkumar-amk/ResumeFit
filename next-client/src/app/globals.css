@@ -39,11 +39,14 @@ body {
   button {
     @apply cursor-pointer;
   }
-  input:not([type="checkbox"]) {
-    @apply outline-none focus:ring-1 border border-stone-200 focus:ring-emerald-700/30 focus:border-emerald-700 rounded-lg bg-white;
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+    @apply outline-none border border-stone-200 bg-[#FAF9F6] text-stone-900 placeholder:text-stone-400 rounded-lg transition-colors focus:bg-white focus:border-[#15803D] focus:ring-2 focus:ring-emerald-700/15;
+  }
+  select {
+    @apply outline-none border border-stone-200 bg-[#FAF9F6] text-stone-900 rounded-lg transition-colors focus:bg-white focus:border-[#15803D] focus:ring-2 focus:ring-emerald-700/15;
   }
   textarea {
-    @apply outline-none focus:ring-1 border border-stone-200 focus:ring-emerald-700/30 focus:border-emerald-700 rounded-lg resize-none bg-white;
+    @apply outline-none border border-stone-200 bg-[#FAF9F6] text-stone-900 placeholder:text-stone-400 rounded-lg resize-y transition-colors focus:bg-white focus:border-[#15803D] focus:ring-2 focus:ring-emerald-700/15;
   }
 }
 
