@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import api from '../../configs/api';
 import toast from 'react-hot-toast';
+import Navbar from '../../components/Navbar';
 
 export default function AtsScorePage() {
   const { user, token } = useSelector((state) => state.auth);
@@ -136,28 +137,24 @@ export default function AtsScorePage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50/70 text-slate-800 pb-24 font-sans">
-      
-      {/* Header - Minimal & Airy */}
-      <div className="max-w-3xl mx-auto pt-12 pb-6 px-4 text-center">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-medium mb-3 shadow-2xs">
-          <Zap size={12} className="text-green-600 fill-green-600" />
-          <span>Real-time ATS & Market Scanner</span>
-        </div>
+    <div className="min-h-screen bg-[#FAFAFA] text-[#09090B] pb-24">
+      <Navbar />
 
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900">
-          Check your resume's ATS score
+      {/* Header */}
+      <div className="max-w-5xl mx-auto pt-10 pb-6 px-6 border-b border-zinc-200/80 mb-8">
+        <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#09090B]">
+          ATS score checker
         </h1>
-        <p className="mt-2 text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
-          Upload your resume to benchmark keyword density, metrics, and formatting against real enterprise hiring filters.
+        <p className="mt-1.5 text-sm text-zinc-600 max-w-xl leading-relaxed">
+          Upload your resume PDF to audit keyword coverage, formatting, and role alignment against live hiring benchmarks.
         </p>
       </div>
 
-      <div className="max-w-3xl mx-auto px-4 space-y-6">
+      <div className="max-w-5xl mx-auto px-6 space-y-6">
         
         {/* Main Input Form Card */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 transition">
-          <form onSubmit={handleAnalyze} className="space-y-4">
+        <div className="bg-white rounded-xl border border-zinc-200 p-6">
+          <form onSubmit={handleAnalyze} className="space-y-5">
             
             {/* 1. Upload Zone */}
             {!file ? (
@@ -166,10 +163,10 @@ export default function AtsScorePage() {
                 onDragLeave={handleDragLeave}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className={`border border-dashed rounded-xl p-6 text-center cursor-pointer transition-all duration-150 flex flex-col items-center justify-center gap-2 ${
+                className={`border border-dashed rounded-lg p-7 text-center cursor-pointer transition-colors flex flex-col items-center justify-center gap-2.5 ${
                   isDragging
-                    ? 'border-green-500 bg-green-50/50'
-                    : 'border-slate-300 hover:border-slate-400 hover:bg-slate-50/50 bg-slate-50/20'
+                    ? 'border-[#15803D] bg-emerald-50/40'
+                    : 'border-zinc-300 hover:border-zinc-400 bg-[#FAFAFA] hover:bg-zinc-100/60'
                 }`}
               >
                 <input
@@ -179,30 +176,30 @@ export default function AtsScorePage() {
                   className="hidden"
                   onChange={(e) => handleFile(e.target.files?.[0])}
                 />
-                <div className="size-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-600 shadow-2xs">
-                  <UploadCloud size={17} />
+                <div className="size-10 rounded-lg bg-white border border-zinc-200 flex items-center justify-center text-zinc-600">
+                  <UploadCloud size={18} strokeWidth={1.5} />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-slate-800">
-                    Click to upload or drag &amp; drop your resume PDF
+                  <p className="text-sm font-medium text-zinc-900">
+                    Click to upload or drag and drop your resume PDF
                   </p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
-                    Standard PDF formats accepted (up to 10MB)
+                  <p className="text-xs text-zinc-500 mt-0.5">
+                    PDF format accepted (up to 10 MB)
                   </p>
                 </div>
               </div>
             ) : (
-              <div className="flex items-center justify-between p-3.5 px-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="flex items-center justify-between p-3.5 px-4 rounded-lg bg-[#FAFAFA] border border-zinc-200">
                 <div className="flex items-center gap-3 truncate">
-                  <div className="size-8 rounded-lg bg-green-100 text-green-700 flex items-center justify-center shrink-0">
-                    <FileText size={16} />
+                  <div className="size-9 rounded-lg bg-emerald-50 border border-emerald-200/80 text-[#15803D] flex items-center justify-center shrink-0">
+                    <FileText size={16} strokeWidth={1.5} />
                   </div>
                   <div className="truncate">
-                    <p className="text-xs font-semibold text-slate-900 truncate">
+                    <p className="text-xs font-medium text-zinc-900 truncate">
                       {file.name}
                     </p>
-                    <p className="text-[11px] text-emerald-600 flex items-center gap-1 font-medium">
-                      <CheckCircle2 size={11} /> Parsed &amp; ready for scoring
+                    <p className="text-[11px] text-[#15803D] flex items-center gap-1 font-medium mt-0.5">
+                      <CheckCircle2 size={11} /> Parsed and ready for scoring
                     </p>
                   </div>
                 </div>
@@ -210,7 +207,7 @@ export default function AtsScorePage() {
                 <button
                   type="button"
                   onClick={removeFile}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition cursor-pointer"
+                  className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 hover:bg-zinc-200/60 transition-colors"
                   title="Remove file"
                 >
                   <X size={15} />
@@ -219,64 +216,64 @@ export default function AtsScorePage() {
             )}
 
             {/* 2. Target Role Input */}
-            <div className="pt-1">
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Target Role / Job Title
+            <div>
+              <label className="block text-xs font-medium text-zinc-700 mb-1.5">
+                Target role or job title
               </label>
               <input
                 type="text"
                 placeholder="e.g. AI Engineer, Full Stack Developer, Product Manager"
                 value={jobTitle}
                 onChange={(e) => setJobTitle(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-medium focus:border-green-600 focus:ring-1 focus:ring-green-600 outline-none text-slate-900 transition"
+                className="w-full px-3.5 py-2.5 text-sm"
               />
             </div>
 
-            {/* 3. Optional Job Description Accordion */}
+            {/* 3. Optional Job Description */}
             <div>
               <button
                 type="button"
                 onClick={() => setShowJdInput(!showJdInput)}
-                className="text-[11px] font-medium text-slate-500 hover:text-green-700 transition flex items-center gap-1 cursor-pointer py-1"
+                className="text-xs font-medium text-zinc-600 hover:text-[#15803D] transition-colors flex items-center gap-1 py-1"
               >
-                <span>{showJdInput ? 'Hide' : '+ Add'} Target Job Description (Optional)</span>
-                {showJdInput ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+                <span>{showJdInput ? 'Hide' : '+ Add'} target job description (optional)</span>
+                {showJdInput ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
               </button>
 
               {showJdInput && (
-                <div className="mt-2 animate-in fade-in duration-150">
+                <div className="mt-2">
                   <textarea
-                    rows={3}
+                    rows={4}
                     placeholder="Paste job posting requirements to compare exact keyword overlap..."
                     value={jobDescription}
                     onChange={(e) => setJobDescription(e.target.value)}
-                    className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-normal focus:border-green-600 focus:ring-1 focus:ring-green-600 outline-none text-slate-900 resize-none transition"
+                    className="w-full px-3.5 py-2.5 text-sm leading-relaxed"
                   />
                 </div>
               )}
             </div>
 
             {/* Bottom Actions */}
-            <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                <Globe size={12} className="text-slate-400 shrink-0" />
-                <span>Web market search powered by Tavily</span>
+            <div className="pt-4 border-t border-zinc-100 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-1.5 text-xs text-zinc-500">
+                <Globe size={14} strokeWidth={1.5} className="text-zinc-400 shrink-0" />
+                <span>Live market benchmark via Tavily</span>
               </div>
 
               <button
                 type="submit"
                 disabled={isAnalyzing || !file}
-                className="px-6 py-2.5 bg-green-600 hover:bg-green-700 active:scale-95 text-white rounded-full font-semibold text-xs transition shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-5 py-2.5 bg-[#15803D] hover:bg-[#166534] text-white rounded-lg font-medium text-xs transition-colors flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isAnalyzing ? (
                   <>
-                    <Loader2 size={13} className="animate-spin text-white" />
+                    <Loader2 size={14} className="animate-spin text-white" />
                     <span>Analyzing...</span>
                   </>
                 ) : (
                   <>
-                    <span>Calculate ATS Score</span>
-                    <ArrowRight size={13} />
+                    <span>Calculate ATS score</span>
+                    <ArrowRight size={14} />
                   </>
                 )}
               </button>
@@ -287,14 +284,14 @@ export default function AtsScorePage() {
 
         {/* Results View */}
         {atsResult && (
-          <div className="space-y-5 animate-in fade-in duration-200">
+          <div className="space-y-5">
             
             {/* Top Score Summary Banner */}
-            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+            <div className="bg-white rounded-xl border border-zinc-200 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
               
               <div className="flex items-center gap-5">
                 {/* Score Number Display */}
-                <div className="flex flex-col items-center justify-center size-20 rounded-2xl bg-slate-50 border border-slate-200 shrink-0">
+                <div className="flex flex-col items-center justify-center size-20 rounded-xl bg-[#FAFAFA] border border-zinc-200 shrink-0">
                   <span className={`font-mono-tabular text-3xl font-medium tracking-tight ${scoreColor(atsResult.overallScore)}`}>
                     {atsResult.overallScore}
                   </span>
@@ -309,10 +306,10 @@ export default function AtsScorePage() {
                       {atsResult.verdict}
                     </span>
                     <span className="text-xs font-medium text-zinc-900">
-                      ATS Audit Summary
+                      ATS audit summary
                     </span>
                   </div>
-                  <p className="text-xs text-slate-600 max-w-md leading-relaxed">
+                  <p className="text-xs text-zinc-600 max-w-md leading-relaxed">
                     {atsResult.summary}
                   </p>
                 </div>
@@ -322,178 +319,187 @@ export default function AtsScorePage() {
               <div className="shrink-0 flex items-center gap-2 w-full sm:w-auto">
                 <Link
                   href="/app"
-                  className="w-full sm:w-auto text-center px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs rounded-full transition shadow-2xs"
+                  className="w-full sm:w-auto text-center px-4 py-2 bg-[#09090B] hover:bg-zinc-800 text-white font-medium text-xs rounded-lg transition-colors"
                 >
-                  Edit in Studio
+                  Open workspace
                 </Link>
               </div>
 
             </div>
 
-            {/* Tavily Web Market Card */}
-            {atsResult.tavily && (
-              <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5 space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2 border-b border-slate-100">
-                  <div className="flex items-center gap-1.5">
-                    <Globe size={13} className="text-green-600" />
-                    <span className="text-xs font-bold text-slate-800">
-                      Live Market Recruiting Benchmark
-                    </span>
-                    <span className="px-1.5 py-0.5 text-[9px] font-semibold bg-green-50 text-green-700 rounded-md border border-green-200">
-                      Tavily API
+            {/* 2-Column Audit Report */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+              {/* Left Column: Breakdown + Improvements */}
+              <div className="lg:col-span-7 space-y-6">
+                {/* Category Breakdown (Single unified table-like card, no orphan 5th card) */}
+                <div className="bg-white rounded-xl border border-zinc-200 overflow-hidden">
+                  <div className="px-5 py-3.5 border-b border-zinc-200/80 flex items-center justify-between">
+                    <h3 className="text-sm font-medium text-zinc-900">Category breakdown</h3>
+                    <span className="font-mono-tabular text-xs text-zinc-500">
+                      {atsResult.breakdown?.length || 0} criteria
                     </span>
                   </div>
-                  <span className="text-[11px] text-slate-400 truncate max-w-sm">
-                    &ldquo;{atsResult.tavily.query}&rdquo;
-                  </span>
-                </div>
-
-                {atsResult.tavily.summary && (
-                  <p className="text-xs text-slate-600 leading-relaxed bg-slate-50/60 p-3 rounded-xl border border-slate-100">
-                    {atsResult.tavily.summary}
-                  </p>
-                )}
-
-                {atsResult.tavily.sources?.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400">
-                    <span className="font-medium text-slate-500">Live Sources:</span>
-                    {atsResult.tavily.sources.slice(0, 3).map((src, idx) => (
-                      <a
-                        key={idx}
-                        href={src.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-green-600 hover:underline flex items-center gap-0.5 truncate max-w-[200px]"
-                      >
-                        <span className="truncate">{src.title || 'Market Source'}</span>
-                        <ExternalLink size={9} />
-                      </a>
+                  <div className="divide-y divide-zinc-100">
+                    {atsResult.breakdown?.map((item, idx) => (
+                      <div key={idx} className="p-5 space-y-2">
+                        <div className="flex items-center justify-between gap-4">
+                          <span className="text-xs font-medium text-zinc-900">
+                            {item.category}
+                          </span>
+                          <span className="font-mono-tabular text-xs font-medium text-zinc-900">
+                            {item.score}%
+                          </span>
+                        </div>
+                        <div className="w-full bg-zinc-100 rounded-full h-1.5 overflow-hidden">
+                          <div
+                            className={`h-1.5 rounded-full ${
+                              item.score >= 80 ? 'bg-[#15803D]' : item.score >= 60 ? 'bg-amber-600' : 'bg-rose-600'
+                            }`}
+                            style={{ width: `${item.score}%` }}
+                          />
+                        </div>
+                        <p className="text-xs text-zinc-600 leading-relaxed">
+                          {item.detail}
+                        </p>
+                      </div>
                     ))}
                   </div>
+                </div>
+
+                {/* Recommended Improvements & Section Advice */}
+                <div className="bg-white rounded-xl border border-zinc-200 overflow-hidden">
+                  <div className="px-5 py-3.5 border-b border-zinc-200/80">
+                    <h3 className="text-sm font-medium text-zinc-900">
+                      Recommended improvements
+                    </h3>
+                  </div>
+
+                  <div className="p-5 space-y-4">
+                    <ol className="space-y-3">
+                      {atsResult.criticalImprovements?.map((imp, idx) => (
+                        <li
+                          key={idx}
+                          className="flex gap-3 items-start text-xs text-zinc-700 leading-relaxed"
+                        >
+                          <span className="font-mono-tabular text-[11px] font-medium text-zinc-500 pt-0.5 shrink-0">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <span>{imp}</span>
+                        </li>
+                      ))}
+                    </ol>
+
+                    {atsResult.sectionRecommendations && (
+                      <div className="pt-4 border-t border-zinc-200/80 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {Object.entries(atsResult.sectionRecommendations).map(([section, note], idx) => (
+                          <div key={idx} className="space-y-1">
+                            <p className="text-xs font-medium text-zinc-900 capitalize">
+                              {section}
+                            </p>
+                            <p className="text-xs text-zinc-600 leading-relaxed">
+                              {note}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Keywords & Market Benchmark */}
+              <div className="lg:col-span-5 space-y-6">
+                {/* Keyword Match & Gap */}
+                <div className="bg-white rounded-xl border border-zinc-200 overflow-hidden">
+                  <div className="px-5 py-3.5 border-b border-zinc-200/80">
+                    <h3 className="text-sm font-medium text-zinc-900">Keyword audit</h3>
+                  </div>
+
+                  <div className="p-5 space-y-5">
+                    <div>
+                      <div className="flex items-center justify-between mb-2.5">
+                        <span className="text-xs font-medium text-zinc-700">Matched</span>
+                        <span className="font-mono-tabular text-xs text-zinc-500">
+                          {atsResult.topMatchingKeywords?.length || 0}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {atsResult.topMatchingKeywords?.map((kw, idx) => (
+                          <span
+                            key={idx}
+                            className="px-2.5 py-1 bg-[#FAFAFA] text-zinc-800 border border-zinc-200 rounded-md text-xs"
+                          >
+                            {kw}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-zinc-100">
+                      <div className="flex items-center justify-between mb-2.5">
+                        <span className="text-xs font-medium text-zinc-700">Missing</span>
+                        <span className="font-mono-tabular text-xs text-zinc-500">
+                          {atsResult.missingKeywords?.length || 0}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {atsResult.missingKeywords?.map((kw, idx) => (
+                          <span
+                            key={idx}
+                            className="px-2.5 py-1 bg-zinc-100 text-zinc-700 border border-zinc-200 rounded-md text-xs"
+                          >
+                            + {kw}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Tavily Web Market Card */}
+                {atsResult.tavily && (
+                  <div className="bg-white rounded-xl border border-zinc-200 overflow-hidden">
+                    <div className="px-5 py-3.5 border-b border-zinc-200/80 flex items-center justify-between gap-2">
+                      <span className="text-sm font-medium text-zinc-900">
+                        Market benchmark
+                      </span>
+                      <span className="font-mono-tabular text-[11px] text-zinc-500">
+                        Tavily
+                      </span>
+                    </div>
+
+                    <div className="p-5 space-y-3">
+                      {atsResult.tavily.summary && (
+                        <p className="text-xs text-zinc-600 leading-relaxed">
+                          {atsResult.tavily.summary}
+                        </p>
+                      )}
+
+                      {atsResult.tavily.sources?.length > 0 && (
+                        <div className="pt-3 border-t border-zinc-100 space-y-1.5">
+                          <p className="text-[11px] font-medium text-zinc-500">Sources</p>
+                          <div className="flex flex-col gap-1">
+                            {atsResult.tavily.sources.slice(0, 3).map((src, idx) => (
+                              <a
+                                key={idx}
+                                href={src.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-xs text-[#15803D] hover:underline inline-flex items-center gap-1 truncate"
+                              >
+                                <span className="truncate">{src.title || 'Market source'}</span>
+                                <ExternalLink size={11} className="shrink-0" />
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 )}
               </div>
-            )}
 
-            {/* Category Breakdown (Clean 2-Column Minimal Cards) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {atsResult.breakdown?.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white rounded-xl border border-slate-200/90 p-4 shadow-xs space-y-2"
-                >
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-700">
-                      {item.category}
-                    </span>
-                    <span className="font-bold text-slate-900">
-                      {item.score}%
-                    </span>
-                  </div>
-
-                  {/* Sleek Minimal Progress Bar */}
-                  <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-                    <div
-                      className={`h-1.5 rounded-full transition-all duration-500 ${
-                        item.score >= 80 ? 'bg-emerald-500' : item.score >= 60 ? 'bg-amber-500' : 'bg-rose-500'
-                      }`}
-                      style={{ width: `${item.score}%` }}
-                    />
-                  </div>
-
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
-                    {item.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* Keywords Match & Gap (Clean Pill Tags) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              
-              {/* Matched Keywords */}
-              <div className="bg-white rounded-xl border border-slate-200/90 p-4 shadow-xs">
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                    <span className="size-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] font-bold">✓</span>
-                    Matched Keywords ({atsResult.topMatchingKeywords?.length || 0})
-                  </span>
-                </div>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {atsResult.topMatchingKeywords?.map((kw, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2.5 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200/60 rounded-md text-[11px] font-medium"
-                    >
-                      {kw}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Missing Keywords */}
-              <div className="bg-white rounded-xl border border-slate-200/90 p-4 shadow-xs">
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                    <span className="size-4 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-[10px] font-bold">!</span>
-                    Missing Keywords ({atsResult.missingKeywords?.length || 0})
-                  </span>
-                </div>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {atsResult.missingKeywords?.map((kw, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2.5 py-1 bg-slate-100 text-slate-700 border border-slate-200 rounded-md text-[11px] font-medium"
-                    >
-                      + {kw}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-            </div>
-
-            {/* Suggestions & Actionable Recommendations */}
-            <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
-                <Sparkles size={15} className="text-green-600" />
-                <h4 className="text-sm font-medium text-zinc-900">
-                  Recommended improvements
-                </h4>
-              </div>
-
-              <div className="space-y-2">
-                {atsResult.criticalImprovements?.map((imp, idx) => (
-                  <div
-                    key={idx}
-                    className="p-3 rounded-lg bg-slate-50/70 border border-slate-100 flex gap-2.5 items-start text-xs text-slate-700"
-                  >
-                    <span className="size-4 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      {idx + 1}
-                    </span>
-                    <p className="leading-relaxed">
-                      {imp}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Section-Specific Advice */}
-              {atsResult.sectionRecommendations && (
-                <div className="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-                  {Object.entries(atsResult.sectionRecommendations).map(([section, note], idx) => (
-                    <div key={idx} className="p-3 rounded-lg bg-slate-50/40 border border-slate-100 space-y-0.5">
-                      <p className="text-xs font-medium text-zinc-700 capitalize">
-                        {section}
-                      </p>
-                      <p className="text-xs text-slate-600 leading-relaxed">
-                        {note}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
             </div>
 
           </div>

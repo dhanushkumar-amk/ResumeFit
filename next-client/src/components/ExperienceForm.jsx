@@ -92,7 +92,7 @@ const updateExperience = (index, field, value)=>{
                     </div>
 
                     <label className='flex items-center gap-2'>
-                        <input type="checkbox" checked={experience.is_current || false} onChange={(e)=>{updateExperience(index, "is_current", e.target.checked ? true : false); }} className='rounded border-zinc-200 text-blue-600 focus:ring-emerald-700/15'/>
+                        <input type="checkbox" checked={experience.is_current || false} onChange={(e)=>{updateExperience(index, "is_current", e.target.checked ? true : false); }} className='rounded border-zinc-200 text-[#15803D] focus:ring-emerald-600/20'/>
                         <span className='text-sm text-gray-700'>Currently working here</span>
                     </label>
 

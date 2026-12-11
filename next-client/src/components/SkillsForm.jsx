@@ -179,7 +179,7 @@ const SkillsForm = ({ data, onChange }) => {
                     type="button"
                     onClick={() => addSkill(index)}
                     disabled={!skillInputs[index]?.trim()}
-                    className="flex items-center gap-1 px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex items-center gap-1 px-4 py-2 text-sm bg-[#15803D] text-white rounded-lg hover:bg-[#166534] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <Plus className="size-4" /> Add
                   </button>
@@ -192,13 +192,13 @@ const SkillsForm = ({ data, onChange }) => {
                   {cat.skills.map((skill, sIdx) => (
                     <span
                       key={sIdx}
-                      className="flex items-center gap-1 px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm"
+                      className="flex items-center gap-1 px-3 py-1 bg-[#F4F4F5] border border-zinc-200 text-zinc-800 rounded-full text-sm"
                     >
                       {skill}
                       <button
                         type="button"
                         onClick={() => removeSkill(index, sIdx)}
-                        className="ml-1 hover:bg-blue-200 rounded-full p-0.5 transition-colors"
+                        className="ml-1 hover:bg-zinc-200 rounded-full p-0.5 transition-colors"
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -216,8 +216,8 @@ const SkillsForm = ({ data, onChange }) => {
       )}
 
       {/* Tip Box */}
-      <div className='bg-blue-50 p-3 rounded-lg'>
-        <p className='text-sm text-blue-800'>
+      <div className='bg-zinc-50 border border-zinc-200 p-3 rounded-lg'>
+        <p className='text-sm text-zinc-600'>
           <strong>Tip:</strong> Group skills by category (e.g., Frontend: HTML, React, JS; Backend: Python, Java) so recruiters and ATS can easily scan your technical stack.
         </p>
       </div>

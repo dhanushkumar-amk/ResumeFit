@@ -595,7 +595,7 @@ function DashboardContent() {
               <button
                 type="submit"
                 disabled={isAiGenerating}
-                className="px-6 py-2.5 bg-green-600 hover:bg-green-700 active:scale-95 text-white rounded-full transition-all text-xs font-semibold shadow-sm shadow-green-600/20 flex items-center gap-2 disabled:opacity-60 cursor-pointer"
+                className="px-5 py-2.5 bg-[#15803D] hover:bg-[#166534] text-white rounded-lg transition-colors text-xs font-medium flex items-center gap-2 disabled:opacity-60"
               >
                 {isAiGenerating ? (
                   <>
@@ -626,28 +626,43 @@ function DashboardContent() {
         <form
           onSubmit={createResume}
           onClick={() => setShowCreateResume(false)}
-          className="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative bg-white border border-slate-100 shadow-2xl rounded-2xl w-full max-w-sm p-6"
+            className="relative bg-white border border-zinc-200 shadow-[0_8px_24px_rgba(0,0,0,0.08)] rounded-xl w-full max-w-sm p-6"
           >
-            <h2 className="text-lg font-bold text-slate-900 mb-1">Create a Resume</h2>
-            <p className="text-xs text-slate-500 mb-4">Enter a title to begin crafting your resume.</p>
+            <h2 className="text-base font-semibold text-zinc-900 mb-1">Create a resume</h2>
+            <p className="text-xs text-zinc-500 mb-4">Enter a title to begin crafting your resume.</p>
             <input
               onChange={(e) => setTitle(e.target.value)}
               value={title}
               type="text"
               placeholder="e.g. Software Engineer Resume"
-              className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl mb-4 text-xs focus:border-green-600 outline-none text-slate-900"
+              className="w-full px-3.5 py-2.5 mb-4 text-sm"
               required
               autoFocus
             />
-            <button className="w-full py-2.5 bg-green-600 hover:bg-green-700 active:scale-95 text-white rounded-full transition-all text-xs font-semibold shadow-sm shadow-green-600/20 cursor-pointer">
-              Create Resume
-            </button>
+            <div className="flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowCreateResume(false);
+                  setTitle('');
+                }}
+                className="px-4 py-2 text-xs font-medium text-zinc-600 hover:bg-zinc-100 rounded-lg transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-4 py-2 bg-[#15803D] hover:bg-[#166534] text-white rounded-lg transition-colors text-xs font-medium"
+              >
+                Create resume
+              </button>
+            </div>
             <XIcon
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer transition-colors"
+              className="size-4 absolute top-4 right-4 text-zinc-400 hover:text-zinc-600 cursor-pointer transition-colors"
               onClick={() => {
                 setShowCreateResume(false);
                 setTitle('');
@@ -662,31 +677,31 @@ function DashboardContent() {
         <form
           onSubmit={uploadResume}
           onClick={() => setShowUploadResume(false)}
-          className="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative bg-white border border-slate-100 shadow-2xl rounded-2xl w-full max-w-sm p-6"
+            className="relative bg-white border border-zinc-200 shadow-[0_8px_24px_rgba(0,0,0,0.08)] rounded-xl w-full max-w-sm p-6"
           >
-            <h2 className="text-lg font-bold text-slate-900 mb-1">Upload Resume</h2>
-            <p className="text-xs text-slate-500 mb-4">Upload a PDF to parse your fields automatically.</p>
+            <h2 className="text-base font-semibold text-zinc-900 mb-1">Upload resume</h2>
+            <p className="text-xs text-zinc-500 mb-4">Upload a PDF to parse your fields automatically.</p>
             <input
               onChange={(e) => setTitle(e.target.value)}
               value={title}
               type="text"
-              placeholder="Resume Title (e.g. Frontend Developer)"
-              className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl mb-3 text-xs focus:border-green-600 outline-none text-slate-900"
+              placeholder="Resume title (e.g. Frontend Developer)"
+              className="w-full px-3.5 py-2.5 mb-3 text-sm"
               required
             />
             <div>
-              <label htmlFor="resume-input" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="resume-input" className="block text-xs font-medium text-zinc-700">
                 Select resume file (PDF)
-                <div className="flex flex-col items-center justify-center gap-2 border border-slate-300 border-dashed rounded-xl p-4 py-8 my-3 hover:border-green-500 hover:bg-green-50/20 text-slate-500 cursor-pointer transition-colors">
+                <div className="flex flex-col items-center justify-center gap-2 border border-zinc-300 border-dashed rounded-lg p-4 py-7 my-3 hover:border-[#15803D] bg-[#FAFAFA] text-zinc-500 cursor-pointer transition-colors">
                   {resume ? (
-                    <p className="text-green-700 font-semibold text-xs">{resume.name}</p>
+                    <p className="text-[#15803D] font-medium text-xs">{resume.name}</p>
                   ) : (
                     <>
-                      <UploadCloud className="size-10 stroke-1 text-slate-400" />
+                      <UploadCloud className="size-8 stroke-[1.5] text-zinc-400" />
                       <p className="text-xs">Click to browse or drop PDF here</p>
                     </>
                   )}
@@ -702,13 +717,13 @@ function DashboardContent() {
             </div>
             <button
               disabled={isLoading}
-              className="w-full py-2.5 bg-green-600 hover:bg-green-700 active:scale-95 text-white rounded-full transition-all text-xs font-semibold shadow-sm shadow-green-600/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              className="w-full py-2.5 bg-[#15803D] hover:bg-[#166534] text-white rounded-lg transition-colors text-xs font-medium flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {isLoading && <LoaderCircleIcon className="animate-spin size-4 text-white" />}
-              <span>{isLoading ? 'Uploading & Parsing...' : 'Upload & Start Editing'}</span>
+              <span>{isLoading ? 'Uploading & parsing...' : 'Upload and start editing'}</span>
             </button>
             <XIcon
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer transition-colors"
+              className="size-4 absolute top-4 right-4 text-zinc-400 hover:text-zinc-600 cursor-pointer transition-colors"
               onClick={() => {
                 setShowUploadResume(false);
                 setTitle('');
@@ -723,28 +738,43 @@ function DashboardContent() {
         <form
           onSubmit={editTitle}
           onClick={() => setEditResumeId('')}
-          className="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative bg-white border border-slate-100 shadow-2xl rounded-2xl w-full max-w-sm p-6"
+            className="relative bg-white border border-zinc-200 shadow-[0_8px_24px_rgba(0,0,0,0.08)] rounded-xl w-full max-w-sm p-6"
           >
-            <h2 className="text-lg font-bold text-slate-900 mb-1">Edit Resume Title</h2>
-            <p className="text-xs text-slate-500 mb-4">Enter a new title for this resume.</p>
+            <h2 className="text-base font-semibold text-zinc-900 mb-1">Rename resume</h2>
+            <p className="text-xs text-zinc-500 mb-4">Enter a new title for this resume.</p>
             <input
               onChange={(e) => setTitle(e.target.value)}
               value={title}
               type="text"
               placeholder="Enter resume title"
-              className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl mb-4 text-xs focus:border-green-600 outline-none text-slate-900"
+              className="w-full px-3.5 py-2.5 mb-4 text-sm"
               required
               autoFocus
             />
-            <button className="w-full py-2.5 bg-green-600 hover:bg-green-700 active:scale-95 text-white rounded-full transition-all text-xs font-semibold shadow-sm shadow-green-600/20 cursor-pointer">
-              Update Title
-            </button>
+            <div className="flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setEditResumeId('');
+                  setTitle('');
+                }}
+                className="px-4 py-2 text-xs font-medium text-zinc-600 hover:bg-zinc-100 rounded-lg transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-4 py-2 bg-[#15803D] hover:bg-[#166534] text-white rounded-lg transition-colors text-xs font-medium"
+              >
+                Update title
+              </button>
+            </div>
             <XIcon
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer transition-colors"
+              className="size-4 absolute top-4 right-4 text-zinc-400 hover:text-zinc-600 cursor-pointer transition-colors"
               onClick={() => {
                 setEditResumeId('');
                 setTitle('');
