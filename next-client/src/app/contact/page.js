@@ -4,19 +4,24 @@ import React, { useState } from 'react';
 import LegalLayout from '../../components/LegalLayout';
 import { Mail, Phone, MapPin, Clock, ShieldCheck, Send } from 'lucide-react';
 import toast from 'react-hot-toast';
+import api from '../../configs/api';
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      toast.success('Your message has been received! Our support team will respond within 24 hours.');
+    try {
+      const { data } = await api.post('/api/contact', form);
+      toast.success(data?.message || 'Your message has been sent. Our support team will respond within 24 hours.');
       setForm({ name: '', email: '', subject: '', message: '' });
-    }, 600);
+    } catch (error) {
+      toast.error(error?.response?.data?.message || 'Failed to send message');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

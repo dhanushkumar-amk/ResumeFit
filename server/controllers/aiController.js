@@ -2,6 +2,28 @@ import User from "../models/User.js";
 import Resume from "../models/Resume.js";
 import ai from "../configs/ai.js";
 
+const ensureCredits = async (userId) => {
+    const user = await User.findById(userId).select("credits plan planExpiresAt");
+    if (!user) return { ok: false, status: 404, message: "User not found" };
+    if ((user.credits ?? 0) <= 0) {
+        return {
+            ok: false,
+            status: 403,
+            message: "No credits remaining. Please upgrade your plan to continue.",
+        };
+    }
+    return { ok: true, user };
+};
+
+const deductCredit = async (userId) => {
+    const updated = await User.findOneAndUpdate(
+        { _id: userId, credits: { $gt: 0 } },
+        { $inc: { credits: -1 } },
+        { new: true }
+    ).select("credits");
+    return updated?.credits ?? 0;
+};
+
 // controller for enhancing a resume's professional summary
 // POST: /api/ai/enhance-pro-sum
 export const enhanceProfessionalSummary = async (req, res) => {
@@ -239,6 +261,11 @@ ${professional_summary.trim()}`;
 // POST: /api/ai/generate-resume
 export const generateResume = async (req, res) => {
     try {
+        const creditCheck = await ensureCredits(req.userId);
+        if (!creditCheck.ok) {
+            return res.status(creditCheck.status).json({ message: creditCheck.message });
+        }
+
         const {
             fullName,
             email,
@@ -447,10 +474,13 @@ Generate structured JSON matching this exact schema:
             ...parsedData
         });
 
+        const remainingCredits = await deductCredit(req.userId);
+
         return res.status(201).json({
             message: 'Resume generated successfully',
             resumeId: newResume._id,
-            resume: newResume
+            resume: newResume,
+            remainingCredits,
         });
 
     } catch (error) {
@@ -510,6 +540,11 @@ const searchTavilyJobMarketData = async (targetRole) => {
 
 export const calculateAtsScore = async (req, res) => {
     try {
+        const creditCheck = await ensureCredits(req.userId);
+        if (!creditCheck.ok) {
+            return res.status(creditCheck.status).json({ message: creditCheck.message });
+        }
+
         const { resumeText, jobTitle, jobDescription } = req.body;
 
         if (!resumeText || !resumeText.trim()) {
@@ -632,9 +667,12 @@ Perform a thorough, realistic ATS audit grounded in live market intelligence fro
             };
         }
 
+        const remainingCredits = await deductCredit(req.userId);
+
         return res.status(200).json({
             message: "ATS score calculated successfully with Tavily Live Search",
-            data: parsed
+            data: parsed,
+            remainingCredits,
         });
     } catch (error) {
         console.error("ATS Score calculation error:", error);
@@ -649,6 +687,10 @@ Perform a thorough, realistic ATS audit grounded in live market intelligence fro
 export const generateCoverLetter = async (req, res) => {
     try {
         const userId = req.userId;
+        const creditCheck = await ensureCredits(userId);
+        if (!creditCheck.ok) {
+            return res.status(creditCheck.status).json({ message: creditCheck.message });
+        }
         const {
             resumeId,
             senderInfo,
@@ -731,6 +773,8 @@ ${resumeContext || "Not provided - write a strong adaptable template."}`;
             else throw new Error("Failed to parse generated cover letter");
         }
 
+        const remainingCredits = await deductCredit(userId);
+
         return res.status(200).json({
             message: "Cover letter generated successfully",
             coverLetterContent: {
@@ -742,6 +786,7 @@ ${resumeContext || "Not provided - write a strong adaptable template."}`;
                 closing_paragraph: parsed.closing_paragraph || "",
                 sign_off: parsed.sign_off || "Sincerely,",
             },
+            remainingCredits,
         });
     } catch (error) {
         console.error("Generate cover letter error:", error);

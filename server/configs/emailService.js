@@ -225,3 +225,60 @@ export const sendWelcomeEmail = async ({ to, name }) => {
     return null;
   }
 };
+
+export const sendEmailVerifyOtpEmail = async ({ to, name, otp }) => {
+  const resend = getResend();
+  const html = `
+    <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; border: 1px solid #e4e4e7; border-radius: 12px;">
+      <h2 style="margin: 0 0 12px; color: #09090b;">Verify your email address</h2>
+      <p style="color: #52525b; font-size: 14px; line-height: 1.5;">
+        Hi ${name || 'there'}, use the 6-digit code below to verify your ResumeFit account email:
+      </p>
+      <div style="margin: 24px 0; padding: 16px; background: #fafafa; border: 1px solid #e4e4e7; border-radius: 8px; text-align: center; font-size: 28px; font-weight: 600; letter-spacing: 6px; color: #15803d;">
+        ${otp}
+      </div>
+      <p style="color: #71717a; font-size: 12px;">This code expires in 15 minutes.</p>
+    </div>
+  `;
+
+  const { data, error } = await resend.emails.send({
+    from: `ResumeFit <${SENDER}>`,
+    to: [to],
+    subject: `${otp} is your ResumeFit email verification code`,
+    html,
+  });
+
+  if (error) {
+    throw new Error(error.message || 'Failed to send verification email');
+  }
+  return data;
+};
+
+export const sendContactEmail = async ({ name, email, subject, message }) => {
+  const resend = getResend();
+  const supportTo = process.env.SUPPORT_EMAIL || SENDER;
+
+  const html = `
+    <div style="font-family: sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; border: 1px solid #e4e4e7; border-radius: 12px;">
+      <h2 style="margin: 0 0 12px; color: #09090b;">New Contact Support Message</h2>
+      <p style="font-size: 13px; color: #52525b; margin: 4px 0;"><strong>From:</strong> ${name} (${email})</p>
+      <p style="font-size: 13px; color: #52525b; margin: 4px 0;"><strong>Subject:</strong> ${subject}</p>
+      <hr style="border: none; border-top: 1px solid #e4e4e7; margin: 16px 0;" />
+      <p style="font-size: 14px; color: #18181b; white-space: pre-line; line-height: 1.6;">${message}</p>
+    </div>
+  `;
+
+  try {
+    const { data } = await resend.emails.send({
+      from: `ResumeFit Contact <${SENDER}>`,
+      to: [supportTo],
+      replyTo: email,
+      subject: `[ResumeFit Support] ${subject}`,
+      html,
+    });
+    return data;
+  } catch (err) {
+    console.error('Contact email send warning:', err.message);
+    return null;
+  }
+};

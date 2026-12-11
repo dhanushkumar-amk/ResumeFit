@@ -38,6 +38,52 @@ export default function ProfilePage() {
   // Account Delete State
   const [isDeletingAccount, setIsDeletingAccount] = useState(false);
 
+  // Email Verification State
+  const [verifyOtpSent, setVerifyOtpSent] = useState(false);
+  const [verifyOtpCode, setVerifyOtpCode] = useState('');
+  const [isSendingVerifyOtp, setIsSendingVerifyOtp] = useState(false);
+  const [isVerifyingEmail, setIsVerifyingEmail] = useState(false);
+
+  const handleSendVerifyOtp = async () => {
+    setIsSendingVerifyOtp(true);
+    try {
+      const { data } = await api.post(
+        '/api/users/send-verify-otp',
+        {},
+        { headers: { Authorization: token } }
+      );
+      setVerifyOtpSent(true);
+      toast.success(data.message || 'Verification OTP sent to your email');
+    } catch (error) {
+      toast.error(error?.response?.data?.message || 'Failed to send OTP');
+    } finally {
+      setIsSendingVerifyOtp(false);
+    }
+  };
+
+  const handleVerifyEmail = async (e) => {
+    e.preventDefault();
+    if (!verifyOtpCode.trim()) return;
+    setIsVerifyingEmail(true);
+    try {
+      const { data } = await api.post(
+        '/api/users/verify-email',
+        { otp: verifyOtpCode.trim() },
+        { headers: { Authorization: token } }
+      );
+      if (data.user) {
+        dispatch(updateUser({ isEmailVerified: true }));
+      }
+      setVerifyOtpSent(false);
+      setVerifyOtpCode('');
+      toast.success(data.message || 'Email verified successfully');
+    } catch (error) {
+      toast.error(error?.response?.data?.message || 'Invalid verification code');
+    } finally {
+      setIsVerifyingEmail(false);
+    }
+  };
+
   // 1. Update Profile (Name)
   const handleUpdateProfile = async (e) => {
     e.preventDefault();
@@ -162,15 +208,77 @@ export default function ProfilePage() {
               </div>
 
               {/* Monogram Avatar & Email */}
-              <div className="flex items-center gap-4 py-2 border-y border-zinc-100">
-                <div className="size-14 rounded-full bg-green-50 border border-green-200 text-green-700 font-bold text-lg flex items-center justify-center shrink-0 select-none shadow-xs">
-                  {userInitial}
+              <div className="flex flex-wrap items-center justify-between gap-4 py-2 border-y border-zinc-100">
+                <div className="flex items-center gap-4">
+                  <div className="size-14 rounded-full bg-emerald-50 border border-emerald-200 text-[#15803D] font-semibold text-lg flex items-center justify-center shrink-0 select-none">
+                    {userInitial}
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-zinc-900">{user?.name || 'Candidate'}</p>
+                    <div className="flex items-center gap-2 mt-0.5">
+                      <p className="text-xs text-zinc-500">{user?.email}</p>
+                      {user?.isEmailVerified ? (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-50 text-[#15803D] border border-emerald-200">
+                          <CheckCircle2 size={11} /> Verified
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-zinc-100 text-zinc-600 border border-zinc-200">
+                          Unverified
+                        </span>
+                      )}
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-sm font-semibold text-zinc-900">{user?.name || 'Candidate'}</p>
-                  <p className="text-xs text-zinc-500">{user?.email}</p>
+
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-700 border border-zinc-200 font-medium capitalize">
+                    {user?.plan || 'free'} plan
+                  </span>
+                  <span className="font-mono-tabular px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-800 border border-zinc-200 font-medium">
+                    {user?.credits ?? 0} credits
+                  </span>
                 </div>
               </div>
+
+              {!user?.isEmailVerified && (
+                <div className="p-4 rounded-lg bg-[#FAFAFA] border border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-medium text-zinc-900">Verify your email address</p>
+                    <p className="text-[11px] text-zinc-500 mt-0.5">
+                      Confirm your email with a 6-digit OTP code to secure your account.
+                    </p>
+                  </div>
+                  {!verifyOtpSent ? (
+                    <button
+                      type="button"
+                      onClick={handleSendVerifyOtp}
+                      disabled={isSendingVerifyOtp}
+                      className="px-3.5 py-1.5 rounded-lg bg-[#09090B] hover:bg-zinc-800 text-white text-xs font-medium transition-colors shrink-0 disabled:opacity-50"
+                    >
+                      {isSendingVerifyOtp ? 'Sending...' : 'Send verification OTP'}
+                    </button>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        maxLength={6}
+                        value={verifyOtpCode}
+                        onChange={(e) => setVerifyOtpCode(e.target.value)}
+                        placeholder="6-digit OTP"
+                        className="font-mono-tabular w-28 px-2.5 py-1.5 text-xs text-center"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleVerifyEmail}
+                        disabled={isVerifyingEmail}
+                        className="px-3.5 py-1.5 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs font-medium transition-colors disabled:opacity-50"
+                      >
+                        {isVerifyingEmail ? 'Verifying...' : 'Verify'}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-1">
                 <div>

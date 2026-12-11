@@ -3,7 +3,7 @@
 import React, { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   ArrowLeftIcon,
   Building2,
@@ -19,6 +19,7 @@ import {
   User,
 } from 'lucide-react';
 import api from '../../../../configs/api';
+import { updateUser } from '../../../../store/authSlice';
 import toast from 'react-hot-toast';
 import ColorPicker from '../../../../components/ColorPicker';
 import CoverLetterPreview from '../../../../components/CoverLetterPreview';
@@ -28,6 +29,7 @@ function CoverLetterBuilderContent() {
   const params = useParams();
   const id = params?.id;
   const { token } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
 
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -158,6 +160,9 @@ function CoverLetterBuilderContent() {
           ...prev,
           ...data.coverLetterContent,
         }));
+        if (data.remainingCredits !== undefined) {
+          dispatch(updateUser({ credits: data.remainingCredits }));
+        }
         toast.success('Cover letter generated!', { id: toastId });
       }
     } catch (error) {

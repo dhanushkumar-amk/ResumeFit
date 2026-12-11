@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -23,11 +23,13 @@ import {
   Loader2
 } from 'lucide-react';
 import api from '../../configs/api';
+import { updateUser } from '../../store/authSlice';
 import toast from 'react-hot-toast';
 import Navbar from '../../components/Navbar';
 
 export default function AtsScorePage() {
   const { user, token } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
   const router = useRouter();
 
   const fileInputRef = useRef(null);
@@ -116,6 +118,9 @@ export default function AtsScorePage() {
       );
 
       setAtsResult(data.data);
+      if (data.remainingCredits !== undefined) {
+        dispatch(updateUser({ credits: data.remainingCredits }));
+      }
       toast.success('Analysis completed');
     } catch (err) {
       toast.error(err?.response?.data?.message || err.message || 'Failed to analyze resume');

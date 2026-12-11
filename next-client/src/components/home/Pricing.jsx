@@ -1,21 +1,128 @@
 "use client";
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { Check, X } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { useDispatch, useSelector } from 'react-redux';
+import { Check, Loader2, X } from 'lucide-react';
+import toast from 'react-hot-toast';
+import api from '../../configs/api';
+import { updateUser } from '../../store/authSlice';
 import ScrollReveal from './ScrollReveal';
 import Title from './Title';
 
+const loadRazorpayScript = () => {
+  return new Promise((resolve) => {
+    if (typeof window !== 'undefined' && window.Razorpay) {
+      resolve(true);
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+};
+
 const Pricing = () => {
+  const { user, token } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
+  const router = useRouter();
+  const [loadingPlan, setLoadingPlan] = useState(null);
+
+  const handleUpgrade = async (planKey) => {
+    if (!user || !token) {
+      router.push('/app?state=register');
+      return;
+    }
+
+    setLoadingPlan(planKey);
+    try {
+      const { data } = await api.post(
+        '/api/payments/create-order',
+        { plan: planKey },
+        { headers: { Authorization: token } }
+      );
+
+      if (data.mode === 'sandbox') {
+        const verifyRes = await api.post(
+          '/api/payments/verify',
+          {
+            plan: planKey,
+            orderId: data.orderId,
+            mode: 'sandbox',
+          },
+          { headers: { Authorization: token } }
+        );
+        if (verifyRes.data?.user) {
+          dispatch(updateUser(verifyRes.data.user));
+        }
+        toast.success(verifyRes.data?.message || 'Plan activated!');
+        router.push('/app');
+        return;
+      }
+
+      const loaded = await loadRazorpayScript();
+      if (!loaded) {
+        toast.error('Failed to load Razorpay checkout. Please try again.');
+        return;
+      }
+
+      const options = {
+        key: data.keyId,
+        amount: data.amount,
+        currency: data.currency,
+        name: 'ResumeFit',
+        description: data.planName,
+        order_id: data.orderId,
+        prefill: {
+          name: user.name || '',
+          email: user.email || '',
+        },
+        theme: { color: '#15803D' },
+        handler: async (response) => {
+          try {
+            const verifyRes = await api.post(
+              '/api/payments/verify',
+              {
+                plan: planKey,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+              },
+              { headers: { Authorization: token } }
+            );
+            if (verifyRes.data?.user) {
+              dispatch(updateUser(verifyRes.data.user));
+            }
+            toast.success(verifyRes.data?.message || 'Payment verified!');
+            router.push('/app');
+          } catch (err) {
+            toast.error(err?.response?.data?.message || 'Payment verification failed');
+          }
+        },
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.open();
+    } catch (error) {
+      toast.error(error?.response?.data?.message || 'Could not initiate checkout');
+    } finally {
+      setLoadingPlan(null);
+    }
+  };
+
   const pricingPlans = [
     {
+      key: 'free',
       name: 'Free',
       price: '₹0',
       period: 'forever',
       description: 'For testing the editor and your first applications.',
       badge: null,
       isPopular: false,
-      btnText: 'Get started free',
+      btnText: user ? 'Current workspace' : 'Get started free',
       btnClass: 'border border-zinc-300 text-zinc-900 hover:bg-zinc-100',
       features: [
         '2 tailored resumes total',
@@ -29,6 +136,7 @@ const Pricing = () => {
       notIncluded: ['Cover letter generator', '.tex LaTeX source export'],
     },
     {
+      key: 'monthly',
       name: 'Monthly Pass',
       price: '₹199',
       period: '30 days',
@@ -51,6 +159,7 @@ const Pricing = () => {
       notIncluded: [],
     },
     {
+      key: 'lifetime',
       name: 'Lifetime',
       price: '₹1,499',
       period: 'one-time',
@@ -136,12 +245,24 @@ const Pricing = () => {
                 ))}
               </ul>
 
-              <Link
-                href="/app"
-                className={`mt-8 w-full text-center py-2.5 rounded-lg font-medium text-sm transition-colors block ${plan.btnClass}`}
-              >
-                {plan.btnText}
-              </Link>
+              {plan.key === 'free' ? (
+                <Link
+                  href="/app"
+                  className={`mt-8 w-full text-center py-2.5 rounded-lg font-medium text-sm transition-colors block ${plan.btnClass}`}
+                >
+                  {plan.btnText}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => handleUpgrade(plan.key)}
+                  disabled={loadingPlan === plan.key}
+                  className={`mt-8 w-full text-center py-2.5 rounded-lg font-medium text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-60 ${plan.btnClass}`}
+                >
+                  {loadingPlan === plan.key && <Loader2 size={15} className="animate-spin" />}
+                  <span>{user?.plan === plan.key ? 'Add more credits' : plan.btnText}</span>
+                </button>
+              )}
             </div>
           </ScrollReveal>
         ))}

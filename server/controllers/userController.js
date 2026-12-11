@@ -2,7 +2,8 @@ import User from "../models/User.js";
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import Resume from "../models/Resume.js";
-import { sendPasswordResetEmail, sendWelcomeEmail } from "../configs/emailService.js";
+import CoverLetter from "../models/CoverLetter.js";
+import { sendPasswordResetEmail, sendWelcomeEmail, sendEmailVerifyOtpEmail } from "../configs/emailService.js";
 
 const generateToken = (userId) => {
     const token = jwt.sign({ userId }, process.env.JWT_SECRET, { expiresIn: '7d' });
@@ -311,6 +312,7 @@ export const deleteAccount = async (req, res) => {
     try {
         const userId = req.userId;
         await Resume.deleteMany({ userId });
+        await CoverLetter.deleteMany({ userId });
         await User.findByIdAndDelete(userId);
 
         return res.status(200).json({
@@ -319,5 +321,64 @@ export const deleteAccount = async (req, res) => {
         });
     } catch (error) {
         return res.status(500).json({ message: error.message });
+    }
+};
+
+// POST: /api/users/send-verify-otp
+export const sendEmailVerificationOtp = async (req, res) => {
+    try {
+        const userId = req.userId;
+        const user = await User.findById(userId);
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+        if (user.isEmailVerified) {
+            return res.status(400).json({ message: 'Email is already verified' });
+        }
+
+        const otp = Math.floor(100000 + Math.random() * 900000).toString();
+        user.emailVerifyOtp = otp;
+        user.emailVerifyOtpExpires = new Date(Date.now() + 15 * 60 * 1000);
+        await user.save();
+
+        await sendEmailVerifyOtpEmail({ to: user.email, name: user.name, otp });
+
+        return res.status(200).json({ message: 'Verification OTP sent to your email' });
+    } catch (error) {
+        return res.status(500).json({ message: error.message || 'Failed to send verification code' });
+    }
+};
+
+// POST: /api/users/verify-email
+export const verifyEmailOtp = async (req, res) => {
+    try {
+        const userId = req.userId;
+        const { otp } = req.body;
+        if (!otp || !String(otp).trim()) {
+            return res.status(400).json({ message: 'OTP is required' });
+        }
+
+        const user = await User.findById(userId);
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        if (!user.emailVerifyOtp || user.emailVerifyOtp !== String(otp).trim()) {
+            return res.status(400).json({ message: 'Invalid verification OTP' });
+        }
+
+        if (!user.emailVerifyOtpExpires || user.emailVerifyOtpExpires < new Date()) {
+            return res.status(400).json({ message: 'Verification OTP has expired' });
+        }
+
+        user.isEmailVerified = true;
+        user.emailVerifyOtp = null;
+        user.emailVerifyOtpExpires = null;
+        await user.save();
+
+        user.password = undefined;
+        return res.status(200).json({ message: 'Email verified successfully', user });
+    } catch (error) {
+        return res.status(500).json({ message: error.message || 'Failed to verify email' });
     }
 };
