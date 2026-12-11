@@ -437,6 +437,93 @@ export default function ProfilePage() {
           </form>
         </section>
 
+        {/* ===================== BILLING & PAYMENT HISTORY ===================== */}
+        <section className="bg-white rounded-xl border border-zinc-200/80 shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden">
+          <div className="p-6 sm:p-7 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-semibold text-zinc-900">Billing &amp; Plan</h2>
+                <p className="text-xs text-zinc-500 mt-0.5">
+                  Current subscription status, remaining credits, and past payment receipts.
+                </p>
+              </div>
+              <Link
+                href="/pricing"
+                className="px-3.5 py-1.5 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs font-medium transition-colors"
+              >
+                Upgrade or add credits
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="p-3.5 rounded-lg bg-[#FAFAFA] border border-zinc-200">
+                <p className="text-[11px] text-zinc-500">Current plan</p>
+                <p className="text-sm font-semibold text-zinc-900 capitalize mt-0.5">
+                  {user?.plan === 'monthly' ? 'Monthly Pass' : user?.plan === 'lifetime' ? 'Lifetime' : 'Free'}
+                </p>
+              </div>
+              <div className="p-3.5 rounded-lg bg-[#FAFAFA] border border-zinc-200">
+                <p className="text-[11px] text-zinc-500">Credits remaining</p>
+                <p className="font-mono-tabular text-sm font-semibold text-zinc-900 mt-0.5">
+                  {user?.credits ?? 0}
+                </p>
+              </div>
+              <div className="p-3.5 rounded-lg bg-[#FAFAFA] border border-zinc-200">
+                <p className="text-[11px] text-zinc-500">Plan validity</p>
+                <p className="font-mono-tabular text-sm font-semibold text-zinc-900 mt-0.5">
+                  {user?.plan === 'lifetime'
+                    ? 'Lifetime'
+                    : user?.planExpiresAt
+                    ? new Date(user.planExpiresAt).toLocaleDateString()
+                    : 'No expiry'}
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-medium text-zinc-700 mb-2">Payment history</h3>
+              {Array.isArray(user?.paymentHistory) && user.paymentHistory.length > 0 ? (
+                <div className="border border-zinc-200 rounded-lg overflow-hidden">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-[#FAFAFA] border-b border-zinc-200 text-zinc-500">
+                      <tr>
+                        <th className="py-2.5 px-3 font-medium">Date</th>
+                        <th className="py-2.5 px-3 font-medium">Plan</th>
+                        <th className="py-2.5 px-3 font-medium">Amount</th>
+                        <th className="py-2.5 px-3 font-medium">Payment ID</th>
+                        <th className="py-2.5 px-3 font-medium">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-zinc-100">
+                      {[...user.paymentHistory].reverse().map((tx, idx) => (
+                        <tr key={idx} className="text-zinc-700">
+                          <td className="py-2.5 px-3 font-mono-tabular">
+                            {tx.createdAt ? new Date(tx.createdAt).toLocaleDateString() : '-'}
+                          </td>
+                          <td className="py-2.5 px-3 capitalize">{tx.plan || '-'}</td>
+                          <td className="py-2.5 px-3 font-mono-tabular">₹{tx.amount ?? 0}</td>
+                          <td className="py-2.5 px-3 font-mono-tabular text-zinc-500 truncate max-w-[160px]">
+                            {tx.paymentId || tx.orderId || '-'}
+                          </td>
+                          <td className="py-2.5 px-3">
+                            <span className="px-2 py-0.5 rounded bg-emerald-50 text-[#15803D] border border-emerald-200 text-[11px] font-medium capitalize">
+                              {tx.status || 'paid'}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <p className="text-xs text-zinc-500 py-4 px-3 bg-[#FAFAFA] border border-zinc-200 rounded-lg">
+                  No payments recorded yet.
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+
         {/* ===================== CARD 3: DANGER ZONE (DPDP ACT) ===================== */}
         <section className="bg-white rounded-xl border border-red-200 shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden">
           <div className="p-6 sm:p-7">

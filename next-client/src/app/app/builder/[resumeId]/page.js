@@ -23,7 +23,9 @@ import {
   MailCheck,
   Share2Icon,
   Sparkles,
+  Target,
   User,
+  X,
 } from 'lucide-react';
 import PersonalInfoForm from '../../../../components/PersonalInfoForm';
 import ResumePreview from '../../../../components/ResumePreview';
@@ -39,8 +41,9 @@ import CertificatesForm from '../../../../components/CertificatesForm';
 import LanguagesForm from '../../../../components/LanguagesForm';
 import HobbiesForm from '../../../../components/HobbiesForm';
 import Loader from '../../../../components/Loader';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import api from '../../../../configs/api';
+import { updateUser } from '../../../../store/authSlice';
 import toast from 'react-hot-toast';
 import { downloadLatexFile } from '../../../../utils/latexExport';
 
@@ -49,6 +52,7 @@ function ResumeBuilderContent() {
   const router = useRouter();
   const resumeId = params?.resumeId;
   const { token } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
 
   const [resumeData, setResumeData] = useState({
     _id: '',
@@ -179,6 +183,80 @@ function ResumeBuilderContent() {
   };
 
   const [showDownloadTip, setShowDownloadTip] = useState(false);
+  const [showTailorModal, setShowTailorModal] = useState(false);
+  const [tailorJobTitle, setTailorJobTitle] = useState('');
+  const [tailorJd, setTailorJd] = useState('');
+  const [isTailoring, setIsTailoring] = useState(false);
+  const [tailorResult, setTailorResult] = useState(null);
+
+  const handleTailorToJd = async (e) => {
+    e.preventDefault();
+    if (!tailorJd.trim()) {
+      toast.error('Please paste a job description first.');
+      return;
+    }
+    setIsTailoring(true);
+    try {
+      const { data } = await api.post(
+        '/api/ai/tailor-resume',
+        {
+          resumeData,
+          jobTitle: tailorJobTitle.trim(),
+          jobDescription: tailorJd.trim(),
+        },
+        { headers: { Authorization: token } }
+      );
+      setTailorResult(data.tailoring);
+      if (data.remainingCredits !== undefined) {
+        dispatch(updateUser({ credits: data.remainingCredits }));
+      }
+      toast.success('Tailoring suggestions ready');
+    } catch (error) {
+      toast.error(error?.response?.data?.message || 'Failed to tailor resume');
+    } finally {
+      setIsTailoring(false);
+    }
+  };
+
+  const applyTailorSuggestions = () => {
+    if (!tailorResult) return;
+    setResumeData((prev) => {
+      const next = { ...prev };
+      if (tailorResult.suggestedSummary) {
+        next.professional_summary = tailorResult.suggestedSummary;
+      }
+      if (Array.isArray(tailorResult.suggestedSkillsToAdd) && tailorResult.suggestedSkillsToAdd.length > 0) {
+        const existing = Array.isArray(prev.skills) ? [...prev.skills] : [];
+        for (const cat of tailorResult.suggestedSkillsToAdd) {
+          const idx = existing.findIndex(
+            (c) => (c.category || '').toLowerCase() === (cat.category || '').toLowerCase()
+          );
+          if (idx >= 0) {
+            const cur = existing[idx].skills || [];
+            const toAdd = (cat.skills || []).filter(
+              (s) => !cur.some((x) => x.toLowerCase() === s.toLowerCase())
+            );
+            existing[idx] = { ...existing[idx], skills: [...cur, ...toAdd] };
+          } else {
+            existing.push(cat);
+          }
+        }
+        next.skills = existing;
+      }
+      if (Array.isArray(tailorResult.experienceEnhancements) && Array.isArray(prev.experience)) {
+        const expCopy = [...prev.experience];
+        for (const enh of tailorResult.experienceEnhancements) {
+          if (typeof enh.index === 'number' && expCopy[enh.index] && enh.improvedDescription) {
+            expCopy[enh.index] = { ...expCopy[enh.index], description: enh.improvedDescription };
+          }
+        }
+        next.experience = expCopy;
+      }
+      return next;
+    });
+    toast.success('Applied tailored summary, skills, and experience! Click Save changes to persist.');
+    setShowTailorModal(false);
+  };
 
   const downloadResume = () => {
     setShowDownloadTip(true);
@@ -525,6 +603,13 @@ function ResumeBuilderContent() {
                 </button>
                 <button
                   type="button"
+                  onClick={() => setShowTailorModal(true)}
+                  className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-white border border-zinc-200 text-zinc-700 rounded-lg hover:bg-zinc-50 transition-colors"
+                >
+                  <Target className="size-3.5 text-[#15803D]" /> Tailor to JD
+                </button>
+                <button
+                  type="button"
                   onClick={handleCreateCoverLetter}
                   disabled={isCreatingCoverLetter}
                   className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-white border border-zinc-200 text-zinc-700 rounded-lg hover:bg-zinc-50 transition-colors disabled:opacity-50"
@@ -554,6 +639,115 @@ function ResumeBuilderContent() {
           </div>
         </div>
       </div>
+
+      {/* Tailor to JD Modal */}
+      {showTailorModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 no-print">
+          <div className="bg-white rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.08)] max-w-2xl w-full p-6 border border-zinc-200 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <h3 className="font-semibold text-zinc-900 text-base">Tailor resume to job description</h3>
+                <p className="text-xs text-zinc-500 mt-0.5">
+                  Paste the target role and JD to get missing keywords and tailored edits.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowTailorModal(false)}
+                className="p-1 text-zinc-400 hover:text-zinc-700 rounded-lg"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleTailorToJd} className="space-y-3">
+              <div>
+                <label className="block text-xs font-medium text-zinc-700 mb-1">
+                  Target job title (optional)
+                </label>
+                <input
+                  type="text"
+                  value={tailorJobTitle}
+                  onChange={(e) => setTailorJobTitle(e.target.value)}
+                  placeholder="e.g. Senior Backend Engineer"
+                  className="w-full px-3.5 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-zinc-700 mb-1">
+                  Job description
+                </label>
+                <textarea
+                  rows={5}
+                  value={tailorJd}
+                  onChange={(e) => setTailorJd(e.target.value)}
+                  placeholder="Paste the job requirements and responsibilities..."
+                  className="w-full px-3.5 py-2.5 text-sm leading-relaxed"
+                  required
+                />
+              </div>
+              <div className="flex justify-end">
+                <button
+                  type="submit"
+                  disabled={isTailoring}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-[#09090B] hover:bg-zinc-800 text-white rounded-lg transition-colors disabled:opacity-50"
+                >
+                  {isTailoring ? <Loader2 className="size-3.5 animate-spin" /> : <Target className="size-3.5" />}
+                  {isTailoring ? 'Analyzing...' : 'Analyze & tailor'}
+                </button>
+              </div>
+            </form>
+
+            {tailorResult && (
+              <div className="mt-5 pt-5 border-t border-zinc-200 space-y-4">
+                <div className="flex items-center justify-between bg-[#FAFAFA] border border-zinc-200 rounded-lg p-3.5">
+                  <span className="text-xs font-medium text-zinc-700">Estimated ATS match</span>
+                  <div className="font-mono-tabular text-sm flex items-center gap-2">
+                    <span className="text-zinc-500">{tailorResult.matchScoreBefore}%</span>
+                    <span className="text-zinc-400">→</span>
+                    <span className="font-semibold text-[#15803D]">{tailorResult.matchScoreAfter}%</span>
+                  </div>
+                </div>
+
+                {tailorResult.missingKeywords?.length > 0 && (
+                  <div>
+                    <p className="text-xs font-medium text-zinc-700 mb-1.5">Missing keywords</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {tailorResult.missingKeywords.map((kw, idx) => (
+                        <span
+                          key={idx}
+                          className="px-2.5 py-1 bg-zinc-100 border border-zinc-200 text-zinc-700 rounded-md text-xs"
+                        >
+                          + {kw}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {tailorResult.suggestedSummary && (
+                  <div>
+                    <p className="text-xs font-medium text-zinc-700 mb-1">Suggested summary</p>
+                    <p className="text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-lg p-3 leading-relaxed">
+                      {tailorResult.suggestedSummary}
+                    </p>
+                  </div>
+                )}
+
+                <div className="flex items-center justify-end gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={applyTailorSuggestions}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-[#15803D] hover:bg-[#166534] text-white rounded-lg transition-colors"
+                  >
+                    <Sparkles className="size-3.5" /> Apply all suggestions
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* PDF Download Helper Modal to Ensure Clickable Links */}
       {showDownloadTip && (

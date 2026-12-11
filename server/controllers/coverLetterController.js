@@ -106,6 +106,20 @@ export const getCoverLetterById = async (req, res) => {
   }
 };
 
+// GET: /api/cover-letters/public/:id
+export const getPublicCoverLetterById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const coverLetter = await CoverLetter.findOne({ _id: id, public: true });
+    if (!coverLetter) {
+      return res.status(404).json({ message: "Cover letter not found or is private" });
+    }
+    return res.status(200).json({ coverLetter });
+  } catch (error) {
+    return res.status(400).json({ message: error.message });
+  }
+};
+
 // PUT: /api/cover-letters/update/:id
 export const updateCoverLetter = async (req, res) => {
   try {

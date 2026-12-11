@@ -831,3 +831,96 @@ export const enhanceCoverLetter = async (req, res) => {
         });
     }
 };
+
+// controller for tailoring an existing resume to a target job description
+// POST: /api/ai/tailor-resume
+export const tailorExistingResume = async (req, res) => {
+    try {
+        const creditCheck = await ensureCredits(req.userId);
+        if (!creditCheck.ok) {
+            return res.status(creditCheck.status).json({ message: creditCheck.message });
+        }
+
+        const { resumeData, jobTitle = "", jobDescription } = req.body;
+        if (!resumeData || !jobDescription || !jobDescription.trim()) {
+            return res.status(400).json({
+                message: "Resume data and target job description are required.",
+            });
+        }
+
+        const systemPrompt = `You are an expert ATS resume strategist. Analyze the candidate's current resume against the target job description without inventing fake jobs or degrees.
+Return ONLY valid JSON matching this exact schema:
+{
+  "matchScoreBefore": 68,
+  "matchScoreAfter": 89,
+  "missingKeywords": ["Keyword 1", "Keyword 2"],
+  "suggestedSummary": "A concise 2-3 sentence ATS-aligned professional summary tailored to the target role.",
+  "suggestedSkillsToAdd": [
+    { "category": "Relevant Category", "skills": ["Skill 1", "Skill 2"] }
+  ],
+  "experienceEnhancements": [
+    { "index": 0, "improvedDescription": "• Improved bullet 1\n• Improved bullet 2" }
+  ]
+}`;
+
+        const userPrompt = `Target Job Title: ${jobTitle || "Not specified"}
+Job Description:
+${jobDescription.trim()}
+
+Current Resume JSON:
+${JSON.stringify({
+    profession: resumeData.personal_info?.profession,
+    summary: resumeData.professional_summary,
+    skills: resumeData.skills,
+    experience: resumeData.experience,
+    projects: resumeData.project,
+})}`;
+
+        const response = await ai.chat.completions.create({
+            model: process.env.OPENAI_MODEL || "gemini-2.5-flash",
+            messages: [
+                { role: "system", content: systemPrompt },
+                { role: "user", content: userPrompt },
+            ],
+            response_format: { type: "json_object" },
+        });
+
+        const rawContent = response.choices[0]?.message?.content || "{}";
+        let parsed;
+        try {
+            let clean = rawContent.trim();
+            if (clean.startsWith("```")) {
+                clean = clean.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+            }
+            parsed = JSON.parse(clean);
+        } catch {
+            const match = rawContent.match(/\{[\s\S]*\}/);
+            if (match) parsed = JSON.parse(match[0]);
+            else throw new Error("Failed to parse tailored resume suggestions");
+        }
+
+        const remainingCredits = await deductCredit(req.userId);
+
+        return res.status(200).json({
+            message: "Resume tailored successfully",
+            tailoring: {
+                matchScoreBefore: Number(parsed.matchScoreBefore) || 65,
+                matchScoreAfter: Number(parsed.matchScoreAfter) || 85,
+                missingKeywords: Array.isArray(parsed.missingKeywords) ? parsed.missingKeywords : [],
+                suggestedSummary: parsed.suggestedSummary || "",
+                suggestedSkillsToAdd: Array.isArray(parsed.suggestedSkillsToAdd)
+                    ? parsed.suggestedSkillsToAdd
+                    : [],
+                experienceEnhancements: Array.isArray(parsed.experienceEnhancements)
+                    ? parsed.experienceEnhancements
+                    : [],
+            },
+            remainingCredits,
+        });
+    } catch (error) {
+        console.error("Tailor resume error:", error);
+        return res.status(500).json({
+            message: error.message || "Failed to tailor resume",
+        });
+    }
+};

@@ -5,6 +5,7 @@ const CoverLetterSchema = new mongoose.Schema(
     userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
     resumeId: { type: mongoose.Schema.Types.ObjectId, ref: "Resume", default: null },
     title: { type: String, default: "Untitled Cover Letter" },
+    public: { type: Boolean, default: false },
     template: { type: String, default: "classic" },
     accent_color: { type: String, default: "#1F2937" },
     tone: { type: String, default: "professional" },

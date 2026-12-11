@@ -9,11 +9,14 @@ import {
   Building2,
   Copy,
   DownloadIcon,
+  EyeIcon,
+  EyeOffIcon,
   FileText,
   Layout,
   Loader2,
   Plus,
   Save,
+  Share2Icon,
   Sparkles,
   Trash2,
   User,
@@ -43,6 +46,7 @@ function CoverLetterBuilderContent() {
     _id: '',
     resumeId: '',
     title: 'Untitled Cover Letter',
+    public: false,
     template: 'classic',
     accent_color: '#1F2937',
     tone: 'professional',
@@ -238,6 +242,32 @@ function CoverLetterBuilderContent() {
       toast.success('Cover letter text copied to clipboard!');
     } catch {
       toast.error('Could not copy to clipboard.');
+    }
+  };
+
+  const handleTogglePublic = async () => {
+    try {
+      const nextPublic = !coverLetter.public;
+      await api.put(
+        `/api/cover-letters/update/${id}`,
+        { public: nextPublic },
+        { headers: { Authorization: token } }
+      );
+      setCoverLetter((prev) => ({ ...prev, public: nextPublic }));
+      toast.success(nextPublic ? 'Cover letter is now public' : 'Cover letter is now private');
+    } catch (error) {
+      toast.error(error?.response?.data?.message || 'Failed to update visibility');
+    }
+  };
+
+  const handleShareLink = async () => {
+    if (typeof window === 'undefined') return;
+    const url = `${window.location.origin}/view/cover-letter/${id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      toast.success('Public cover letter link copied!');
+    } catch {
+      toast.error('Could not copy link');
     }
   };
 
@@ -724,19 +754,40 @@ function CoverLetterBuilderContent() {
           {/* Right Panel - Printable A4 Preview */}
           <div className="lg:col-span-7 print:m-0 print:p-0 print:w-full">
             <div className="flex flex-wrap items-center justify-end gap-2 mb-3 print:hidden">
+              {coverLetter.public && (
+                <button
+                  type="button"
+                  onClick={handleShareLink}
+                  className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 rounded-lg transition-colors"
+                >
+                  <Share2Icon className="size-3.5 text-zinc-500" /> Share link
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={handleTogglePublic}
+                className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 rounded-lg transition-colors"
+              >
+                {coverLetter.public ? (
+                  <EyeIcon className="size-3.5 text-[#15803D]" />
+                ) : (
+                  <EyeOffIcon className="size-3.5 text-zinc-500" />
+                )}
+                {coverLetter.public ? 'Public' : 'Private'}
+              </button>
               <button
                 type="button"
                 onClick={handleCopyPlainText}
-                className="flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
+                className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 rounded-lg transition-colors"
               >
-                <Copy className="size-3.5" /> Copy Text
+                <Copy className="size-3.5 text-zinc-500" /> Copy text
               </button>
               <button
                 type="button"
                 onClick={() => setShowDownloadTip(true)}
-                className="flex items-center gap-1.5 px-5 py-2 text-xs font-semibold bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-xs transition-colors"
+                className="flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-[#15803D] hover:bg-[#166534] text-white rounded-lg transition-colors"
               >
-                <DownloadIcon className="size-3.5" /> Download / Print PDF
+                <DownloadIcon className="size-3.5" /> Download PDF
               </button>
             </div>
 

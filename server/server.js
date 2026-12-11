@@ -8,6 +8,7 @@ import aiRouter from "./routes/aiRoutes.js";
 import coverLetterRouter from "./routes/coverLetterRoutes.js";
 import paymentRouter from "./routes/paymentRoutes.js";
 import contactRouter from "./routes/contactRoutes.js";
+import applicationRouter from "./routes/applicationRoutes.js";
 import { handleDodoWebhook } from "./controllers/paymentController.js";
 
 const app = express();
@@ -29,6 +30,7 @@ app.use('/api/ai', aiRouter)
 app.use('/api/cover-letters', coverLetterRouter)
 app.use('/api/payments', paymentRouter)
 app.use('/api/contact', contactRouter)
+app.use('/api/applications', applicationRouter)
 
 app.listen(PORT, ()=>{
     console.log(`Server is running on port ${PORT}`);

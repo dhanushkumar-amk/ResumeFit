@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { logout } from '../store/authSlice';
-import { Menu, X, Coins, User, LogOut, CheckCircle2, LayoutDashboard, MailCheck } from 'lucide-react';
+import { Menu, X, Coins, User, LogOut, CheckCircle2, LayoutDashboard, MailCheck, Briefcase } from 'lucide-react';
 
 const Navbar = () => {
   const { user } = useSelector((state) => state.auth);
@@ -80,6 +80,17 @@ const Navbar = () => {
                 <CheckCircle2 size={16} strokeWidth={1.5} className="text-zinc-500" />
                 <span>ATS Checker</span>
               </Link>
+              <Link
+                href="/app/applications"
+                className={`flex items-center gap-2 px-3 py-1.5 rounded-lg transition-colors ${
+                  pathname?.startsWith('/app/applications')
+                    ? 'bg-zinc-200/70 text-zinc-900'
+                    : 'hover:text-zinc-900 hover:bg-zinc-100'
+                }`}
+              >
+                <Briefcase size={16} strokeWidth={1.5} className="text-zinc-500" />
+                <span>Applications</span>
+              </Link>
             </div>
           </div>
 
@@ -139,6 +150,14 @@ const Navbar = () => {
                     >
                       <MailCheck size={15} strokeWidth={1.5} className="text-zinc-400" />
                       <span>Cover Letters</span>
+                    </Link>
+                    <Link
+                      href="/app/applications"
+                      onClick={() => setProfileDropdownOpen(false)}
+                      className="flex items-center gap-2.5 px-4 py-2 text-xs text-zinc-700 hover:bg-zinc-50 transition-colors"
+                    >
+                      <Briefcase size={15} strokeWidth={1.5} className="text-zinc-400" />
+                      <span>Applications</span>
                     </Link>
                     <Link
                       href="/ats-score"
