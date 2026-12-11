@@ -28,8 +28,9 @@ import {
 } from 'lucide-react';
 import React, { useEffect, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import api from '../../configs/api';
+import { updateUser } from '../../store/authSlice';
 import toast from 'react-hot-toast';
 import pdfToText from 'react-pdftotext';
 import Pricing from '../../components/home/Pricing';
@@ -37,10 +38,27 @@ import ResumeCardPreview from '../../components/ResumeCardPreview';
 
 function DashboardContent() {
   const { user, token } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
   const searchParams = useSearchParams();
   const router = useRouter();
 
   const isPricingInline = searchParams?.get('pricing') === 'true';
+  const paymentStatus = searchParams?.get('payment');
+
+  useEffect(() => {
+    if (paymentStatus === 'success' && token) {
+      api
+        .get('/api/users/data', { headers: { Authorization: token } })
+        .then(({ data }) => {
+          if (data?.user) {
+            dispatch(updateUser(data.user));
+          }
+          toast.success('Payment successful! Your credits have been updated.');
+          router.replace('/app');
+        })
+        .catch(() => {});
+    }
+  }, [paymentStatus, token, dispatch, router]);
 
   const [allResumes, setAllResumes] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');

@@ -8,12 +8,16 @@ import aiRouter from "./routes/aiRoutes.js";
 import coverLetterRouter from "./routes/coverLetterRoutes.js";
 import paymentRouter from "./routes/paymentRoutes.js";
 import contactRouter from "./routes/contactRoutes.js";
+import { handleDodoWebhook } from "./controllers/paymentController.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Database connection
 await connectDB()
+
+// Dodo Payments webhook must receive raw JSON body before express.json()
+app.post('/api/payments/dodo-webhook', express.raw({ type: 'application/json' }), handleDodoWebhook);
 
 app.use(express.json())
 app.use(cors())

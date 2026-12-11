@@ -193,7 +193,7 @@ export const sendWelcomeEmail = async ({ to, name }) => {
                 Your account is ready. Tailor your resume to any job description in 60 seconds, check your ATS match score, and generate interview-ready LaTeX resumes.
               </p>
               <div style="margin: 28px 0; text-align: center;">
-                <a href="http://localhost:3001/app" style="background-color: #16a34a; color: #ffffff; text-decoration: none; padding: 12px 32px; border-radius: 10px; font-weight: 600; font-size: 14px; display: inline-block;">
+                <a href="${(process.env.FRONTEND_URL || 'http://localhost:3001').replace(/\/$/, '')}/app" style="background-color: #16a34a; color: #ffffff; text-decoration: none; padding: 12px 32px; border-radius: 10px; font-weight: 600; font-size: 14px; display: inline-block;">
                   Launch ResumeFit
                 </a>
               </div>
